@@ -11,8 +11,8 @@ packet and handler control. Most chat, contact, channel, queue, telemetry, and
 request/response applications should use
 [Companion Applications](/projects/openhop-core/companion-applications/) instead.
 
-This guide tracks openHop Core `dev` commit
-[`54f6adb3e0cd3d47a8c61827b2e0be05814a22d4`](https://github.com/openhop-dev/openhop_core/tree/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4).
+This guide tracks released openHop Core
+[`v1.1.4`](https://github.com/openhop-dev/openhop_core/tree/v1.1.4).
 
 ## Constructor and ownership
 

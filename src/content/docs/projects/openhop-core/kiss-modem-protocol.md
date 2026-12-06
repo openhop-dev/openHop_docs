@@ -9,13 +9,13 @@ openHop Core supports two related serial KISS integrations. Choose the wrapper
 for the firmware you actually have; “KISS” alone does not imply the MeshCore
 SetHardware extension API.
 
-This compatibility guide tracks openHop Core `dev` commit
-[`54f6adb3e0cd3d47a8c61827b2e0be05814a22d4`](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/hardware/kiss_modem_wrapper.py)
-and the pinned MeshCore protocol document at
+This compatibility guide tracks released openHop Core
+[`v1.1.4`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/hardware/kiss_modem_wrapper.py)
+and the base MeshCore wire format documented at
 [`fb2c61f`](https://github.com/meshcore-dev/MeshCore/blob/fb2c61f862fcd4c6e08cf0f882175ca260052b13/docs/kiss_modem_protocol.md).
 That MeshCore revision includes the 255-byte MTU, single-pending-TX behavior,
 `TxBusy`, non-blocking host-output queue, and `0xF8`/`0xF9` unsolicited events
-implemented by the current wrapper.
+implemented by the wrapper. Core also supports the protocol-v2 RF controls below.
 
 ## Choose the serial wrapper
 
@@ -88,7 +88,8 @@ of a full-duplex modem attached to a physically half-duplex radio path.
 
 ## SetHardware requests and responses
 
-Request sub-commands are `0x01` through `0x1A`:
+Request sub-commands are `0x01` through `0x21`; `0x1B`–`0x21` require compatible
+protocol-v2 firmware:
 
 | Range | Operations |
 | --- | --- |
@@ -96,12 +97,17 @@ Request sub-commands are `0x01` through `0x1A`:
 | `0x09`–`0x10` | Set/get radio parameters and TX power, current RSSI, channel busy, airtime, noise floor |
 | `0x11`–`0x18` | Version, statistics, battery, MCU temperature, sensors, device name, ping, reboot |
 | `0x19`–`0x1A` | Set/get signal reporting |
+| `0x1B` | Get hardware capabilities |
+| `0x1C`–`0x1F` | Set/get AGC reset interval and external FEM gain |
+| `0x20`–`0x21` | Set/get radio-chip boosted RX gain |
 
 Specific response codes normally use `request | 0x80`. The wrapper correlates a
 single in-flight command against the expected response, an error response, and
 only the explicitly accepted alternatives. Set radio, set TX power, set signal
 report, and reboot may accept generic `OK (0xF0)`; set signal report also accepts
-the get-form `SignalReport (0x9A)` response.
+the get-form `SignalReport (0x9A)` response. The AGC, FEM, and RX-boost setters
+use GET-form replies `0x9D`, `0x9F`, and `0xA1`, respectively; they do not use
+`set_request | 0x80`.
 
 Radio parameter payloads are little-endian:
 
@@ -118,8 +124,31 @@ Public convenience methods cover the operations above, including
 `get_identity()`, `get_random()`, `sign_data()`, `verify_signature()`,
 `encrypt_data()`, `decrypt_data()`, `key_exchange()`, `hash_data()`, radio/status
 queries, sensor queries, and asynchronous query variants. See the exact
-[`KissModemWrapper` source](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/hardware/kiss_modem_wrapper.py)
+[`KissModemWrapper` source](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/hardware/kiss_modem_wrapper.py)
 for current signatures and validation.
+
+### Optional RF controls
+
+Probe `get_hardware_capabilities()` and the `supports_agc_reset_control()`,
+`supports_fem_rx_gain()`, `supports_fem_tx_gain()`, and
+`supports_rx_boosted_gain()` helpers before changing optional controls. Boards
+with the same firmware version can have different capabilities; older firmware
+returns `UnknownCmd` for the capability request and is treated as having none.
+
+`set_agc_reset_interval(seconds)` accepts 0–1020 seconds and returns the effective
+interval or `None` on failure. KISS firmware rounds down to a multiple of four
+seconds: 0 disables the reset, as do requests of 1–3 seconds.
+`set_fem_state(rx_gain=..., tx_gain=...)` controls the external LNA/PA;
+`set_rx_boosted_gain(...)` controls the radio chip's own RX gain separately.
+Check the returned state, since `False` can be a confirmed disabled RX-boost
+state while `None` means failure.
+
+Optional `radio_config` keys are `agc_reset_interval_seconds`, `fem_rx_gain`,
+`fem_tx_gain`, and `rx_boosted_gain`. Omitted keys preserve firmware/board
+defaults. Confirmed settings are retained by the host for reconnects. Changing
+FEM TX gain changes the RF power path; verify board and regional limits first.
+
+Source: [v1.1.4 RF-control implementation](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/hardware/kiss_modem_wrapper.py).
 
 ## Data, TxDone, and RxMeta
 
@@ -156,6 +185,7 @@ rather than blocking the serial RX thread.
 | `UnknownCmd` | `0x05` | Unsupported SetHardware sub-command |
 | `EncryptFailed` | `0x06` | Encryption operation failed |
 | `TxBusy` | `0x07` | Another Data TX is pending or the modem's host-output queue is full |
+| `Unsupported` | `0x08` | Command is known, but the board cannot provide the requested feature |
 
 `TxBusy` is ambiguous: it can mean pending radio TX **or** a full host-output
 queue. The wrapper records it in diagnostics but does not fail an in-flight Data

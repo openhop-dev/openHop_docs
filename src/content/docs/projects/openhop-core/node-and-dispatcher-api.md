@@ -6,8 +6,8 @@ sidebar:
 ---
 
 This reference migrates the legacy `docs/docs/api/node.md` and
-`docs/docs/api/dispatcher.md` topics. It tracks openHop Core `dev` commit
-[`54f6adb3e0cd3d47a8c61827b2e0be05814a22d4`](https://github.com/openhop-dev/openhop_core/tree/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/node).
+`docs/docs/api/dispatcher.md` topics. It tracks released openHop Core
+[`v1.1.4`](https://github.com/openhop-dev/openhop_core/tree/v1.1.4/src/openhop_core/node).
 Current source and tests remain authoritative for exact signatures.
 
 ## MeshNode
@@ -198,10 +198,10 @@ application-facing data, not serialized MeshCore packet formats.
 
 ## Exact source
 
-- [`node/node.py`](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/node/node.py)
-- [`node/dispatcher.py`](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/node/dispatcher.py)
-- [`node/events`](https://github.com/openhop-dev/openhop_core/tree/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/node/events)
-- [`node/handlers`](https://github.com/openhop-dev/openhop_core/tree/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/node/handlers)
+- [`node/node.py`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/node/node.py)
+- [`node/dispatcher.py`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/node/dispatcher.py)
+- [`node/events`](https://github.com/openhop-dev/openhop_core/tree/v1.1.4/src/openhop_core/node/events)
+- [`node/handlers`](https://github.com/openhop-dev/openhop_core/tree/v1.1.4/src/openhop_core/node/handlers)
 
 ## Related guides
 

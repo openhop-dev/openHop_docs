@@ -1,12 +1,32 @@
 ---
-title: Development History
-description: Track openHop Repeater changes through tags, branches, commits, and container identifiers.
+title: Releases and Development History
+description: Read release highlights and track openHop Repeater changes through releases, tags, commits, and container identifiers.
 sidebar:
   order: 18.5
 ---
 
-openHop Repeater does not publish GitHub Releases or maintain a separate generated
-changelog. Track changes through the repository's branch and commit history:
+Use [GitHub Releases](https://github.com/openhop-dev/openhop_repeater/releases)
+for published release notes. The dashboard also bundles release highlights,
+fixes, complete changes and contributor credits in English and German. Open
+**What’s new** from the user menu to read them without fetching GitHub.
+Matching stable notes appear automatically once per release ID in each browser;
+development or mismatched builds offer a labelled manual preview instead.
+See [Web Dashboard](/projects/openhop-repeater/web-dashboard/#whats-new).
+
+## Repeater 1.1.5 and Core 1.1.4
+
+The [Repeater 1.1.5 tag](https://github.com/openhop-dev/openhop_repeater/tree/1.1.5)
+pins Core 1.1.4. Highlights include English/German dashboard translations,
+mobile scrolling and dialog improvements, the release popup, network/MQTT usage
+tracking, and complete selected-window CRC correlation history. Core 1.1.4
+includes CH341 latched-interrupt handling, preamble-aware companion response
+timeouts and TCP modem power-reporting fixes. See the
+[Core release notes](https://github.com/openhop-dev/openhop_core/releases/tag/v1.1.4)
+and the installed dashboard for the detailed changes and credits.
+
+Development builds again resolve Core from its moving `dev` branch. A Repeater
+version alone therefore does not identify the Core revision used by a dev build.
+Track unreleased changes through the branch and commit history:
 
 - [`dev` branch commits](https://github.com/openhop-dev/openhop_repeater/commits/dev/)
 - [`main` branch commits](https://github.com/openhop-dev/openhop_repeater/commits/main/)

@@ -102,6 +102,22 @@ updating, deleting, or importing an identity changes persistent state and may
 affect clients, contacts, queues, and advertised identity. Export a backup before
 destructive changes.
 
+### Optional companion message history
+
+An existing companion can opt in with `settings.message_history: true`. This is
+off by default and requires the actual YAML boolean `true`. It records sent and
+received conversation messages in SQLite independently of the offline delivery
+queue; enabling it does not recover older messages. CLI traffic is excluded.
+Sent entries record an attempted send, not proof of RF delivery or an ACK.
+
+Restart after editing the companion settings. The authenticated
+`GET /api/companion/messages?companion_name=NAME&since=0&limit=100` endpoint
+returns rows oldest first by increasing `id`; keep each client's last-seen ID
+and pass it as `since` on the next request. The limit defaults to 100 and is
+bounded to 1–500. A companion with history disabled returns HTTP 404.
+History can contain private messages: include it in protected state backups.
+See [API Reference](/projects/openhop-repeater/api-reference/#companion-message-history).
+
 ## Mesh client permissions and stored ACLs
 
 Mesh client access lists are separate from dashboard accounts, JWTs, and API

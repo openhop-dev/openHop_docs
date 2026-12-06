@@ -28,6 +28,7 @@ dashboard save.
 - [Identities](#identities)
 - [Multi-radio and RF Fabric](#multi-radio-and-rf-fabric)
 - [Radio Backend Selection](#radio-backend-selection)
+- [RF front-end controls](#rf-front-end-controls)
 - [CH341 USB-SPI](#ch341-usb-spi)
 - [Radio Parameters](#radio-parameters)
 - [SX1262 Hardware](#sx1262-hardware)
@@ -450,6 +451,15 @@ Key companion settings:
 - `tcp_port`
 - `bind_address`
 - `tcp_timeout`
+- `max_contacts`
+- `offline_queue_size` (`0` disables the offline delivery queue)
+- `message_history` (default `false`; only boolean `true` enables persistent
+  sent/received conversation history, separate from offline delivery)
+
+These values belong inside each companion's `settings` mapping. Restart after
+editing it. Message history excludes CLI traffic and starts recording only when
+enabled; a sent row is not proof of delivery. See
+[Companion message history](/projects/openhop-repeater/identity-management/#optional-companion-message-history).
 
 For key generation and imports, see [Identity Management](/projects/openhop-repeater/identity-management/).
 
@@ -629,6 +639,27 @@ See [openHop USB/TCP Setup](/projects/openhop-repeater/openhop-usb-and-tcp-setup
 ### `radio_type: null` or `none`
 
 Start the daemon without RF hardware. Use this when you only need dashboard, API, room-server, or companion functionality on the host.
+
+## RF front-end controls
+
+Compatible KISS v2 and openHop USB/TCP modem firmware can expose optional
+`agc_reset_interval_seconds`, `fem_rx_gain`, `fem_tx_gain` and `rx_boosted_gain`
+settings in their own `kiss:`, `modem_usb:` or `modem_tcp:` block. Omit a key to
+retain the board/firmware default; a `kiss:` value is not copied into USB/TCP
+modem settings. Unsupported controls are reported and skipped.
+
+- **KISS AGC:** 0–1020 seconds, rounded down to four-second steps; `0` disables it.
+- **openHop USB/TCP AGC:** 0–3600 seconds in one-second steps; reapplied after
+  reconnect because the setting is runtime-only on the modem.
+- **FEM gain:** controls the board's external receive LNA/transmit PA where
+  supported. `rx_boosted_gain` controls the radio chip's own RX gain separately.
+
+The **RF front end** section under **Radio Hardware** reads supported controls
+from the default radio. Saving these controls applies them immediately and
+persists only confirmed values; other hardware changes still require a restart.
+The corresponding authenticated API is `GET`/`POST /api/radio_frontend`.
+Read the reported support flags and limits before changing a value. This optional
+firmware AGC feature is separate from Core's CH341 interrupt-handling fix.
 
 ## CH341 USB-SPI
 

@@ -9,8 +9,8 @@ The tracked examples are executable hardware programs, not unit tests. Most open
 radio, join a mesh, receive traffic, transmit RF, or send captured packets to another
 host. Read the whole script and its selected transport before running it.
 
-This inventory tracks openHop Core `dev` commit
-[`54f6adb3e0cd3d47a8c61827b2e0be05814a22d4`](https://github.com/openhop-dev/openhop_core/tree/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/examples).
+This inventory tracks released openHop Core
+[`v1.1.4`](https://github.com/openhop-dev/openhop_core/tree/v1.1.4/examples).
 
 ## Safe verification before hardware
 
@@ -56,7 +56,7 @@ Before any example that creates a radio:
 ## Transport selection
 
 The current shared factory supports several radio names. Inspect
-[`examples/common.py`](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/examples/common.py)
+[`examples/common.py`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/examples/common.py)
 before relying on a name because each path has different arguments and side effects.
 
 Current families include:

@@ -12,6 +12,7 @@ Use Python 3.10 through 3.13 in a virtual environment:
 ```bash
 git clone https://github.com/openhop-dev/openhop_core.git
 cd openhop_core
+git switch dev
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
@@ -54,9 +55,22 @@ The repository's contributor gate is:
 pre-commit run --all-files
 ```
 
-Pre-commit can rewrite files. It runs whitespace and YAML checks, Black, isort,
-flake8, and the repository's full pytest gate. Review all changes and still run
-focused tests while developing so failures remain easy to isolate.
+Pre-commit can rewrite files. It runs the dev-version hook, whitespace and YAML
+checks, Black, isort, flake8, and the repository's full pytest gate. Review all
+changes and still run focused tests while developing so failures remain easy to
+isolate.
+
+On `dev`, a commit with staged changes increments `.devN` in `pyproject.toml`,
+`src/openhop_core/__init__.py`, and `tests/test_basic.py`. The first hook run stops
+so you can review and stage those three files, then retry the commit. Retries
+keep the prepared version; a manual version bump is preserved. Keep all three
+versions aligned. Other branches are unchanged, and GitHub merges do not run
+local Git hooks. The hook requires a `.devN` version on `dev`; the released
+`v1.1.4` tag has a release version instead.
+
+See the [version hook](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/scripts/precommit-dev-version.py)
+and [contributor notes](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/README.md#development-setup).
+
 Mypy is installed as a development dependency but is not a configured project gate.
 
 ## Compatibility rules

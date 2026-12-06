@@ -37,8 +37,12 @@ the active virtual environment:
 ```bash
 git clone https://github.com/openhop-dev/openhop_core.git
 cd openhop_core
+git switch dev
 python -m pip install -e ".[dev]"
 ```
+
+See [Core Development](/projects/openhop-core/development/) for the contributor
+checks and automatic dev-version hook.
 
 ## Verify the installation without a radio
 

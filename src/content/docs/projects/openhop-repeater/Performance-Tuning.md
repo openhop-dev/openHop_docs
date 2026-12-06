@@ -67,6 +67,17 @@ changes chart presentation only; it is not a persisted daemon or packet-policy
 setting. For dense noise-floor history, API clients can page with `limit` and a
 non-negative `offset` instead of requesting an unbounded result set.
 
+RF Health Correlation now reads all recorded CRC batches in the selected time
+window, so longer windows are not silently shortened by a default row cap.
+`GET /api/crc_error_history` has no implicit limit; an explicit positive `limit`
+still restricts the returned rows. Retention and radio selection still determine
+which recorded data is available.
+
+For bandwidth measurements, use
+[System Stats → Network and MQTT usage](/projects/openhop-repeater/web-dashboard/#network-and-mqtt-usage).
+Compare the same rolling window and selected interface after each change; MQTT
+payload totals are a subset of network traffic, not an additional billable total.
+
 ## Measure after each change
 
 Compare:

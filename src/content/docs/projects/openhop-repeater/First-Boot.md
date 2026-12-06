@@ -46,6 +46,12 @@ and login password. A fresh install may route you there automatically, but the
 explicit URL is useful when onboarding was interrupted. Do not expose port 8000
 directly to the public internet.
 
+Choose **English** or **Deutsch** using the language selector before login;
+after login it is available in the user menu. The choice is saved for this
+browser, independently of the repeater's radio configuration. See
+[Web Dashboard](/projects/openhop-repeater/web-dashboard/) for language and
+mobile controls.
+
 Change the example/default admin and guest passwords. The service generates a
 JWT secret when one is not already configured. Protect
 `/etc/openhop_repeater/config.yaml` because it may contain credentials and an

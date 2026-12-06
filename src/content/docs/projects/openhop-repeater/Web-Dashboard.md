@@ -28,6 +28,7 @@ Current builds expose setup and operational views for:
   Web Options, Observer (MQTT), and Policies;
 - **System → Configuration → Maintenance:** Backup, Database, Memory, and
   [Sensor Manager](/projects/openhop-repeater/sensors/);
+- **System → System Stats:** host metrics and rolling network/MQTT usage;
 - **System → Plugins:** external application installation and lifecycle;
 - **System → Terminal:** browser command interface;
 - **Rooms, Companions:** Room Servers and Companions;
@@ -51,6 +52,52 @@ The exact cards shown depend on configured hardware and optional services. RRD
 charts use `metrics.rrd` when RRD is enabled and available; otherwise chart APIs
 can use SQLite-backed data.
 
+## Language, navigation, and phones
+
+Choose **English** or **Deutsch** on the login screen or under **Language** in
+the authenticated user menu. The choice is saved in this browser; it does not
+change the repeater configuration or another user's language. A saved choice
+takes priority over a supported browser language, with English as the fallback.
+If browser storage is blocked, switching still works for the current session.
+Built-in screens, settings, dialogs, and navigation search follow the selection;
+node names, configuration values, logs, and custom plugin/sensor text remain as
+supplied. To contribute a translation, follow the frontend's
+[translation guide](https://github.com/openhop-dev/openHop_RepeaterUI/blob/9aa488d/TRANSLATING.md).
+
+Use the sidebar pin beside navigation search to remember expanded/collapsed
+groups across visits. Unpinning clears that saved group state. On phones, open
+navigation with the menu button; pages scroll vertically, controls wrap, and
+dialogs have scrollable content with reachable actions and larger touch targets.
+
+Startup progress and connection notices share one status card. Initial update
+checks populate the notification bell quietly; open the bell to inspect Repeater
+and plugin update availability.
+
+## Network and MQTT usage
+
+Open **System → System Stats → Network and MQTT usage**. Choose a rolling
+**1 Hour**, **6 Hours**, **24 Hours**, **2 Days**, or **1 Week** window and select
+one network interface for upload/download totals. These are durations ending
+near the present, not calendar-day totals. History persists in `repeater.db`;
+the current minute is excluded, so allow up to two minutes after first startup
+for complete-minute history to appear.
+
+Interface totals include other applications and local traffic on that connection.
+Docker/LXC measurements cover the visible container network namespace. Check the
+uplink selection; adding bridge, VPN, and physical-interface totals can count the
+same traffic twice. MQTT totals show locally accepted outgoing payload bytes and
+message counts per broker, with Glass telemetry listed separately when enabled.
+They exclude transport overhead and retransmissions and do not confirm broker
+receipt. MQTT traffic contributes to counters on the interfaces that carry it;
+do not add its payload total to network bytes as a separate usage total.
+
+Only recorded history is available: downtime and usage before collection began
+are not backfilled. Read incomplete/stale or collector warnings before comparing
+totals, and use **Refresh**/**Retry** when needed. Use the carrier/router meter to
+cross-check billing. See the backend's
+[network usage guide](https://github.com/openhop-dev/openhop_repeater/blob/1.1.5/docs/network-usage.md)
+for retention, accounting, and API details.
+
 ## Per-radio monitoring and RF Fabric
 
 Use the [Radio Hardware workflow](/projects/openhop-repeater/hardware-setup/#multiple-radios)
@@ -65,7 +112,8 @@ channel. Historical rows without radio attribution are not silently assigned to
 the selected radio.
 
 **RF Health Correlation** selects one radio on a multi-radio node for noise,
-CRC, and LBT measurements. Read the scope notes: packet-type retry charts and
+CRC, and LBT measurements. Its CRC timeline uses the full recorded history in
+the selected time window. Read the scope notes: packet-type retry charts and
 some correlations remain node-wide, not that receiver's isolated traffic.
 **Neighbour Links** offers All radios/per-radio scope and **Heard on** badges;
 use those before comparing RSSI/SNR from different bands. Packet Archive rows
@@ -171,6 +219,19 @@ sudo journalctl -u openhop-repeater -f
 ```
 
 ## Updates
+
+### What’s new
+
+After a matching stable upgrade, **What's new** opens automatically once per
+release ID in each browser after startup. Dismissing it saves that release ID;
+clearing browser storage makes it eligible to appear again. Reopen it from the
+user menu at any time after startup. English/German notes are bundled with the
+installed backend and can be read without GitHub access; following external
+links still needs a connection. Development builds and versions that do not
+match the bundled notes show them only through a manual preview, labelled as
+such. Missing notes do not block the dashboard.
+
+### Upgrading the service
 
 Native installs can use the dashboard updater or `manage.sh upgrade`. Docker
 installs must pull and recreate the container. Before any upgrade, back up the

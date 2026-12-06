@@ -9,8 +9,8 @@ sidebar:
 companion clients over TCP. It wraps an existing `CompanionBridge`; it does not create
 or own a second radio.
 
-This guide tracks openHop Core `dev` commit
-[`54f6adb3e0cd3d47a8c61827b2e0be05814a22d4`](https://github.com/openhop-dev/openhop_core/tree/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/companion/frame_server).
+This guide tracks released openHop Core
+[`v1.1.4`](https://github.com/openhop-dev/openhop_core/tree/v1.1.4/src/openhop_core/companion/frame_server).
 
 ## When to use it
 
@@ -73,8 +73,11 @@ The server rejects frames larger than the current maximum. Invalid prefixes are
 logged and skipped. The writer uses one bounded queue and one writer task so command
 responses, pushes, and heartbeat frames cannot write concurrently to the socket.
 
-When the outbound queue is full or a payload is too large, the frame is dropped and a
-warning is logged. This is deliberate backpressure shedding, not durable delivery.
+When the outbound queue is full or an encoded payload is too large, the frame is
+dropped and a warning is logged. Synced direct and channel text is clipped to
+`MAX_FRAME_SIZE` at a UTF-8 character boundary before enqueueing. Raw RF data and
+raw RX log pushes are never clipped: oversized frames are dropped whole. This is
+deliberate backpressure shedding, not durable delivery.
 Applications that require guaranteed delivery must implement persistence and client
 reconciliation above the transport.
 
@@ -100,7 +103,7 @@ The current command registry covers:
   frequencies.
 
 Exact command constants and payload encodings are defined in the pinned
-[`companion constants`](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/companion/constants.py)
+[`companion constants`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/companion/constants.py)
 and command modules. Treat those bytes as a protocol contract; do not derive wire
 formats from this prose alone.
 
@@ -125,9 +128,9 @@ there is no success reply. This does not reboot the host operating system, repla
 the identity, or clear messages, contacts, or channels. An owned-radio companion
 also re-applies its preferences; a bridge does not retune the shared host radio.
 
-Source: [device commands](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/companion/frame_server/commands_device.py),
-[CLI](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/companion/cli.py), and
-[settings/reboot hooks](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/companion/base_config.py).
+Source: [device commands](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/companion/frame_server/commands_device.py),
+[CLI](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/companion/cli.py), and
+[settings/reboot hooks](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/companion/base_config.py).
 
 ## Identity export and disabled import
 
@@ -146,7 +149,7 @@ and the expected companion public key. Unsupported devices or a different marker
 must not receive extension sends. The override carries a raw 16-byte transport
 key for one channel message without changing device scope state.
 
-Use the pinned [complete OHREG2 probe, request, response, limits, and error layouts](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/docs/openhop-frame-extensions.md)
+Use the pinned [complete OHREG2 probe, request, response, limits, and error layouts](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/docs/openhop-frame-extensions.md)
 when implementing a client. See [Python per-message scope](/projects/openhop-core/companion-recipes/#per-message-channel-scope)
 for the corresponding companion API.
 
@@ -203,8 +206,8 @@ when available and returns bad-state if application fails. On SX1262, prefer the
 async API so success confirms completion rather than a queued synchronous retune.
 See [Runtime retuning](/projects/openhop-core/direct-sx1262-hardware/#runtime-retuning).
 
-Source: [device command validation and capability handling](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/companion/frame_server/commands_device.py)
-and [bridge capabilities](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/companion/companion_bridge.py).
+Source: [device command validation and capability handling](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/companion/frame_server/commands_device.py)
+and [bridge capabilities](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/companion/companion_bridge.py).
 
 Validate allowed frequencies, maximum power, board/front-end limits, and regional
 rules in the host application. A binary command protocol is not a regulatory policy

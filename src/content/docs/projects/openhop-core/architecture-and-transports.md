@@ -44,8 +44,8 @@ than mutable `last_rx_radio_id` for delayed forwarding decisions. The dispatcher
 captures ingress at receive-callback entry and passes packet context to compatible
 send/selection methods. Selection still sends through one endpoint, not all radios.
 
-Source: [RF Fabric selection](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/rf_fabric/fabric.py)
-and [dispatcher ingress/send handling](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/node/dispatcher.py).
+Source: [RF Fabric selection](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/rf_fabric/fabric.py)
+and [dispatcher ingress/send handling](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/node/dispatcher.py).
 
 ## Radio contract
 
@@ -77,6 +77,26 @@ compatibility aliases, not preferred examples.
 The current `WsRadio` implementation does not yet satisfy every dispatcher
 success-return expectation, so do not present it as a drop-in production backend
 without application-level verification.
+
+### Optional modem RF controls
+
+`KissModemWrapper`, `USBLoRaRadio`, and `TCPLoRaRadio` accept the optional
+`radio_config` keys `agc_reset_interval_seconds`, `fem_rx_gain`, `fem_tx_gain`,
+and `rx_boosted_gain`. Omitted keys preserve modem defaults. The host reapplies
+saved settings after reconnect; `applied_hardware_config` records settings
+confirmed on the current link.
+
+Check `supports_agc_reset_control()`, `supports_fem_rx_gain()`,
+`supports_fem_tx_gain()`, and `supports_rx_boosted_gain()` before applying
+controls. Use `set_agc_reset_interval()`, `set_fem_state()`, or
+`set_rx_boosted_gain()` and check their returned effective state. External FEM
+RX gain and the radio chip's boosted RX gain are separate controls. Validate
+board and legal power limits before changing FEM TX gain.
+
+USB/TCP frame modems preserve whole-second AGC intervals; KISS rounds down to
+four-second steps. See [KISS RF controls](/projects/openhop-core/kiss-modem-protocol/#optional-rf-controls)
+and the [USB/TCP shared implementation](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/hardware/frame_rf_frontend.py)
+for transport-specific behavior and capability queries.
 
 ## Lifecycle ownership
 
@@ -112,4 +132,4 @@ Do not treat example frequencies or pin maps as universal presets.
 - [MeshCore KISS Modem Protocol Compatibility](/projects/openhop-core/kiss-modem-protocol/)
 - [API Reference](/projects/openhop-core/api-reference/)
 - [openHop Repeater Hardware Setup](/projects/openhop-repeater/hardware-setup/)
-- [Source hardware package](https://github.com/openhop-dev/openhop_core/tree/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/hardware)
+- [Source hardware package](https://github.com/openhop-dev/openhop_core/tree/v1.1.4/src/openhop_core/hardware)

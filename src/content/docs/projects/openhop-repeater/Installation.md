@@ -214,8 +214,9 @@ sudo systemctl status openhop-repeater openhop-plugin-manager
 sudo journalctl -u openhop-repeater -u openhop-plugin-manager -n 100 --no-pager
 ```
 
-The package depends on moving `openhop_core` `dev` source. Record the resolved Core
-revision with the Repeater version for support; a backend-only wheel update with
+The development branch depends on moving `openhop_core` `dev` source; stable
+Repeater 1.1.5 pins Core 1.1.4 from PyPI. Record both versions and, for development
+installs, the resolved Core revision for support. A backend-only wheel update with
 dependencies skipped is not equivalent to the managed upgrade.
 
 ## Upgrading an older pyMC installation
