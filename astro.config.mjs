@@ -1,10 +1,15 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://docs.openhop.dev',
+	// Preserve the approved Astro 6 / Starlight 0.38 rendering and CSS cascade.
+	compressHTML: true,
+	scopedStyleStrategy: 'where',
+	markdown: { processor: unified() },
 	integrations: [
 		starlight({
 			title: 'openHop Docs',
@@ -132,11 +137,11 @@ export default defineConfig({
 						},
 					],
 				},
-				{ label: 'openHop Modem', collapsed: true, autogenerate: { directory: 'projects/openhop-modem' } },
-				{ label: 'openHop Core (developers)', collapsed: true, autogenerate: { directory: 'projects/openhop-core' } },
-				{ label: 'Home Assistant Integration', collapsed: true, autogenerate: { directory: 'projects/openhop-ha-integration' } },
-				{ label: 'Home Assistant Add-on', collapsed: true, autogenerate: { directory: 'projects/openhop-ha-addon' } },
-				{ label: 'openHop for Unraid', collapsed: true, autogenerate: { directory: 'projects/openhop-unraid' } },
+				{ label: 'openHop Modem', collapsed: true, items: [{ autogenerate: { directory: 'projects/openhop-modem' } }] },
+				{ label: 'openHop Core (developers)', collapsed: true, items: [{ autogenerate: { directory: 'projects/openhop-core' } }] },
+				{ label: 'Home Assistant Integration', collapsed: true, items: [{ autogenerate: { directory: 'projects/openhop-ha-integration' } }] },
+				{ label: 'Home Assistant Add-on', collapsed: true, items: [{ autogenerate: { directory: 'projects/openhop-ha-addon' } }] },
+				{ label: 'openHop for Unraid', collapsed: true, items: [{ autogenerate: { directory: 'projects/openhop-unraid' } }] },
 				{
 					label: 'About this documentation',
 					collapsed: true,

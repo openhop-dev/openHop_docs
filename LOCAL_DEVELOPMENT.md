@@ -4,20 +4,21 @@ This site runs with Astro and Starlight.
 
 ## Requirements
 
-- Node.js `22.12.0` or newer
-- `npm`
+- Node.js `22.23.4` or newer (the tested Node 22 patch is pinned in `.nvmrc`)
+- `npm` `9.6.5` or newer
+- Python `3.10` or newer for the offline documentation checks
 
 If you use `nvm`:
 
 ```bash
-nvm install 22.12.0
-nvm use 22.12.0
+nvm install
+nvm use
 ```
 
 ## Install Dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
 ## Run The Dev Server
@@ -76,29 +77,41 @@ public/openapi/repeater.yaml
 ## Validate the built site
 
 ```bash
-python3 -m unittest discover -s scripts/tests -v
-python3 scripts/check-docs.py
-```
-
-Run `npm run build` before the second command. The checker verifies generated
-internal links, assets and fragment targets, required page metadata and syntax
-for Bash, Python and JSON fences. It does not execute examples or contact live
-radios, APIs, installers or external websites. Other fence languages are listed
-as unchecked, not silently counted as passes.
-
-YAML/frontmatter parsing additionally uses PyYAML when available. For a complete
-YAML syntax pass, use a disposable validation environment:
-
-```bash
 python3 -m venv .venv-docs
-.venv-docs/bin/python -m pip install PyYAML
+.venv-docs/bin/python -m pip install -r requirements-dev.txt
+.venv-docs/bin/python -m unittest discover -s scripts/tests -v
 .venv-docs/bin/python scripts/check-docs.py --require-yaml
 ```
 
-Keep that environment out of Git. Preview after building (`npm run preview`),
+Run `npm run build` before the final command. The checker verifies generated
+internal links, assets and fragment targets, required page metadata and syntax
+for Bash, Python, JSON and YAML fences. It does not execute examples or contact live
+radios, APIs, installers or external websites. Other fence languages are listed
+as unchecked, not silently counted as passes.
+
+The validation requirement includes PyYAML for frontmatter, example syntax and
+the maintenance-contract tests. Keep that environment out of Git. Preview after building (`npm run preview`),
 then check the exact edited routes, search, desktop/mobile navigation and both
 themes. The source inventory and maintenance process are explained on
 [Source Baseline and Maintenance](https://docs.openhop.dev/documentation-status/).
+
+## Dependency maintenance and CI
+
+Astro, Starlight and their Markdown integration are updated together. The
+configuration explicitly preserves the previous Markdown pipeline, HTML
+whitespace and CSS scoping so a toolchain upgrade is not a redesign. Swagger UI
+is installed from npm and served as local build assets rather than fetched from
+a floating CDN version.
+
+Dependabot covers npm, the Python validation requirements and GitHub Actions;
+version-update PRs target `dev`. GitHub reads this configuration from the
+repository's default branch, so adding it only to `dev` does not activate the
+schedule until it is promoted to `main`. Security updates remain associated
+with the default branch and repository security settings.
+
+CI validates pushes to `dev`/`main` and pull requests. Only a `main` push can run
+the existing Cloudflare deployment step; a successful `dev` check or PR artifact
+is not a production deployment.
 
 ## Content Locations
 

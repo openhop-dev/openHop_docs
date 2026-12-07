@@ -2,6 +2,10 @@
   "name": "openhop-docs",
   "type": "module",
   "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4",
+    "npm": ">=9.6.5"
+  },
   "scripts": {
     "sync:openapi": "node ./scripts/sync-openapi.mjs",
     "predev": "npm run sync:openapi",
@@ -13,8 +17,13 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.38.4",
-    "astro": "^6.1.9",
-    "sharp": "^0.34.5"
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6",
+    "swagger-ui-dist": "^5.36.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
   }
 }

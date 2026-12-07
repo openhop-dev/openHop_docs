@@ -1,0 +1,2 @@
+# Offline documentation validation; not part of the published static site.
+PyYAML==6.0.4

@@ -1,14 +1,16 @@
 ---
+import swaggerCssUrl from 'swagger-ui-dist/swagger-ui.css?url';
+import swaggerBundleUrl from 'swagger-ui-dist/swagger-ui-bundle.js?url';
+
 const specUrl = '/openapi/repeater.yaml';
 const mountId = 'openhop-openapi-viewer';
 ---
 
 <section class="openapi-shell">
-  <div id={mountId}></div>
+  <div id={mountId} data-spec-url={specUrl} data-css-url={swaggerCssUrl} data-script-url={swaggerBundleUrl}></div>
 </section>
 
 <script is:inline>
-  const specUrl = '/openapi/repeater.yaml';
   const mountId = 'openhop-openapi-viewer';
 
   function ensureCss(href) {
@@ -39,11 +41,11 @@ const mountId = 'openhop-openapi-viewer';
     const mountNode = document.getElementById(mountId);
     if (!mountNode) return;
 
-    ensureCss('https://unpkg.com/swagger-ui-dist@5/swagger-ui.css');
-    await loadScript('https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js');
+    ensureCss(mountNode.dataset.cssUrl);
+    await loadScript(mountNode.dataset.scriptUrl);
 
     window.SwaggerUIBundle({
-      url: specUrl,
+      url: mountNode.dataset.specUrl,
       dom_id: `#${mountId}`,
       deepLinking: true,
       docExpansion: 'list',
