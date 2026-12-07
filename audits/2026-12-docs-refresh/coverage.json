@@ -1,0 +1,889 @@
+{
+  "reviewed_at": "2026-12-07",
+  "source_inventory": "docs-sources.json",
+  "docs_base": "034d08cbe6684bd78500cc479a82a3c4d0202525",
+  "original_pages": 63,
+  "new_pages": 5,
+  "pages": [
+    {
+      "path": "src/content/docs/contributing.md",
+      "status": "audited-changed",
+      "sources": [
+        "docs-sources.json",
+        "astro.config.mjs",
+        "scripts/sync-openapi.mjs"
+      ],
+      "notes": "Parent reviewed complete page and source; task-first navigation, current main baseline, explicit save/apply/recovery boundaries. Integrated build, internal links, route compatibility and browser checks passed."
+    },
+    {
+      "path": "src/content/docs/documentation-status.md",
+      "status": "new-source-reviewed",
+      "sources": [
+        "docs-sources.json",
+        "astro.config.mjs",
+        "scripts/sync-openapi.mjs"
+      ],
+      "notes": "Parent reviewed complete page and source; task-first navigation, current main baseline, explicit save/apply/recovery boundaries. Integrated build, internal links, route compatibility and browser checks passed."
+    },
+    {
+      "path": "src/content/docs/index.mdx",
+      "status": "audited-changed",
+      "sources": [
+        "docs-sources.json",
+        "astro.config.mjs",
+        "scripts/sync-openapi.mjs"
+      ],
+      "notes": "Parent reviewed complete page and source; task-first navigation, current main baseline, explicit save/apply/recovery boundaries. Integrated build, internal links, route compatibility and browser checks passed."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-core/api-reference.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_core/main/src/openhop_core/__init__.py",
+        "openhop_core/main/src/openhop_core/node/__init__.py",
+        "openhop_core/main/src/openhop_core/protocol/__init__.py",
+        "openhop_core/main/src/openhop_core/hardware/__init__.py",
+        "openhop_core/main/src/openhop_core/companion/__init__.py",
+        "openhop_core/main/src/openhop_core/rf_fabric/__init__.py"
+      ],
+      "notes": "Re-audited public exports and conditional transport/companion imports; index retained; references pinned to actual source commit rather than assuming release-tag parity; removed brittle line anchor."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-core/architecture-and-transports.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_core/main/src/openhop_core/rf_fabric/fabric.py",
+        "openhop_core/main/src/openhop_core/rf_fabric/fabric_radio.py",
+        "openhop_core/main/src/openhop_core/rf_fabric/models.py",
+        "openhop_core/main/src/openhop_core/node/dispatcher.py",
+        "openhop_core/main/src/openhop_core/hardware/protocol_constants.py",
+        "openhop_core/main/src/openhop_core/hardware/wsradio.py",
+        "openhop_core/main/src/openhop_core/hardware/frame_rf_frontend.py",
+        "openhop_core/main/tests/test_rf_fabric_phase2.py",
+        "openhop_core/main/tests/test_dispatcher_ingress.py"
+      ],
+      "notes": "Added substantive Fabric ownership/support limits and three-protocol framing comparison; retained accurate ingress selector precedence and optional RF controls; pinned source references."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-core/companion-applications.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_core/main/src/openhop_core/companion/companion_radio.py",
+        "openhop_core/main/src/openhop_core/companion/companion_bridge.py",
+        "openhop_core/main/src/openhop_core/companion/base_config.py",
+        "openhop_core/main/src/openhop_core/companion/frame_server/server.py"
+      ],
+      "notes": "Removed default flood transmission from minimal skeleton; explained startup preferences and caller-owned physical radio cleanup; pinned source references."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-core/companion-frame-server.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_core/main/src/openhop_core/companion/frame_server/server.py",
+        "openhop_core/main/src/openhop_core/companion/frame_server/transport.py",
+        "openhop_core/main/src/openhop_core/companion/frame_server/commands_device.py",
+        "openhop_core/main/src/openhop_core/companion/constants.py",
+        "openhop_core/main/docs/openhop-frame-extensions.md",
+        "openhop_core/main/tests/test_frame_server.py"
+      ],
+      "notes": "Added exact directional prefixes; retained current single-client, timeout, queue/drop, CLI/reboot, key export, OHREG2, persistence and bridge mutation boundaries; pinned references."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-core/companion-recipes.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_core/main/src/openhop_core/companion/base_send.py",
+        "openhop_core/main/src/openhop_core/companion/base_events.py",
+        "openhop_core/main/src/openhop_core/companion/base_callbacks.py",
+        "openhop_core/main/src/openhop_core/companion/models.py",
+        "openhop_core/main/docs/openhop-frame-extensions.md",
+        "openhop_core/main/tests/test_companion_radio.py",
+        "openhop_core/main/tests/test_companion_bridge.py"
+      ],
+      "notes": "Retained accurate recent send-result, CLI privilege, callback ownership, scope and model guidance. Source references pinned; no speculative feature expansion."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-core/development.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_core/main/pyproject.toml",
+        "openhop_core/main/.pre-commit-config.yaml",
+        "openhop_core/main/scripts/precommit-dev-version.py",
+        "openhop_core/main/scripts/precommit-pytest.sh",
+        "openhop_core/main/tests/test_precommit_dev_version.py"
+      ],
+      "notes": "Labeled dev contributor workflow separately from current-main API scope; clarified Python metadata; added import-source isolation probe. Retained correct full pytest pre-commit/version-hook guidance; pinned references."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-core/direct-sx1262-hardware.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_core/main/src/openhop_core/hardware/sx1262_wrapper.py",
+        "openhop_core/main/src/openhop_core/hardware/gpio_manager.py",
+        "openhop_core/main/examples/common.py",
+        "openhop_core/main/src/openhop_core/hardware/lora/LICENSE",
+        "openhop_core/main/tests/test_sx1262_configure.py",
+        "openhop_core/main/tests/test_measure_rssi_dwell.py"
+      ],
+      "notes": "Retained accurate detailed board/pin, GPIO, retuning, CAD/dwell, safety and provenance material; pinned implementation/tests. No physical compatibility/RF claims added. Replaced dangerous zero-argument constructor skeleton with explicit application-owned verified settings."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-core/examples.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_core/main/examples/common.py",
+        "openhop_core/main/examples/send_direct_advert.py",
+        "openhop_core/main/examples/send_flood_advert.py",
+        "openhop_core/main/src/openhop_core/protocol/packet_builder.py",
+        "openhop_core/main/src/openhop_core/protocol/packet.py",
+        "openhop_core/main/tests/test_examples_common.py"
+      ],
+      "notes": "Corrected create_radio initialization and zero-hop direct-advert claims; warned tracked examples lack universal complete lifecycle; added executed offline packet round-trip; retained full hardware inventory/safety topics."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-core/index.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_core/main/src/openhop_core/__init__.py",
+        "openhop_core/main/src/openhop_core/rf_fabric/__init__.py",
+        "openhop_core/main/pyproject.toml"
+      ],
+      "notes": "Added Repeater/operator boundary and precise current-main/package scope. Retained architectural overview."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-core/kiss-modem-protocol.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_core/main/src/openhop_core/hardware/kiss_modem_wrapper.py",
+        "openhop_core/main/src/openhop_core/hardware/kiss_serial_wrapper.py",
+        "openhop_core/main/src/openhop_core/hardware/protocol_constants.py",
+        "openhop_core/main/tests/test_kiss_modem_wrapper.py"
+      ],
+      "notes": "Retained detailed current KISS MTU/TxDone/RxMeta/control/error/safety guidance; no unjustified prose rewrite. References pinned to frozen main."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-core/node-and-dispatcher-api.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_core/main/src/openhop_core/node/node.py",
+        "openhop_core/main/src/openhop_core/node/dispatcher.py",
+        "openhop_core/main/src/openhop_core/node/handlers/text.py",
+        "openhop_core/main/src/openhop_core/node/handlers/login_server.py",
+        "openhop_core/main/tests/test_dispatcher_ingress.py",
+        "openhop_core/main/tests/test_tx_lock_ack_scope.py"
+      ],
+      "notes": "Retained current ACK concurrency, synchronous ingress snapshot, callback and handler details. References pinned; no claim of new dev receive-session context behavior. Marked illustrative constructor signature as text, not executable Python."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-core/node-usage.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_core/main/src/openhop_core/node/node.py",
+        "openhop_core/main/src/openhop_core/node/dispatcher.py",
+        "openhop_core/main/src/openhop_core/node/events/event_service.py",
+        "openhop_core/main/tests/test_mesh_node.py"
+      ],
+      "notes": "Existing lifecycle, stores, events, handler and radio-ownership content remains current; changed source scope only to frozen main. Marked illustrative constructor signature as text, not executable Python."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-core/protocol-api.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_core/main/src/openhop_core/protocol/packet.py",
+        "openhop_core/main/src/openhop_core/protocol/packet_utils.py",
+        "openhop_core/main/src/openhop_core/protocol/constants.py",
+        "openhop_core/main/src/openhop_core/protocol/packet_builder.py",
+        "openhop_core/main/src/openhop_core/protocol/region_map.py",
+        "openhop_core/main/src/openhop_core/protocol/crypto.py",
+        "openhop_core/main/src/openhop_core/protocol/__init__.py"
+      ],
+      "notes": "Added concrete payload-version/path-width/184-byte mesh versus 255-byte modem limits and observation-versus-OTA-control boundary. Retained ACL/scope/crypto/validation coverage; pinned references."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-core/quick-start.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_core/main/pyproject.toml",
+        "openhop_core/main/src/openhop_core/protocol/identity.py",
+        "openhop_core/main/src/openhop_core/node/node.py",
+        "openhop_core/main/src/openhop_core/companion/companion_radio.py"
+      ],
+      "notes": "Clarified >=3.10 versus classifiers, minimal serial [radio] extra, operator path and no-radio example; source install no longer silently selects dev. Lifecycle retained."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-addon/configuration.md",
+      "status": "audited-changed",
+      "sources": [
+        "openHop-HA-Add-on/main/openhop_repeater_main/config.yaml",
+        "openHop-HA-Add-on/main/openhop_repeater_main/Dockerfile",
+        "openHop-HA-Add-on/main/openhop_repeater_main/run.sh",
+        "openHop-HA-Add-on/main/openhop_repeater_main/rootfs/usr/local/lib/openhop-addon/config_bootstrap.py",
+        "openHop-HA-Add-on/main/openhop_repeater_dev/rootfs/usr/local/lib/openhop-addon/config_bootstrap.py",
+        "openhop_repeater/main/repeater/config.py",
+        "openhop_repeater/main/config.yaml.example"
+      ],
+      "notes": "Documented image-template authority, private 0600 credentials, informational-only options schema and explicit current-main multi-radio bootstrap exception; separated radio TCP 5055 from HTTP API/stats."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-addon/host-access.md",
+      "status": "audited-changed",
+      "sources": [
+        "openHop-HA-Add-on/main/openhop_repeater_main/config.yaml",
+        "openHop-HA-Add-on/main/openhop_repeater_main/run.sh",
+        "openHop-HA-Add-on/main/openhop_repeater_main/Dockerfile",
+        "openHop-HA-Add-on/main/openhop_repeater_main/DOCS.md",
+        "openhop_repeater/main/repeater/plugins/storage.py"
+      ],
+      "notes": "Root/full-access/AppArmor/host-network security; narrowed Pi boot instructions to physical HAOS hosts, VM limitations and outgoing modem TCP; full persistent stopped backup rather than config-only export."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-addon/index.md",
+      "status": "audited-changed",
+      "sources": [
+        "openHop-HA-Add-on/main/openhop_repeater_main/config.yaml",
+        "openHop-HA-Add-on/main/openhop_repeater_dev/config.yaml",
+        "openHop-HA-Add-on/main/openhop_repeater_main/Dockerfile",
+        "openHop-HA-Add-on/main/openhop_repeater_dev/Dockerfile"
+      ],
+      "notes": "Separated Supervisor-hosted backend from remote integration; architecture, independent channel storage, mutable images and official upstream-main evidence."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-addon/installation.md",
+      "status": "audited-changed",
+      "sources": [
+        "openHop-HA-Add-on/main/openhop_repeater_main/config.yaml",
+        "openHop-HA-Add-on/main/openhop_repeater_dev/config.yaml",
+        "openHop-HA-Add-on/main/openhop_repeater_main/run.sh",
+        "openHop-HA-Add-on/main/openhop_repeater_main/Dockerfile",
+        "openHop-HA-Add-on/main/openhop_repeater_main/rootfs/usr/local/lib/openhop-addon/config_bootstrap.py",
+        "openhop_repeater/main/repeater/plugins/container_supervisor.py"
+      ],
+      "notes": "Added Supervisor store path, private editor-mount expectations and first-run setup distinction; updated supervisor evidence from stale dev refs to main; clarified complete cold backups and safe manual channel migration."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-integration/actions-and-advanced-services.md",
+      "status": "audited-changed",
+      "sources": [
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/__init__.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/services.yaml",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/api.py"
+      ],
+      "notes": "Added missing current-main plugin lifecycle/upgrades/settings, sensor configuration and ACL actions plus radio/companion diagnostics; response-only versus optional semantics, bounds, full replacement, redaction/traces and uncertain-write quarantine; no blind retries."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-integration/dashboard-template.md",
+      "status": "audited-changed",
+      "sources": [
+        "openHop-HA-Integration/main/dashboards/openhop_repeater_dashboard.yaml",
+        "openHop-HA-Integration/main/dashboards/openhop_operations.yaml",
+        "openHop-HA-Integration/main/examples/openhop_dashboard_scripts.yaml",
+        "openHop-HA-Integration/main/docs/dashboard-management.md",
+        "openHop-HA-Integration/main/blueprints/automation/openhop/low_battery.yaml",
+        "openHop-HA-Integration/main/README.md"
+      ],
+      "notes": "Documented required response-aware companion scripts, config-entry IDs versus entity prefixes, merging scripts without overwriting, safety gates and optional frontend/blueprint constraints; pinned main source."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-integration/entities-and-controls.md",
+      "status": "audited-changed",
+      "sources": [
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/sensor.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/binary_sensor.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/button.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/select.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/switch.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/number.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/update.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/monitoring.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/monitoring_entities.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/radio_lifecycle.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/__init__.py"
+      ],
+      "notes": "Corrected CAD response claims and plugin entities versus explicit management; added attributed per-radio cached telemetry and MQTT session semantics; distinguished dynamic MQTT usage discovery from setup-time binary sensors; retained lifecycle/freshness behavior."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-integration/index.md",
+      "status": "audited-changed",
+      "sources": [
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/manifest.json",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/__init__.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/api.py"
+      ],
+      "notes": "Clarified remote integration versus backend add-on; current main 1.3.1, seven entity platforms, plugin/sensor/ACL management and per-radio telemetry."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-integration/installation.md",
+      "status": "audited-changed",
+      "sources": [
+        "openHop-HA-Integration/main/README.md",
+        "openHop-HA-Integration/main/hacs.json",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/manifest.json",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/api.py"
+      ],
+      "notes": "Added source-documented Marketplace 2026.11 path and preserved HACS/manual installation; distinguished fresh install from loaded-code restart and kept pymc_repeater compatibility identifiers."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-integration/setup-in-home-assistant.md",
+      "status": "audited-changed",
+      "sources": [
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/config_flow.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/const.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/translations/en.json",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/api.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/coordinator.py",
+        "openHop-HA-Integration/main/custom_components/pymc_repeater/monitoring.py"
+      ],
+      "notes": "Exact field labels/default port/display units; API-token bootstrap versus HA token/modem/owner credentials; HTTP-only transport, reauthentication and current-main provenance; multi-radio identity pointer."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-modem/api.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_modem/main/firmware/src/ota_manager.cpp",
+        "openhop_modem/main/firmware/src/w5100s_http_server.cpp",
+        "openhop_modem/main/firmware/src/rak4631_web_handlers.cpp",
+        "openhop_modem/main/firmware/src/webui_shared.cpp",
+        "openhop_modem/main/firmware/src/environment_sensor.cpp",
+        "openhop_modem/main/firmware/src/rf_frontend.cpp",
+        "openhop_modem/main/firmware/include/net_filter.h",
+        "openhop_modem/main/firmware/src/wifi_manager.cpp"
+      ],
+      "notes": "Checked all read/write routes against registered implementation. Added ESP32-only multipart /update, explicit network/build gating and LAN auth filter. Preserved Station G3 INA219 units/null detail. Added environment cache/MCU temperature separation and supported-board config/AGC defaults; corrected Wi-Fi dev provenance to main. ESP32 configuration exposes saved tcp_token while RAK redacts it; HTTP password never returned.",
+      "feature_follow_up": {
+        "sources": [
+          "openhop_modem/firmware/src/ota_manager.cpp",
+          "openhop_modem/firmware/include/dhcp_routes.h"
+        ],
+        "notes": "Final feature-inventory follow-up added read-only network route diagnostics, effective versus base gateway and accepted-route limitations; parent verified the JSON producer and accessors."
+      }
+    },
+    {
+      "path": "src/content/docs/projects/openhop-modem/device-setup.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_modem/main/firmware/platformio.ini",
+        "openhop_modem/main/firmware/include/boards/",
+        "openhop_modem/main/firmware/src/main.cpp",
+        "openhop_modem/main/firmware/src/wifi_manager.cpp",
+        "openhop_modem/main/firmware/src/ota_manager.cpp",
+        "openhop_modem/main/firmware/include/net_filter.h",
+        "openhop_modem/main/INSTALL.md",
+        "openHop-Modem-Flasher/main/config.json"
+      ],
+      "notes": "Added missing T-Beam 1W and both P4 _v3 build profiles; revision/capability and P4 flashing-port versus protocol separation. Verified Tracker hostname from board header rather than conflicting INSTALL table. Main Wi-Fi power-save defaults true, persisted. Preserved detailed provisioning/USB instructions; added exact Ethernet-only token-enforcement gap and CGNAT/Tailscale filter limitation.",
+      "feature_follow_up": {
+        "sources": [
+          "openhop_modem/firmware/src/wifi_manager.cpp",
+          "openhop_modem/firmware/src/dhcp_routes.cpp",
+          "openhop_modem/firmware/src/config_portal.cpp"
+        ],
+        "notes": "Final feature-inventory follow-up added DHCP 121/249 lease-bound routes and diagnostics, Wi-Fi retry/backoff and current-boot setup-AP recovery. Parent compared the new semantics with the frozen implementation."
+      }
+    },
+    {
+      "path": "src/content/docs/projects/openhop-modem/flasher.md",
+      "status": "audited-changed",
+      "sources": [
+        "openHop-Modem-Flasher/main/config.json",
+        "openHop-Modem-Flasher/main/js/catalog.js",
+        "openHop-Modem-Flasher/main/js/app.js",
+        "openHop-Modem-Flasher/main/js/flash.js",
+        "openHop-Modem-Flasher/main/js/p4.js",
+        "openHop-Modem-Flasher/main/index.html",
+        "openHop-Modem-Flasher/main/lib/dfu.js",
+        "openHop-Modem-Flasher/main/README.md",
+        "openhop_modem/main/INSTALL.md",
+        "openhop_modem/main/docs/p4-silicon.md",
+        "openhop_modem/main/firmware/src/bootloader_manager.cpp",
+        "openhop_modem/main/firmware/src/ota_manager.cpp",
+        "openhop_modem/main/firmware/src/w5100s_http_server.cpp"
+      ],
+      "notes": "Preserved every original heading. Corrected dangerous default: Erase Device begins checked, explicitly uncheck for app-only. Corrected actual Flash chooser flow, stable-release-only catalogue/minimums and matching assets, exact Photon UI label. Added P4 automatic revision/installed-contract admission, custom BIN+metadata and inner DFU ZIP handling, manual recovery, differentiated Nano/EtherMesh/Station G3/T-Beam power/ports, ESP32 HTTP OTA versus RAK BLE/USB DFU; no release/live/hardware success claim.",
+      "feature_follow_up": {
+        "sources": [
+          "openHop-Modem-Flasher/index.html",
+          "openHop-Modem-Flasher/js/app.js",
+          "openHop-Modem-Flasher/lib/console.js"
+        ],
+        "notes": "Final feature-inventory follow-up added the Console utility, 115200-baud boot-log capture, exclusive serial ownership and non-destructive Wi-Fi recovery links. Parent verified exact controls and serial lifecycle."
+      }
+    },
+    {
+      "path": "src/content/docs/projects/openhop-modem/index.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_modem/main/README.md",
+        "openhop_modem/main/INSTALL.md",
+        "openhop_modem/main/firmware/src/main.cpp",
+        "openHop-Modem-Flasher/main/config.json"
+      ],
+      "notes": "Retained overview/URLs/headings; clarified network/build-dependent HTTP and GPS, source-versus-release-versus-deployment boundaries, P4 silicon matching, destructive/platform-specific updates, Ethernet-only TCP token limitation."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-modem/repeater-integration.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_modem/main/INSTALL.md",
+        "openhop_modem/main/firmware/src/main.cpp",
+        "openhop_core/main/src/openhop_core/hardware/usb_radio.py",
+        "openhop_core/main/src/openhop_core/hardware/tcp_radio.py",
+        "openhop_repeater/main/repeater/sensors/openhop_modem.py",
+        "openhop_repeater/main/repeater/sensors/modem_stats_discovery.py",
+        "openhop_repeater/main/repeater/data_acquisition/gps_service.py",
+        "openhop_repeater/main/repeater/web/auth_endpoints.py",
+        "openHop_RepeaterUI/main/src/config/navigation.ts"
+      ],
+      "notes": "Preserved full sensor and native GPS YAML examples and headings. Verified dashboard navigation, transport defaults, separate credentials/endpoints; added container/serial ownership and compatibility-only lbt_max_attempts. Explicit radio values are examples not universal/legal defaults. Added bounded telemetry discovery, single-cell battery estimate caveat, Ethernet-only auth gap, Repeater API auth headers."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/API-Reference.mdx",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/web/openapi.yaml",
+        "openhop_repeater/main/repeater/web/api_endpoints.py",
+        "openhop_repeater/main/repeater/web/plugin_endpoints.py",
+        "openhop_repeater/main/repeater/web/update_endpoints.py"
+      ],
+      "notes": "Pinned the API authority to the frozen main SHA; preserved accurate plugin/SSE, sensors restart, network accounting, companion-history and RF caveats. Checked-in OpenAPI synchronization verified against the selected source baseline."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/CAD-Calibration.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/web/api_endpoints.py:save_cad_settings",
+        "openhop_repeater/main/repeater/web/cad_calibration_engine.py",
+        "openHop_RepeaterUI/main/src/views/CADCalibration.vue",
+        "openHop_RepeaterUI/main/src/config/navigation.ts",
+        "openHop_RepeaterUI/main/src/components/configuration/RadioSettings.vue"
+      ],
+      "notes": "Clarified actual save keys, dashboard omission of cad_symbol_num, live-before-save failure boundary, and lack of a per-radio selector. Retained quiet/known-signal calibration detail. Verified exact entry action is Run Calibration under Radio Settings; linked actual save/UI implementations."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Development.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/pyproject.toml",
+        "openhop_repeater/dev/pyproject.toml",
+        "openhop_repeater/main/.github/workflows/pr-checks.yml",
+        "openhop_repeater/main/.pre-commit-config.yaml",
+        "openhop_repeater/main/repeater/plugins/__main__.py"
+      ],
+      "notes": "Confirmed Python >=3.10, Python 3.10 CI and 3.12 gate/wheel lane; stable Core==1.1.4 versus explicitly labelled dev moving dependency. Retained real manager CLI and no-SDK contract; pinned packaging/release references."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/First-Boot.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/config.py",
+        "openhop_repeater/main/repeater/engine.py",
+        "openhop_repeater/main/openhop-plugin-manager.service",
+        "openHop_RepeaterUI/main/src/config/navigation.ts"
+      ],
+      "notes": "Added explicit monitor-is-not-no-TX warning and task-first multi-radio link; confirmed manager opt-out, onboarding and storage distinctions."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Hardware-Setup.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/radio-settings.json",
+        "openhop_repeater/main/repeater/config.py",
+        "openHop_RepeaterUI/main/src/components/configuration/RadioHardwareSettings.vue"
+      ],
+      "notes": "Parent reviewed complete page and source; task-first navigation, current main baseline, explicit save/apply/recovery boundaries. Integrated build, internal links, route compatibility and browser checks passed."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Identity-Management.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/config.py:_load_or_create_identity_key",
+        "openhop_repeater/main/repeater/handler_helpers/acl.py",
+        "openhop_repeater/main/repeater/handler_helpers/mesh_cli.py",
+        "openhop_repeater/main/tests/test_identity_collision_preflight.py"
+      ],
+      "notes": "Preserved detailed identity-key fallback/inline-null behavior, ACL persistence and optional companion-history semantics; refreshed evidence from dev snapshots to frozen main.",
+      "feature_follow_up": {
+        "sources": [
+          "openHop_RepeaterUI/src/views/RoomServers.vue",
+          "openHop_RepeaterUI/src/views/Companions.vue",
+          "openHop_RepeaterUI/src/components/modals/ImportRepeaterContactsModal.vue",
+          "openhop_repeater/repeater/web/companion_endpoints.py",
+          "openhop_repeater/repeater/handler_helpers/room_server.py"
+        ],
+        "notes": "Added hosted-room administration and companion contact seeding. Exact controls, API-only selected-room clear-all, restart/registration boundaries, capacity trimming, favourite/path overwrite and persistence warnings verified against frozen backend/UI."
+      }
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Installation.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/manage.sh",
+        "openhop_repeater/main/pyproject.toml",
+        "openhop_repeater/main/config.yaml.example",
+        "openhop_repeater/main/scripts/proxmox-install.sh",
+        "openhop_repeater/main/openhop-plugin-manager.service"
+      ],
+      "notes": "Made stable main the default install/upgrade path, retained explicit dev distinction and Core pin, documented actual manage.sh actions/dialog flag, preserved legacy-helper and native provisioning boundaries. Applied stable OPENHOP_BRANCH override consistently in the short Proxmox recipe too."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/KISS-Setup.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/config.py:create_radio",
+        "openhop_repeater/main/setup-radio-config.sh"
+      ],
+      "notes": "Clarified explicit 9600 examples versus actual omitted-key KISS 115200 factory default; retained verified text-substitution hazard and CSMA timing details."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Network-Planning.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/config.py",
+        "openhop_repeater/main/repeater/engine.py",
+        "openHop_RepeaterUI/main/src/config/navigation.ts"
+      ],
+      "notes": "Parent reviewed complete page and source; task-first navigation, current main baseline, explicit save/apply/recovery boundaries. Integrated build, internal links, route compatibility and browser checks passed."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Performance-Tuning.md",
+      "status": "audited-unchanged",
+      "sources": [
+        "openhop_repeater/main/repeater/engine.py",
+        "openhop_repeater/main/repeater/web/api_endpoints.py:crc_error_history",
+        "openhop_repeater/main/docs/network-usage.md",
+        "openhop_repeater/main/repeater/data_acquisition/storage_collector.py"
+      ],
+      "notes": "No factual drift found in reviewed controls: score changes delay, neighbour metrics do not route, timing uses airtime factors, CRC has no implicit row limit, and MQTT payload is included in network traffic."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Transport-Keys.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/region_map_builder.py",
+        "openhop_repeater/main/tests/test_region_map_wiring.py",
+        "openhop_repeater/main/repeater/web/api_endpoints.py:transport_keys"
+      ],
+      "notes": "Confirmed public/private region scope, wildcard unscoped policy, default reply inheritance and stored-key exposure; preserved accurate detail and updated main evidence."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Troubleshooting.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/config.py:disconnected_modems",
+        "openhop_repeater/main/repeater/web/auth_endpoints.py",
+        "openhop_repeater/main/manage.sh",
+        "openhop_repeater/main/repeater/plugins/runtime.py"
+      ],
+      "notes": "Corrected ambiguous admin/guest web-login guidance, added current cheap disconnected-modem status versus initialization distinction and multi-radio diagnostics. Preserved no-TX, upgrade helper and plugin recovery boundaries."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Web-Dashboard.md",
+      "status": "audited-changed",
+      "sources": [
+        "openHop_RepeaterUI/main/src/config/navigation.ts",
+        "openHop_RepeaterUI/main/src/components/configuration/TransmissionDelays.vue",
+        "openHop_RepeaterUI/main/src/components/configuration/BackupRestore.vue",
+        "openhop_repeater/main/repeater/web/api_endpoints.py:config_export",
+        "openhop_repeater/main/repeater/web/update_endpoints.py",
+        "openHop_RepeaterUI/main/src/views/Plugins.vue"
+      ],
+      "notes": "Added current Appearance navigation, linked parent multi-radio guide, relabelled main baseline and refreshed evidence. Preserved full configuration-only backup warning, TX delay UI unit mismatch, history accounting and plugin trust/recovery details.",
+      "feature_follow_up": {
+        "sources": [
+          "openHop_RepeaterUI/src/components/configuration/DatabaseManagement.vue",
+          "openhop_repeater/repeater/web/api_endpoints.py",
+          "openhop_repeater/repeater/data_acquisition/sqlite_handler.py"
+        ],
+        "notes": "Added supported Database panel inspection, unlock/confirmation workflow, exact purge-all and related-deletion scope, partial-result/readback cautions and compaction; distinguished immediate database changes from saved configuration and manual offline SQL."
+      }
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/backup-and-updates.md",
+      "status": "new-source-reviewed",
+      "sources": [
+        "openhop_repeater/main/repeater/web/api_endpoints.py",
+        "openhop_repeater/main/repeater/web/update_endpoints.py",
+        "openhop_repeater/main/manage.sh",
+        "openHop_RepeaterUI/main/src/components/configuration/BackupRestore.vue"
+      ],
+      "notes": "Parent reviewed complete page and source; task-first navigation, current main baseline, explicit save/apply/recovery boundaries. Integrated build, internal links, route compatibility and browser checks passed."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/changelog.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/release_notes.json",
+        "openhop_repeater/main/pyproject.toml",
+        "openhop_repeater/main/.github/workflows/docker-publish.yml",
+        "openhop_repeater/dev/pyproject.toml"
+      ],
+      "notes": "Preserved verified 1.1.5/Core 1.1.4 release highlights and explicit moving-dev dependency distinction; made upgrade comparison default to stable main."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/config-file.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/config.yaml.example",
+        "openhop_repeater/main/repeater/config.py",
+        "openhop_repeater/main/repeater/engine.py",
+        "openhop_core/main/src/openhop_core/rf_fabric/fabric.py",
+        "openhop_repeater/main/repeater/plugins/storage.py",
+        "openHop_RepeaterUI/main/src/config/navigation.ts"
+      ],
+      "notes": "Rebased reference to public main, clarified forward/monitor/no_tx/no-radio boundaries, updated example sensor inventory and multi-radio task link. Preserved overlay/fan-out/default transport details and scoped RF front-end support. Main has no native MCP extra/listener, so none added.",
+      "feature_follow_up": {
+        "sources": [
+          "openhop_repeater/repeater/web/companion_endpoints.py"
+        ],
+        "notes": "Added contact-import workflow link and distinguished the import request limit from configured contact capacity."
+      }
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/docker.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/dockerfile",
+        "openhop_repeater/main/docker-entrypoint.sh",
+        "openhop_repeater/main/docker-compose.yml",
+        "openhop_repeater/main/repeater/plugins/container_supervisor.py",
+        "openhop_core/main/99-openhop-modem.rules"
+      ],
+      "notes": "Made minimal deployment stable-main by default. Confirmed Python 3.12, non-root UID/GID 15888, config/data persistence, two-process supervision and build-only PUID/PGID semantics; retained accurate device and update boundaries. No MCP ports advertised because absent main."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/home.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/config.py",
+        "openhop_repeater/main/repeater/engine.py",
+        "openHop_RepeaterUI/main/src/config/navigation.ts"
+      ],
+      "notes": "Parent reviewed complete page and source; task-first navigation, current main baseline, explicit save/apply/recovery boundaries. Integrated build, internal links, route compatibility and browser checks passed."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/index.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/config.py",
+        "openhop_repeater/main/repeater/engine.py",
+        "openHop_RepeaterUI/main/src/config/navigation.ts"
+      ],
+      "notes": "Parent reviewed complete page and source; task-first navigation, current main baseline, explicit save/apply/recovery boundaries. Integrated build, internal links, route compatibility and browser checks passed."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/letsmesh-integration.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/data_acquisition/mqtt_handler.py",
+        "openhop_repeater/main/repeater/presets/meshat-se.yaml",
+        "openhop_repeater/main/tests/test_mqtt_publish_integration.py"
+      ],
+      "notes": "Relabelled merged neighbour publication as main behavior and refreshed source evidence. Preserved broker-specific opt-in, scope-query RF activity, identity-derived JWT and accounting semantics."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/multi-radio.md",
+      "status": "new-source-reviewed",
+      "sources": [
+        "openhop_repeater/main/repeater/config.py",
+        "openhop_repeater/main/repeater/engine.py",
+        "openhop_core/main/src/openhop_core/rf_fabric/fabric.py",
+        "openHop_RepeaterUI/main/src/components/configuration/RadioHardwareSettings.vue"
+      ],
+      "notes": "Parent reviewed complete page and source; task-first navigation, current main baseline, explicit save/apply/recovery boundaries. Integrated build, internal links, route compatibility and browser checks passed."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/openhop-usb-and-tcp-setup.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/config.py:create_radio",
+        "openhop_repeater/main/repeater/config.py:disconnected_modems",
+        "openhop_repeater/main/config.yaml.example",
+        "openHop_RepeaterUI/main/src/config/navigation.ts"
+      ],
+      "notes": "Preserved exact USB/TCP key spellings, omitted-key 22dBm/16 defaults and sync-word warning behavior; added live connectivity versus process-health distinction and multi-radio link. Updated main evidence."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/plugin-administration.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/plugins/__main__.py",
+        "openhop_repeater/main/repeater/plugins/manager.py",
+        "openhop_repeater/main/repeater/plugins/runtime.py",
+        "openhop_repeater/main/repeater/plugins/storage.py",
+        "openhop_repeater/main/repeater/web/plugin_endpoints.py",
+        "openhop_repeater/main/repeater/web/http_server.py",
+        "openHop_RepeaterUI/main/src/views/Plugins.vue"
+      ],
+      "notes": "Preserved verified manager options, socket fallback, install/update provenance, unknown outcomes, retained-data uninstall, config-only export and selected-root disable limitation. Refreshed development evidence to current main."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/plugin-development.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/plugins/manifest.py",
+        "openhop_repeater/main/repeater/plugins/runtime.py",
+        "openhop_repeater/main/repeater/plugins/manager.py",
+        "openhop_repeater/main/repeater/plugins/__main__.py",
+        "openhop_repeater/main/repeater/plugins/ipc.py",
+        "openhop_repeater/main/pyproject.toml"
+      ],
+      "notes": "Kept complete heartbeat tutorial and exact --plugins-root/--socket/--log-level CLI, no-SDK warning, wheel/environment and trusted-code boundaries. Updated main evidence; no build/runtime execution performed per task scope.",
+      "feature_follow_up": {
+        "sources": [
+          "openhop-plugin-catalogue/schema/catalogue.schema.json",
+          "openhop-plugin-catalogue/docs/third-party-apps.md",
+          "openhop-plugin-catalogue/docs/plugin-testing.md"
+        ],
+        "notes": "Final feature-inventory follow-up corrected all 11 required catalogue submission fields and documented metadata-only third-party PRs and manual approval/merge for every release. Parent checked table labels programmatically against the frozen schema."
+      }
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/plugins.md",
+      "status": "audited-changed",
+      "sources": [
+        "openHop_RepeaterUI/main/src/views/Plugins.vue",
+        "openHop_RepeaterUI/main/src/components/configuration/WebSettings.vue",
+        "openhop_repeater/main/repeater/plugins/manager.py",
+        "openhop_repeater/main/repeater/web/http_server.py"
+      ],
+      "notes": "Preserved detailed dashboard-first install/settings/update/removal instructions, UI-only status, catalog-versus-local enablement, local-wheel metadata recovery and selected-root enablement caveat. Updated frozen main source links."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/policies.md",
+      "status": "new-source-reviewed",
+      "sources": [
+        "openhop_repeater/main/repeater/policy_engine.py",
+        "openhop_repeater/main/repeater/web/api_endpoints.py",
+        "openHop_RepeaterUI/main/src/components/configuration/PolicyEngineSettings.vue"
+      ],
+      "notes": "Parent reviewed complete page and source; task-first navigation, current main baseline, explicit save/apply/recovery boundaries. Integrated build, internal links, route compatibility and browser checks passed."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/proxmox-lxc.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/scripts/proxmox-install.sh",
+        "openhop_repeater/main/scripts/openhop-update",
+        "openhop_repeater/main/manage.sh"
+      ],
+      "notes": "Found installer fetched from main still defaults to cloning dev. Stable command now explicitly exports OPENHOP_BRANCH=main and documents the raw default; retained privileged LXC/console/USB/CH341/update side effects and exact actual defaults."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/security-and-authentication.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/web/auth_endpoints.py",
+        "openhop_repeater/main/repeater/web/auth/cherrypy_tool.py",
+        "openhop_repeater/main/tests/test_setup_authorization_hardening.py",
+        "openhop_repeater/main/repeater/engine.py",
+        "openhop_repeater/main/pyproject.toml"
+      ],
+      "notes": "Preserved administrator-equivalent API token versus JWT/mesh guest distinction, anonymous provisioning limits and plugin trust. Added restore no-TX/multi-radio caveat. Confirmed native MCP absent from main and did not import skill-only features."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/sensors.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/web/api_endpoints.py:sensors_config_update",
+        "openhop_repeater/main/repeater/sensors/bme680.py",
+        "openhop_repeater/main/repeater/sensors/lafvin_ups_3s.py",
+        "openhop_repeater/main/repeater/sensors/victron_vedirect.py",
+        "openhop_repeater/main/repeater/sensors/modem_stats_discovery.py",
+        "openHop_RepeaterUI/main/src/components/configuration/SensorManagerSettings.vue",
+        "openHop_RepeaterUI/main/src/views/Sensors.vue"
+      ],
+      "notes": "Retained accurate built-in sensor versus application plugin boundary, restart-only poller adoption, per-modem masked credentials, HTTP port 80, descriptor/discovery limits and serial acquisition caveats. Changed stale dev label and pinned main evidence."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/setup.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/config.py",
+        "openhop_repeater/main/repeater/engine.py",
+        "openHop_RepeaterUI/main/src/config/navigation.ts"
+      ],
+      "notes": "Parent reviewed complete page and source; task-first navigation, current main baseline, explicit save/apply/recovery boundaries. Integrated build, internal links, route compatibility and browser checks passed."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/uninstallation.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/manage.sh:uninstall_repeater",
+        "openhop_repeater/main/docker-compose.yml",
+        "openhop_repeater/main/repeater/plugins/manager.py:uninstall"
+      ],
+      "notes": "Confirmed destructive one-confirmation native deletion including default plugin root, best-effort /tmp config-only backup, custom-root exception and non-destructive Compose down. Updated exact main authority."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/what-is-openhop-repeater.md",
+      "status": "audited-changed",
+      "sources": [
+        "openhop_repeater/main/repeater/config.py",
+        "openhop_repeater/main/repeater/engine.py",
+        "openHop_RepeaterUI/main/src/config/navigation.ts"
+      ],
+      "notes": "Parent reviewed complete page and source; task-first navigation, current main baseline, explicit save/apply/recovery boundaries. Integrated build, internal links, route compatibility and browser checks passed."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-unraid/index.md",
+      "status": "audited-changed",
+      "sources": [
+        "OpenHop-Unraid-App/main/templates/openhop-repeater.xml"
+      ],
+      "notes": "Preserved one-app main/dev selector, bridge ports and nonprivileged defaults; explained root versus privileged distinction, per-radio devices and multi-radio backend pointer."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-unraid/installation.md",
+      "status": "audited-changed",
+      "sources": [
+        "OpenHop-Unraid-App/main/templates/openhop-repeater.xml",
+        "openhop_repeater/main/docker-entrypoint.sh",
+        "openhop_repeater/main/dockerfile",
+        "openhop_repeater/main/repeater/plugins/container_supervisor.py",
+        "openhop_repeater/main/repeater/plugins/storage.py",
+        "openhop_repeater/main/repeater/config.py"
+      ],
+      "notes": "Corrected dev-only supervisor claim; confirmed seeded credentials differ from HA add-on generated ones; published HTTP host port versus modem TCP destination; stopped config+data backups, channel downgrade caveat and private diagnostic output."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-unraid/usb-device-setup.md",
+      "status": "audited-changed",
+      "sources": [
+        "OpenHop-Unraid-App/main/templates/openhop-repeater.xml",
+        "OpenHop-Unraid-App/main/docs/usb-device-setup.md",
+        "openhop_repeater/main/repeater/config.py"
+      ],
+      "notes": "Retained exact Unraid Device workflow/nonprivileged root defaults and stable by-id guidance; corrected setup-only route for existing installations, per-radio mapping and reconnect behavior."
+    },
+    {
+      "path": "src/content/docs/start-here.md",
+      "status": "new-source-reviewed",
+      "sources": [
+        "openhop_repeater/main/repeater/config.py",
+        "openhop_repeater/main/repeater/engine.py",
+        "openHop_RepeaterUI/main/src/config/navigation.ts"
+      ],
+      "notes": "Parent reviewed complete page and source; task-first navigation, current main baseline, explicit save/apply/recovery boundaries. Integrated build, internal links, route compatibility and browser checks passed."
+    }
+  ],
+  "review_scope": "Current upstream main across all documented components, plus newest Repeater dev and its Core dependency.",
+  "reviewed_development": {
+    "openhop_repeater": {
+      "repository": "https://github.com/openhop-dev/openhop_repeater",
+      "ref": "12e3569b8e0a8c7ba93cb290feabbe9f2aa40038",
+      "comparison": "Only pyproject.toml differs from reviewed main: Core dependencies resolve from Git dev instead of the stable 1.1.4 pin. Application and OpenAPI files are identical."
+    },
+    "openHop_RepeaterUI": {
+      "repository": "https://github.com/openhop-dev/openHop_RepeaterUI",
+      "ref": "9aa488dcf97993d8475160d8dfae8f304f6b9f6a",
+      "comparison": "Tree identical to reviewed main."
+    },
+    "openhop_core": {
+      "repository": "https://github.com/openhop-dev/openhop_core",
+      "ref": "95fd8f0aa719a648e5ad13fe009313530b8d6748",
+      "comparison": "Reviewed as Repeater dev dependency. Only project/runtime version and the matching version test differ from main (1.1.4 to 1.1.5.dev0)."
+    }
+  },
+  "excluded_feature_branches": [
+    "mcp"
+  ]
+}

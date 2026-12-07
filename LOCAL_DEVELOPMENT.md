@@ -50,7 +50,10 @@ If a local sibling repo exists at:
 ../openhop_repeater/repeater/web/openapi.yaml
 ```
 
-the checked-in repeater OpenAPI file will be refreshed from that source.
+the checked-in repeater OpenAPI file is refreshed with `git show` from the
+reviewed Repeater revision in `docs-sources.json`, **not** from that checkout's
+active branch or unpublished edits. Fetch the required upstream history when
+that revision is missing. Review the full generated diff before committing.
 
 To build against a specific Repeater Git ref without switching the sibling
 checkout, set `OPENHOP_REPEATER_OPENAPI_REF`. For example, to use the fetched
@@ -69,6 +72,33 @@ If that local repo is not present, the docs site falls back to the checked-in sp
 ```text
 public/openapi/repeater.yaml
 ```
+
+## Validate the built site
+
+```bash
+python3 -m unittest discover -s scripts/tests -v
+python3 scripts/check-docs.py
+```
+
+Run `npm run build` before the second command. The checker verifies generated
+internal links, assets and fragment targets, required page metadata and syntax
+for Bash, Python and JSON fences. It does not execute examples or contact live
+radios, APIs, installers or external websites. Other fence languages are listed
+as unchecked, not silently counted as passes.
+
+YAML/frontmatter parsing additionally uses PyYAML when available. For a complete
+YAML syntax pass, use a disposable validation environment:
+
+```bash
+python3 -m venv .venv-docs
+.venv-docs/bin/python -m pip install PyYAML
+.venv-docs/bin/python scripts/check-docs.py --require-yaml
+```
+
+Keep that environment out of Git. Preview after building (`npm run preview`),
+then check the exact edited routes, search, desktop/mobile navigation and both
+themes. The source inventory and maintenance process are explained on
+[Source Baseline and Maintenance](https://docs.openhop.dev/documentation-status/).
 
 ## Content Locations
 

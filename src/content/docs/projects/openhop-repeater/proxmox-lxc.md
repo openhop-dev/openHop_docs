@@ -1,11 +1,11 @@
 ---
 title: Proxmox LXC Installation
-description: Create and operate a Debian 13 openHop Repeater LXC on Proxmox VE using the current dev installer.
+description: Create and operate a Debian 13 openHop Repeater LXC on Proxmox VE using the current installer.
 sidebar:
   order: 4.75
 ---
 
-The current `dev` installer creates a dedicated Debian 13 LXC for openHop
+The current installer on `main` creates a dedicated Debian 13 LXC for openHop
 Repeater. It supports CH341 USB-to-SPI radios and openHop Modems connected over
 TCP or USB.
 
@@ -44,20 +44,24 @@ The prompted root password protects password-based root login, but the Proxmox
 console is configured for root auto-login. Keep Proxmox administration itself
 restricted to trusted operators.
 
-## Install the current dev script
+<span id="install-the-current-dev-script"></span>
+
+## Install the current stable script
 
 Run this on the Proxmox host:
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/openhop-dev/openhop_repeater/dev/scripts/proxmox-install.sh)"
+OPENHOP_BRANCH=main bash -c "$(curl -fsSL https://raw.githubusercontent.com/openhop-dev/openhop_repeater/main/scripts/proxmox-install.sh)"
 ```
 
 Do not use `curl ... | bash` for this interactive installer. Its prompts read
 from standard input, so piping the script directly into Bash can make the prompts
 consume script lines as answers.
 
-The fetched installer defaults to cloning the Repeater `dev` branch. The Git
-branch can be changed at its prompt.
+The raw installer defaults to cloning `dev`, even when fetched from `main`.
+The command above explicitly sets `OPENHOP_BRANCH=main`; confirm **Git branch**
+is `main` in the prompt and effective summary. Choose `dev` only for deliberate
+unreleased testing.
 
 ## Installer prompts and defaults
 
@@ -73,7 +77,7 @@ branch can be changed at its prompt.
 | VLAN ID | None |
 | Root filesystem storage | `local-lvm` |
 | Template storage | `local` |
-| Git branch | `dev` |
+| Git branch | `main` with the command above; raw script default is `dev` |
 | Root password | `openHop1!` |
 | Host-side CH341 udev rule | No |
 | Optional openHop Console WebUI | No |
@@ -268,6 +272,6 @@ The installer pre-seeds `sx1262_ch341`. Open the setup/configuration UI and sele
 
 ## Source
 
-- [Current dev installer](https://github.com/openhop-dev/openhop_repeater/blob/dev/scripts/proxmox-install.sh)
-- [Current dev README section](https://github.com/openhop-dev/openhop_repeater/tree/dev#proxmox-lxc-installation)
-- [LXC update helper](https://github.com/openhop-dev/openhop_repeater/blob/dev/scripts/openhop-update)
+- [Verified main installer](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/scripts/proxmox-install.sh)
+- [Verified main README section](https://github.com/openhop-dev/openhop_repeater/tree/633bced4a9971b69a43ac5b9efe680b8426abf99#proxmox-lxc-installation)
+- [LXC update helper](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/scripts/openhop-update)

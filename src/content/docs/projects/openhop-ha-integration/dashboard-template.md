@@ -22,6 +22,26 @@ dashboards/openhop_repeater_dashboard.yaml
 6. If the external sensor is not named `modem`, replace `_sensor_modem_` with
    that sensor's actual slug.
 
+## Management companion scripts
+
+Current main's comprehensive view also references
+[`examples/openhop_dashboard_scripts.yaml`](https://github.com/openhop-dev/openHop-HA-Integration/blob/8207a9ff3303861768d93d234015ac609a9510b8/examples/openhop_dashboard_scripts.yaml).
+Merge its top-level script mappings into the existing `scripts.yaml` included by
+`script: !include scripts.yaml`; do not overwrite existing scripts or add a second
+`script:` wrapper.
+
+Replace **every `EXAMPLE_CONFIG_ENTRY_ID`** with the actual integration entry ID
+selected in **Developer tools → Actions**. This is not `REPEATER_SLUG`. Rename
+`openhop_example_...` script IDs and matching dashboard targets for additional
+Repeaters, check Home Assistant configuration, then reload scripts. Remove script
+buttons if you are not installing the scripts.
+
+Response-only actions require a script with `response_variable`, not a direct
+Lovelace action call. The supplied write wrappers require explicit review;
+configuration and sensitive ACL inputs stay in the action editor/traces, not
+sensor attributes or public notifications. No schedule or automatic backend
+restart is installed. See the [upstream dashboard management guide](https://github.com/openhop-dev/openHop-HA-Integration/blob/8207a9ff3303861768d93d234015ac609a9510b8/docs/dashboard-management.md).
+
 ## Notes
 
 - the template uses built-in Home Assistant cards only
@@ -59,7 +79,7 @@ Alerts trigger after sustained state/threshold transitions, not repeatedly while
 a condition stays active. Home Assistant restarts and automation reloads reset
 the waiting timers.
 
-Source: [dashboard and blueprint guide at `fc60f15`](https://github.com/openhop-dev/openHop-HA-Integration/blob/fc60f15aed1473a65a0f4363cdb85b7c670736e8/README.md#dashboard-template).
+Source: [main dashboard and blueprint guide](https://github.com/openhop-dev/openHop-HA-Integration/blob/8207a9ff3303861768d93d234015ac609a9510b8/README.md#dashboard-template).
 
 ## Related
 

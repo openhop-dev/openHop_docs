@@ -32,6 +32,17 @@ A basic Repeater can:
 - act as a monitoring or observer node that uploads packet activity and mesh health to MQTT
 - run as a systemd service for unattended operation
 
+## Multiple radios on one node
+
+One host can manage several distinct radio/modem endpoints through RF Fabric,
+with one shared Repeater identity and packet-handling pipeline. Use this for a
+two-radio local/backhaul link or opposing directional/sector antennas. The
+forwarding mode matters: ordinary bridge selects one other radio, not all
+sectors, and the optional fan-out controls require exactly two radios.
+
+See [Multiple Radios and Sector Antennas](/projects/openhop-repeater/multi-radio/)
+for the exact dashboard path, setup, limitations and verification.
+
 ## More than packet forwarding
 
 openHop Repeater can also host higher-level MeshCore services.
@@ -55,7 +66,9 @@ See [Plugins](/projects/openhop-repeater/plugins/) for the operator guide and
 
 Policies let the Repeater enforce network behavior instead of blindly forwarding everything. A policy can allow or drop matching traffic as the mesh grows.
 
-Use this when you want a fixed node to have predictable rules for traffic handling rather than relying only on client-side behavior.
+Use this when you want a fixed node to have predictable rules for traffic handling rather than relying only on client-side behavior. Start with the
+[dashboard policy guide](/projects/openhop-repeater/policies/) for ordered rules,
+Log Only testing, save/apply behavior and recovery.
 
 ### Room server
 
@@ -79,7 +92,7 @@ openHop Repeater is not tied to one radio carrier. You choose a radio backend in
 | CH341 USB-SPI SX1262 adapter | `sx1262_ch341` | The SX1262 is reached through a CH341 USB-SPI adapter. |
 | Serial KISS TNC | `kiss` | You already have a KISS-compatible modem or TNC. |
 | openHop Modem over USB | `modem_usb` | A flashed ESP/nRF modem board is plugged into the Repeater host over USB serial. |
-| openHop Modem over LAN | `modem_tcp` | A flashed ESP modem board is on Wi-Fi or Ethernet and exposes the modem TCP service. |
+| openHop Modem over LAN | `modem_tcp` | A supported modem board with networking is on Wi-Fi or Ethernet and exposes the modem TCP service; check the board-specific capabilities. |
 | No RF hardware | `null` or `none` | You only need dashboard, API, room-server, companion, or development behavior. |
 
 This means you can run the same Repeater software with a Pi radio HAT, an outdoor SPI radio box, a USB-connected modem, or a Wi-Fi/Ethernet modem located somewhere else on the LAN.

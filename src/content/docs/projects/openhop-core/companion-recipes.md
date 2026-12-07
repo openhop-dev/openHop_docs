@@ -53,9 +53,9 @@ Nonempty command replies are sent asynchronously as CLI_DATA without delivery-AC
 waiting, using a known direct path or the companion's flood scope. Stopping the
 companion cancels delayed remote replies.
 
-Source: [companion message processing](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/companion/base_events.py).
+Source: [companion message processing](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/companion/base_events.py).
 
-Source: [current send operations](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/companion/base_send.py).
+Source: [current send operations](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/companion/base_send.py).
 
 ## Sensor or automation gateway
 
@@ -176,7 +176,7 @@ to record outgoing history, not as delivery confirmation. Direct events carry
 include `packet_hash` as bytes. CLI text and channel binary data do not emit this
 event; `send_confirmed` remains the separate acknowledgement notification.
 
-Source: [callback ownership](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/companion/base_callbacks.py).
+Source: [callback ownership](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/companion/base_callbacks.py).
 
 ## Preferences, scope, and radio controls
 
@@ -223,8 +223,8 @@ when a scope is configured, and an all-zero override is rejected. There is no
 per-message force-unscoped option; changing sticky unscoped state affects other
 sends.
 
-Source: [send implementation](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/companion/base_send.py)
-and [complete OHREG2 frame extension contract](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/docs/openhop-frame-extensions.md).
+Source: [send implementation](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/companion/base_send.py)
+and [complete OHREG2 frame extension contract](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/docs/openhop-frame-extensions.md).
 
 ## Models
 
@@ -243,7 +243,7 @@ The current public data models include:
 | `MessageEvent`, `ChannelMessageEvent`, `ChannelDataEvent` | Structured callback payloads |
 
 Inspect the pinned
-[`models.py`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/companion/models.py)
+[`models.py`](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/companion/models.py)
 for exact fields. Do not serialize object internals as a stable external schema unless
 the application owns and versions that schema.
 

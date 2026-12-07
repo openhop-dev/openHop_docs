@@ -434,15 +434,15 @@ created outside its plugin directory. Removing one plugin is separate from
 
 ## Implementation references
 
-Behavior checked against Repeater development snapshot `3c4bf3a9586d1e0b3871091649bc3fd09da3b662` and
-RepeaterUI development snapshot `334e302cc9eff1f6c08ab4093bd5599f58861715`.
+Behavior checked against Repeater `main` snapshot `633bced4a9971b69a43ac5b9efe680b8426abf99` and
+RepeaterUI `main` snapshot `0522d554d0e26840509cea3a7b0eff55ab8facb7`.
 
-- [Frontend selection and recovery controls](https://github.com/openhop-dev/openHop_RepeaterUI/blob/334e302cc9eff1f6c08ab4093bd5599f58861715/src/components/configuration/WebSettings.vue) and [dashboard navigation](https://github.com/openhop-dev/openHop_RepeaterUI/blob/334e302cc9eff1f6c08ab4093bd5599f58861715/src/config/navigation.ts)
-- [Primary and plugin-path static serving](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/web/http_server.py)
-- [Frontend configuration and configuration-only export](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/web/api_endpoints.py) and [Backup & Restore UI](https://github.com/openhop-dev/openHop_RepeaterUI/blob/334e302cc9eff1f6c08ab4093bd5599f58861715/src/components/configuration/BackupRestore.vue)
+- [Frontend selection and recovery controls](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/components/configuration/WebSettings.vue) and [dashboard navigation](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/config/navigation.ts)
+- [Primary and plugin-path static serving](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/http_server.py)
+- [Frontend configuration and configuration-only export](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/api_endpoints.py) and [Backup & Restore UI](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/components/configuration/BackupRestore.vue)
 
-- [Upstream plugin guide](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/docs/plugins.md)
-- [Configuration defaults](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/config.yaml.example)
-- [API handlers](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/web/plugin_endpoints.py) and [OpenAPI](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/web/openapi.yaml)
-- [Lifecycle manager](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/plugins/manager.py), [runtime](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/plugins/runtime.py), and [storage](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/plugins/storage.py)
-- [Native provisioning](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/manage.sh), [service unit](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/openhop-plugin-manager.service), and [container supervisor](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/plugins/container_supervisor.py)
+- [Upstream plugin guide](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/docs/plugins.md)
+- [Configuration defaults](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/config.yaml.example)
+- [API handlers](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/plugin_endpoints.py) and [OpenAPI](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/openapi.yaml)
+- [Lifecycle manager](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/plugins/manager.py), [runtime](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/plugins/runtime.py), and [storage](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/plugins/storage.py)
+- [Native provisioning](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/manage.sh), [service unit](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/openhop-plugin-manager.service), and [container supervisor](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/plugins/container_supervisor.py)

@@ -48,15 +48,23 @@ all transmitters still share the channel.
 
 ## Multi-radio backhaul
 
-The optional `radios:` list can join radios with different frequencies or modem
-types through RF Fabric. Validate each segment's modulation and legal power
-separately. `fabric.tx_mode: bridge` selects a different radio from the last
-receiver; with more than two radios it selects the first other entry, not every
-interface. With no prior reception it falls back to the default radio.
+The optional `radios:` list joins supported radios through RF Fabric. Radios can
+serve the same channel with opposing sector antennas, or different channels for
+a local/backhaul link. Validate each radio's settings, antenna isolation and
+legal power separately.
 
-This is not automatic route selection or independent repeaters per interface.
-Plan loops and recovery deliberately, and check the actual RX/TX path under load.
-See [Multiple radios](/projects/openhop-repeater/hardware-setup/#multiple-radios).
+With the current Core, `fabric.tx_mode: bridge` selects a different radio from
+**this packet's ingress**. With more than two radios it selects the first other
+entry in configuration order, not every interface. Locally originated traffic
+uses the default radio unless the exactly-two-radio originated fan-out option
+is enabled. Optional **Repeat on ingress** also requires exactly two radios and
+bridge mode.
+
+This is not automatic best-path selection, all-sector broadcasting or
+independent repeaters per interface. Co-located radios can desensitize each
+other; a healthy transport is not proof of RF isolation. Plan loops and recovery
+deliberately, then verify both directional RX/TX paths under realistic traffic.
+See [Multiple Radios and Sector Antennas](/projects/openhop-repeater/multi-radio/).
 
 ## Rollout
 

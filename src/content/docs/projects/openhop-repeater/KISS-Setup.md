@@ -43,7 +43,9 @@ The main config file is `/etc/openhop_repeater/config.yaml`.
 
 Frequency/bandwidth values are in Hz and must match your mesh and local rules;
 this is an example, not a regional recommendation. KISS uses `baud_rate`, whereas
-the openHop USB backend uses `baudrate`.
+the openHop USB backend uses `baudrate`. The `9600` value above is an explicit
+example: if `kiss.baud_rate` is omitted, the current factory defaults to `115200`.
+Use the baud rate required by the installed TNC firmware, not a guessed default.
 
 ## Optional KISS timing
 

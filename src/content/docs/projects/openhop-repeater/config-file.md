@@ -7,9 +7,10 @@ sidebar:
 
 Reference for configuring openHop Repeater using `config.yaml`, installed at
 `/etc/openhop_repeater/config.yaml`. The authoritative, commented schema is
-`config.yaml.example` in the Repeater repository's `dev` branch, together with
+`config.yaml.example` in the Repeater repository's `main` branch, together with
 the runtime configuration readers (some optional settings are only defaulted in
-code). This page describes the current development implementation.
+code). This page describes current public `main`; development-only changes are
+not implied by the reference.
 
 Use the dashboard/API for normal configuration changes. Back up configuration
 and identity/state first, check the save result, and distinguish saved settings
@@ -53,11 +54,14 @@ Friendly name shown in logs, adverts, and the web UI.
 
 ### `repeater.mode`
 
-Optional TX mode:
+TX mode (default `forward`):
 
-- `forward` repeats traffic normally
-- `monitor` keeps RX and higher-level services active but disables repeat forwarding
-- `no_tx` disables all transmit activity
+- `forward` repeats eligible traffic normally.
+- `monitor` stops repeat forwarding but still allows local TX, including adverts,
+  companion messages and other locally originated traffic. It is not receive-only.
+- `no_tx` blocks forwarding and local transmissions through Repeater. Hardware
+  remains initialized for RX; use a null-radio configuration when no RF device
+  should be opened. A mode change is not a physical RF isolation switch.
 
 ### `repeater.latitude` / `repeater.longitude`
 
@@ -360,6 +364,8 @@ The current example config includes these sensor types:
 - `ens210`
 - `shtc3`
 - `bme280`
+- `bme680`
+- `victron_vedirect`
 - `waveshare_ups_d`
 - `waveshare_ups_e`
 - `openhop_modem`
@@ -460,6 +466,9 @@ These values belong inside each companion's `settings` mapping. Restart after
 editing it. Message history excludes CLI traffic and starts recording only when
 enabled; a sent row is not proof of delivery. See
 [Companion message history](/projects/openhop-repeater/identity-management/#optional-companion-message-history).
+Use [Import contacts](/projects/openhop-repeater/identity-management/#import-contacts-into-a-companion)
+to seed an active companion from stored Repeater adverts; the dialog's import
+limit does not change `settings.max_contacts`.
 
 For key generation and imports, see [Identity Management](/projects/openhop-repeater/identity-management/).
 
@@ -548,7 +557,8 @@ serially, not simultaneously. Each radio has its own duty-cycle gate. One send
 can succeed while another is refused; a relay counts as forwarded if at least
 one sends, and directed companion traffic still waits for one ACK from either
 radio. Fan-out adds airtime and is not a promise of two successful transmissions.
-See the [dashboard RF Fabric workflow](/projects/openhop-repeater/hardware-setup/#multiple-radios).
+See the task-first [multi-radio setup guide](/projects/openhop-repeater/multi-radio/)
+for the dashboard workflow and per-direction verification.
 
 ## Radio Backend Selection
 
@@ -874,7 +884,7 @@ When `base_topic` is omitted, the `mqtt` format derives
 
 ### Periodic neighbour publication
 
-The development branch can publish a zero-hop neighbour and region-scope table
+Current `main` can publish a zero-hop neighbour and region-scope table
 to the MC2MQTT `neighbors` topic. It is opt-in per broker because some brokers
 reject unknown topics and close the connection.
 
@@ -1126,10 +1136,10 @@ sx1262:
 
 ## Implementation references
 
-- [Commented configuration](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/config.yaml.example)
-- [Radio factory and RF Fabric overlays/routing](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/config.py)
-- [Multi-radio overlay and fan-out regressions](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/tests/test_multi_radio_stack.py)
-- [Plugin path and catalogue defaults](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/plugins/storage.py)
-- [Live-update regression coverage](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/tests/test_flood_rx_delay_wiring.py)
-- [RepeaterUI navigation](https://github.com/openhop-dev/openHop_RepeaterUI/blob/334e302cc9eff1f6c08ab4093bd5599f58861715/src/config/navigation.ts)
-- [Keyless map implementation](https://github.com/openhop-dev/openHop_RepeaterUI/blob/334e302cc9eff1f6c08ab4093bd5599f58861715/src/utils/mapTiles.ts)
+- [Commented configuration](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/config.yaml.example)
+- [Radio factory and RF Fabric overlays/routing](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/config.py)
+- [Multi-radio overlay and fan-out regressions](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/tests/test_multi_radio_stack.py)
+- [Plugin path and catalogue defaults](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/plugins/storage.py)
+- [Live-update regression coverage](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/tests/test_flood_rx_delay_wiring.py)
+- [RepeaterUI navigation](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/config/navigation.ts)
+- [Keyless map implementation](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/utils/mapTiles.ts)

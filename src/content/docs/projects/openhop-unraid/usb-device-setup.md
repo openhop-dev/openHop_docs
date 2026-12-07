@@ -42,9 +42,18 @@ Example:
 
 ## Configure Repeater
 
-Open `http://<unraid-ip>:8000/setup`, choose the matching openHop USB or KISS
-backend, and enter the exact container device path. Confirm the baud rate and all
-mesh/RF settings before transmitting.
+Open the container's **WebUI** shortcut (or `http://<unraid-ip>:8000/` using your
+published web port). During first-run onboarding, choose the matching openHop
+USB (`modem_usb`) or KISS (`kiss`) backend and enter the exact **container** device
+path. After onboarding, use Repeater's radio configuration rather than revisiting
+`/setup`; save and restart the container if prompted. Confirm the baud rate and
+all mesh/RF settings before transmitting.
+
+For [Multi-radio](/projects/openhop-repeater/multi-radio/), add a distinct Device
+mapping for each serial radio and use each exact path in that radio's transport
+block. Do not assign one serial interface to multiple radios/containers. A
+`by-id` name stabilizes host identification, but Docker must reopen a disconnected
+device; restart or recreate the container after reconnection.
 
 ## Verify
 
@@ -60,6 +69,10 @@ docker exec openHop-Repeater ls -l /dev/ttyACM0
 ```
 
 Replace the example with the configured path.
+
+Inspect output locally and redact private paths/addresses or credentials before
+sharing logs. Source: [official USB setup guide](https://github.com/openhop-dev/OpenHop-Unraid-App/blob/d5d46dab94ca5dbb280d3f15c17f55d873956be9/docs/usb-device-setup.md)
+and [non-privileged template](https://github.com/openhop-dev/OpenHop-Unraid-App/blob/d5d46dab94ca5dbb280d3f15c17f55d873956be9/templates/openhop-repeater.xml).
 
 ## Troubleshooting
 

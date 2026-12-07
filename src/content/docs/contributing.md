@@ -25,14 +25,22 @@ description: One-line summary shown in metadata and previews.
 ---
 ```
 
-3. Write content using standard Markdown, or MDX where required.
-4. Run `npm run dev` and verify the page appears in the sidebar. This command
-   runs the OpenAPI synchronization hook and may update the tracked
-   `public/openapi/repeater.yaml` file from a sibling Repeater checkout. Inspect
-   that diff before committing and use the exact-ref workflow in
+3. Write a task-first guide: prerequisites, exact dashboard controls, what is
+   saved versus applied, how to verify it and how to recover. Inspect the
+   committed implementation and UI; do not turn an uncertain chat answer into
+   a product limit. See the [source baseline](/documentation-status/).
+4. Add a Repeater page to the appropriate task group in `astro.config.mjs` and
+   link it from the project overview/directory. Other project sections generate
+   their sidebar entries automatically. Preserve existing routes and anchors.
+5. Run `npm run build`, then `python3 scripts/check-docs.py`. Preview the built
+   pages and check navigation, search and narrow layouts. See
    [LOCAL_DEVELOPMENT.md](https://github.com/openhop-dev/openHop_docs/blob/dev/LOCAL_DEVELOPMENT.md)
-   when reproducibility matters.
-5. Open a pull request.
+   for setup and optional YAML validation. Dev/build synchronize the OpenAPI
+   spec from the reviewed revision in `docs-sources.json` when a sibling
+   Repeater checkout exists; inspect any generated spec diff.
+6. Open a focused pull request against `openhop-dev/openHop_docs` → `dev`.
+   Include the implementation revision and verification actually performed;
+   publication is a separate maintainer step.
 
 ## Naming conventions
 

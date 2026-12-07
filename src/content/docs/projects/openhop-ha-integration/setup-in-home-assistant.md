@@ -7,13 +7,13 @@ sidebar:
 
 After installation:
 
-1. Open `Settings` -> `Devices & Services`.
-2. Click `Add Integration`.
-3. Search for `openHop Repeater`.
-4. Enter:
-   - repeater host or IP
-   - repeater API port
-   - repeater admin password
+1. Open **Settings → Devices & services**.
+2. Select **Add integration**.
+3. Search for **openHop Repeater**.
+4. In **Connect to openHop Repeater**, enter:
+   - **Repeater IP address or hostname**: the Repeater host, not the modem
+   - **HTTP API port**: default `8000` (use the published host port for a container)
+   - **Admin password**: the current Repeater web admin password
 5. Submit the form.
 
 ## What happens during setup
@@ -24,15 +24,26 @@ The integration will:
 2. sign in as `admin`
 3. create a dedicated API token for Home Assistant
 4. store the token in the config entry
-5. stop using the admin password for normal polling
+5. stop using the admin password for normal polling (the password is not saved)
+
+This is a **Repeater API token**, not a Home Assistant long-lived token, a modem
+TCP token, or an RF owner/ACL credential. Use the current admin password rather
+than a factory example. The form does not accept an existing API token in the
+password field. Although host normalization accepts a URL, the client always
+constructs plain HTTP; entering `https://` does not enable TLS.
+
+If authentication expires, **Reconnect to openHop Repeater** asks for the current
+admin password and creates a replacement token. An unreachable API and failed
+login are separate setup errors; check the correct host/HTTP port before
+resetting credentials.
 
 ## Options
 
 The integration options let you change:
 
-- polling interval from 5 to 300 seconds; the default is 15 seconds
-- system uptime display unit
-- data size display unit
+- **Integration refresh interval (seconds)**: 5–300; default `15`
+- **System uptime display unit**: seconds, minutes, hours (default), or days
+- **Data size display unit**: bytes, kibibytes, mebibytes (default), or gibibytes
 - radio ID aliases (JSON), for explicitly preserving an existing radio identity
   when its backend ID changes
 
@@ -66,7 +77,8 @@ simultaneously present source/target IDs are rejected.
 The original target ID may return when the alias source is absent, allowing a
 single/multi-radio round trip without replacing the HA device. See
 [radio lifecycle behavior](/projects/openhop-ha-integration/entities-and-controls/#radio-child-devices)
-before permanently removing a device.
+before permanently removing a device. For backend topology and stable IDs, read
+[Multi-radio](/projects/openhop-repeater/multi-radio/).
 
 ## Authentication after a Repeater restart
 
@@ -76,8 +88,8 @@ SQLite. Preserve both Repeater's JWT secret and database. In the HA add-on,
 the legacy unmapped `/var/lib/pymc_repeater`. Lost authentication state can require
 reauthentication even when the integration's saved token has not changed.
 
-Source: integration dev
-[`fc60f15`](https://github.com/openhop-dev/openHop-HA-Integration/tree/fc60f15aed1473a65a0f4363cdb85b7c670736e8/custom_components/pymc_repeater),
+Source: integration main
+[`8207a9f`](https://github.com/openhop-dev/openHop-HA-Integration/tree/8207a9ff3303861768d93d234015ac609a9510b8/custom_components/pymc_repeater),
 including `coordinator.py` and `config_flow.py`.
 
 ## Naming

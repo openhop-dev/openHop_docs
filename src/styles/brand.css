@@ -318,6 +318,16 @@ div.header {
   border-left: 1px solid var(--site-right-rail-border);
 }
 
+/* Fit the allocated rail instead of a fixed sidebar-width child that clips
+   long task headings at ordinary desktop widths. */
+@media (min-width: 72rem) {
+  .right-sidebar-panel .sl-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
 .hero {
   border-radius: 1rem;
   padding: 1.75rem;

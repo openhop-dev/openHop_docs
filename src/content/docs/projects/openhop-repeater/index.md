@@ -1,42 +1,58 @@
 ---
 title: openHop Repeater Overview
-description: Operational docs for running openHop Repeater across SPI, CH341, KISS, openHop USB, and openHop TCP deployments.
+description: Install, connect, configure and operate an openHop Repeater, including multiple radios, sector antennas, policies, telemetry and recovery.
 sidebar:
   order: 1
 ---
 
-openHop Repeater is an always-on MeshCore infrastructure node built on top of openHop Core. It can forward mesh traffic, expose a dashboard and API, run policies, host room-server and companion identities, and use radio hardware ranging from Pi HATs to USB or TCP openHop Modems.
+openHop Repeater is an always-on MeshCore node running on your host. It manages
+packet forwarding, identities and services while reaching its radio through
+SPI, CH341, KISS, openHop USB or openHop TCP. New to the ecosystem? [Start here](/start-here/).
+
+## Choose your task
+
+| Task | Guide |
+| --- | --- |
+| Understand the product and hardware choices | [What is openHop Repeater?](/projects/openhop-repeater/what-is-openhop-repeater/) |
+| Install and bring up your first node | [Setup](/projects/openhop-repeater/setup/) → [First boot](/projects/openhop-repeater/first-boot/) |
+| Connect two or more modems, sector antennas or a local/backhaul pair | [Multiple Radios and Sector Antennas](/projects/openhop-repeater/multi-radio/) |
+| Run it in a container or appliance | [Docker](/projects/openhop-repeater/docker/), [Proxmox](/projects/openhop-repeater/proxmox-lxc/), [Home Assistant](/projects/openhop-ha-addon/) or [Unraid](/projects/openhop-unraid/) |
+| See packets, radio health and system state | [Web dashboard](/projects/openhop-repeater/web-dashboard/) |
+| Add sensors, modem diagnostics or GPS | [Sensor Manager](/projects/openhop-repeater/sensors/) and [USB/TCP setup](/projects/openhop-repeater/openhop-usb-and-tcp-setup/) |
+| Publish to an observer/MQTT service | [MQTT and LetsMesh](/projects/openhop-repeater/letsmesh-integration/) |
+| Allow, drop or log matching traffic | [Traffic policies](/projects/openhop-repeater/policies/) |
+| Host rooms or companion endpoints | [Identity management](/projects/openhop-repeater/identity-management/) |
+| Update, back up or recover the node | [Backups, updates and recovery](/projects/openhop-repeater/backup-and-updates/) |
+| Diagnose a problem | [Troubleshooting](/projects/openhop-repeater/troubleshooting/) |
 
 ## What this section covers
 
-- Installation and first boot flow
-- Runtime architecture and service behavior
-- Hardware and radio backend options, including CH341, KISS, openHop USB, and openHop TCP
-- Managed application and service plugins: catalogue installation, configuration, updates, and recovery
-- [Sensor Manager and live readings](/projects/openhop-repeater/sensors/), GPS, MQTT, and companion service configuration
-- [Multi-radio RF Fabric](/projects/openhop-repeater/hardware-setup/#multiple-radios), relay/originated fan-out, and per-radio monitoring
-- openHop Modem RF, sensor, and GPS integration
-- Operations, logs, and troubleshooting entry points
+The sidebar separates **Install and connect**, **Radios and forwarding**,
+**Operate and monitor**, and **Reference and development**. The
+[Documentation Directory](/projects/openhop-repeater/home/) lists every topic.
+The [Configuration Reference](/projects/openhop-repeater/config-file/) and
+[API Reference](/projects/openhop-repeater/api-reference/) are advanced references,
+not prerequisites for normal dashboard setup.
 
 ## Extend your Repeater
 
 Use [Plugins](/projects/openhop-repeater/plugins/) to install and manage external
-applications from the dashboard. Plugins run separately from Repeater and keep
-their own dependencies and persistent data. They are trusted applications, not
-sandboxed extensions.
+applications from the dashboard. Plugins run separately and keep their own
+dependencies and persistent data. They are trusted applications, not sandboxed
+extensions, and are separate from built-in sensor modules.
 
 Building an integration? [Plugin Development](/projects/openhop-repeater/plugin-development/)
-covers wheel packaging, manifests, runtime configuration, and application UI assets.
-Managed plugins are separate from the built-in sensor modules.
+covers packaging, manifests, runtime configuration and application UI assets.
 
 ## Useful links
 
-- Project repository: [openHop Repeater](https://github.com/openhop-dev/openhop_repeater)
+- [Repeater source repository](https://github.com/openhop-dev/openhop_repeater)
+- [Reviewed source baseline and documentation maintenance](/documentation-status/)
+- [Releases and development history](/projects/openhop-repeater/changelog/)
 
 ## Next step
 
-- Start with [What is openHop Repeater?](/projects/openhop-repeater/what-is-openhop-repeater/)
-- Then continue to [Setup](/projects/openhop-repeater/setup/)
-- Browse every topic in the [Documentation Directory](/projects/openhop-repeater/home/)
-- Jump straight to [Installation](/projects/openhop-repeater/installation/), [Proxmox LXC Installation](/projects/openhop-repeater/proxmox-lxc/), [Hardware Setup](/projects/openhop-repeater/hardware-setup/), [openHop Modem](/projects/openhop-modem/), [openHop USB/TCP Setup](/projects/openhop-repeater/openhop-usb-and-tcp-setup/), [KISS Setup](/projects/openhop-repeater/kiss-setup/), or [Troubleshooting](/projects/openhop-repeater/troubleshooting/)
-- For removal and data-retention choices, use [Uninstallation](/projects/openhop-repeater/uninstallation/)
+Follow [Setup](/projects/openhop-repeater/setup/) for a new node, or jump to
+[Multiple Radios and Sector Antennas](/projects/openhop-repeater/multi-radio/)
+for an existing installation. For deliberate removal and data-retention choices,
+use [Uninstallation](/projects/openhop-repeater/uninstallation/).

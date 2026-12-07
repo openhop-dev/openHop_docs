@@ -6,8 +6,8 @@ sidebar:
 ---
 
 This page migrates the legacy `docs/docs/api/core.md` and
-`docs/docs/api/protocol.md` topics. It tracks released openHop Core
-[`v1.1.4`](https://github.com/openhop-dev/openhop_core/tree/v1.1.4/src/openhop_core/protocol).
+`docs/docs/api/protocol.md` topics. It tracks upstream `main` at
+[`7a38fb59ef4ae`](https://github.com/openhop-dev/openhop_core/tree/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/protocol).
 Use current source/tests for exact signatures and wire-format changes.
 
 ## Packet
@@ -20,7 +20,18 @@ Packet bytes are a wire contract. Do not insert fields, change path interpretati
 or alter hash inputs without independent firmware vectors.
 
 Exact source:
-[`packet.py`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/protocol/packet.py)
+[`packet.py`](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/protocol/packet.py)
+
+Only payload version zero (`PAYLOAD_VER_1`) is accepted by this parser; higher
+version bits are reserved and rejected. Path length encodes both hop count and
+one-, two-, or three-byte hop hashes; do not assume it is always a byte count.
+The mesh packet payload cap is 184 bytes, distinct from a modem
+transport's 255-byte raw LoRa limit.
+
+Core exposes packet observation and generic control/raw payload primitives, not
+a high-level firmware OTA updater at this revision. Seeing update-related bytes
+in a capture is not authorization to install firmware and is not evidence that
+Core implements an OTA transfer/control workflow.
 
 ## PacketBuilder
 
@@ -38,7 +49,7 @@ or hashes. A builder creates protocol structure; it does not decide whether the
 frequency, route, recipient, or application action is safe.
 
 Exact source:
-[`packet_builder.py`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/protocol/packet_builder.py)
+[`packet_builder.py`](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/protocol/packet_builder.py)
 
 ## PacketFilter and the internal hash cache
 
@@ -52,7 +63,7 @@ can allow recently seen traffic to be processed again; expose that as an intenti
 operator action rather than routine maintenance.
 
 Exact source:
-[`packet_filter.py`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/protocol/packet_filter.py)
+[`packet_filter.py`](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/protocol/packet_filter.py)
 
 ## Packet utilities
 
@@ -86,8 +97,8 @@ capabilities.
 
 Exact sources:
 
-- [`identity.py`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/protocol/identity.py)
-- [`modem_identity.py`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/protocol/modem_identity.py)
+- [`identity.py`](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/protocol/identity.py)
+- [`modem_identity.py`](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/protocol/modem_identity.py)
 
 ## CryptoUtils
 
@@ -100,7 +111,7 @@ Do not replace algorithms or change encoded inputs based on API shape alone. Add
 independent firmware vectors and negative/tamper tests for protocol crypto changes.
 
 Exact source:
-[`crypto.py`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/protocol/crypto.py)
+[`crypto.py`](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/protocol/crypto.py)
 
 ## Routing regions and transport scope
 
@@ -133,7 +144,7 @@ current unscoped flag, transient override, and default. Send replies through tha
 resolver, not by serializing directly to the physical radio. A previously resolved
 receive-region decision survives later region-map changes.
 
-Source: [region capture and reply policy](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/protocol/region_map.py).
+Source: [region capture and reply policy](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/protocol/region_map.py).
 
 ## Constants
 
@@ -142,7 +153,7 @@ and other wire values. Constants are not user preferences. Changing one can alte
 serialization or firmware compatibility even when Python tests still pass.
 
 Exact source:
-[`constants.py`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/protocol/constants.py)
+[`constants.py`](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/protocol/constants.py)
 
 Current public ClientACL helpers are `PERM_ACL_GUEST=0`,
 `PERM_ACL_READ_ONLY=1`, `PERM_ACL_READ_WRITE=2`, `PERM_ACL_ADMIN=3`,
@@ -169,7 +180,7 @@ Cayenne LPP helpers include `encode_barometric_pressure(channel, hpa)`.
 ## Exact public exports
 
 The canonical protocol export list is
-[`protocol/__init__.py`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/protocol/__init__.py).
+[`protocol/__init__.py`](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/protocol/__init__.py).
 Optional/internal helpers not exported there should not be presented as stable public
 API merely because they can be imported by path.
 

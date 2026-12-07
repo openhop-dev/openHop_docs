@@ -57,7 +57,43 @@ Home Assistant labels these as actions. The compatibility service domain remains
 - `remove_acl_client`
 - `get_room_messages`
 - `get_room_clients`
-- `delete_room_message`
+- `delete_room_message` (optional response; destructive)
+- `get_radio_packet_rates`
+- `get_noise_floor_stats`
+- `get_crc_error_count`
+- `get_companion_stats` (local diagnostics, not a remote RF status request)
+- `get_lbt_diagnostics`
+
+## Plugin, sensor, and ACL management
+
+Current **main** also provides these explicit actions:
+
+| Area | Actions | Important behavior |
+| --- | --- | --- |
+| Plugin catalogue | `get_plugin_catalogue`, `install_catalogue_plugin` | Read approved catalogue metadata or explicitly install an approved wheel |
+| Plugin lifecycle | `enable_plugin`, `disable_plugin`, `start_plugin`, `stop_plugin`, `restart_plugin`, `uninstall_plugin` | Start/stop differs from persistent enable/disable; uninstall defaults to `delete_data: false` |
+| Plugin upgrades | `check_plugin_updates`, `update_plugin`, `update_all_plugins` | Catalogue provenance controls eligibility; no automatic schedule |
+| Plugin settings | `get_plugin_settings`, `update_plugin_settings` | Full replacement `config` object, not a partial patch; optional restart defaults false |
+| External sensors | `get_sensor_types`, `get_sensor_configuration`, `update_sensor_configuration` | Full sensor-section replacement; a separate Repeater restart applies saved changes |
+| ACLs | `set_acl_permissions`, `get_acl_clients`, `remove_acl_client` | Scope by identity; permission byte 1–255 with low two bits nonzero (1 read-only, 2 read-write, 3 admin) |
+
+Plugin actions and sensor-management actions require a response. ACL writes support
+optional responses. Omitting both identity name and hash when removing an ACL
+client retains the legacy **all-ACL** scope: select the intended identity.
+A returned room ACL `persisted: false` must not be reported as durable.
+
+Plugin writes share fail-fast admission per integration client. If completion is
+unknown, a conflict occurs, or the response is lost, do **not** blindly retry.
+Inspect actual Repeater state and reconcile it, then reload the HA entry to clear
+the local write quarantine. A timeout or HA cancellation does not cancel a remote
+operation; plugin HTTP requests can wait up to 930 seconds.
+
+Configuration responses and inputs can enter HA traces. Reads redact common
+credential keys by default, not every possible plugin secret. Plugin settings
+have no placeholder-preservation protocol: do not submit `[REDACTED]` or sensor
+password masks. Sensor edits instead preserve backend `*****` password masks and
+`_original_name` hints, and require all of `enabled`, `poll_interval_seconds`,
+`auto_install_packages`, and `definitions`. See the [source management contracts](https://github.com/openhop-dev/openHop-HA-Integration/blob/8207a9ff3303861768d93d234015ac609a9510b8/docs/management-actions.md).
 
 ## Current response and targeting options
 
@@ -69,6 +105,12 @@ Home Assistant labels these as actions. The compatibility service domain remains
   60. Omit it for the legacy raw `rows` response. Include it for `buckets`,
   `bucket_seconds`, and bucket `count`; `limit` then caps buckets. The backend
   must support bucketed history: there is no silent fallback to raw rows.
+  `bucket_seconds` is 60–86400, `path_hash_size` 1–3, `hours` 1–168, and `limit`
+  1–5000. Optional `radio_id` selects a radio; `by_radio: true` requires buckets.
+- `get_lbt_diagnostics` accepts `hours` 1–168, optional `bucket_seconds` 60–3600,
+  and `severe_attempt_threshold` 2–16; it has **no `radio_id` filter**.
+  `get_companion_stats` selects `core`, `radio`, or `packets` (default), with an
+  optional `companion_name`.
 - The raw `update_radio_config` payload supports `radio_id` for multi-radio
   targeting and `direct_advert_interval_hours`. `update_mqtt_config` accepts the
   backend's custom `base_topic` and neighbor-publisher settings.
@@ -78,13 +120,32 @@ Home Assistant labels these as actions. The compatibility service domain remains
   successful response envelope; older responses omitting `sent` remain supported.
 
 Use **Developer tools → Actions** for required identifiers and current schemas.
-This tracks integration dev
-[`fc60f15` action registration](https://github.com/openhop-dev/openHop-HA-Integration/blob/fc60f15aed1473a65a0f4363cdb85b7c670736e8/custom_components/pymc_repeater/__init__.py)
-and [HTTP client](https://github.com/openhop-dev/openHop-HA-Integration/blob/fc60f15aed1473a65a0f4363cdb85b7c670736e8/custom_components/pymc_repeater/api.py).
+This tracks integration main
+[`8207a9f` action registration](https://github.com/openhop-dev/openHop-HA-Integration/blob/8207a9ff3303861768d93d234015ac609a9510b8/custom_components/pymc_repeater/__init__.py)
+and [HTTP client](https://github.com/openhop-dev/openHop-HA-Integration/blob/8207a9ff3303861768d93d234015ac609a9510b8/custom_components/pymc_repeater/api.py).
+Backend support depends on the installed image. For radio IDs and targeting, see
+[Multi-radio](/projects/openhop-repeater/multi-radio/).
 
 ## Multi-repeater setups
 
 If you have more than one openHop Repeater config entry in Home Assistant, use `config_entry_id` when calling actions so the integration knows which repeater to target.
+
+## Response example
+
+In a script or automation, `response_variable` belongs beside `data`, not inside it:
+
+```yaml
+service: pymc_repeater.get_companion_stats
+data:
+  config_entry_id: YOUR_CONFIG_ENTRY_ID
+  type: packets
+response_variable: companion_stats
+```
+
+This requests local diagnostics without RF transmission. Do not substitute
+`companion_request_status`, which sends an RF request. `cad_manual_check` also
+requires a response; CAD start/stop/save do not. The response requirement is set
+by action registration, not by whether a backend happens to return JSON.
 
 ## Response and safety notes
 

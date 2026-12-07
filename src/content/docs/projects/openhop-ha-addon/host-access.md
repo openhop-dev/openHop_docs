@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-The add-on is intentionally permissive because the repeater may need SPI, GPIO, USB, serial, and host-network access depending on the chosen backend.
+The add-on runs as **root** and is intentionally permissive because the repeater may need SPI, GPIO, USB, serial, and host-network access depending on the chosen backend.
 
 ## Runtime flags
 
@@ -19,7 +19,11 @@ This is deliberate so the repeater can reach local radios, CH341 adapters, seria
 
 ## GPIO and SPI on Raspberry Pi hosts
 
-If you are using local Pi-attached radio hardware, enable the required host interfaces in Home Assistant OS before starting the add-on.
+These instructions apply only to a physical Raspberry Pi running Home Assistant
+OS with compatible local hardware. They do not create GPIO/SPI inside a VM or on
+an amd64 host. For a VM, pass through the appropriate USB device, or use a LAN TCP
+modem; TCP needs no local GPIO/SPI interface. Enable required physical host
+interfaces before starting the add-on.
 
 On the `hassos-boot` partition:
 
@@ -62,7 +66,10 @@ so the add-on's broad privileges also apply to the plugin trust decision.
 
 ## Network behavior
 
-The repeater web UI binds to port `8000` on the Home Assistant host.
+The repeater web UI defaults to port `8000` on the Home Assistant host. This is
+a direct HTTP web UI, not an ingress-only proxy. Because `host_network: true`
+is enabled, changing a Docker-style mapped port is not a substitute for changing
+an application's conflicting listener configuration.
 
 Host networking also matters for:
 
@@ -75,12 +82,27 @@ Because both channel add-ons use host networking and default to the same ports,
 do not run Dev and Main simultaneously without changing all conflicting web,
 companion, and room-server listeners.
 
+For multi-radio configurations, check the required hardware access for **every**
+radio. A modem TCP connection is outgoing to the modem (commonly `5055`), not
+another published Repeater web port. See [Multi-radio](/projects/openhop-repeater/multi-radio/).
+
+## Backups
+
+Back up both private `/config` and mapped `/var/lib/openhop_repeater` while
+stopped (the manifest requests `backup: cold`), plus any custom identity,
+plugin, certificate, or storage paths outside them. A configuration export does
+not include all identities, SQLite authentication/ACL/message state or plugin
+data. Preserve permissions and keep secrets private during restore.
+
 ## Security boundary
 
 `full_access: true`, disabled AppArmor, host networking, and direct hardware
 access give this add-on substantially more host reach than a typical add-on. Use
 only trusted images and configs, keep the dashboard on a trusted LAN/VPN, and do
 not expose hardware devices or port 8000 more broadly than required.
+
+Source: [official main manifest](https://github.com/openhop-dev/openHop-HA-Add-on/blob/42de78d59af0e0066333378e2f0d0609ec55d914/openhop_repeater_main/config.yaml)
+and [runtime wrapper](https://github.com/openhop-dev/openHop-HA-Add-on/blob/42de78d59af0e0066333378e2f0d0609ec55d914/openhop_repeater_main/run.sh).
 
 ## Related pages
 

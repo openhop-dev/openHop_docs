@@ -10,8 +10,8 @@ It owns SPI/GPIO state, interrupt handling, receive tasks, and radio
 configuration in the host process. Use it only after matching the constructor to
 the exact board schematic and operating region.
 
-This guide tracks released openHop Core
-[`v1.1.4`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/hardware/sx1262_wrapper.py).
+This guide tracks upstream `main` at
+[`7a38fb59ef4ae`](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/hardware/sx1262_wrapper.py).
 It does not define a universal pinout or radio preset.
 
 ## Supported host interfaces
@@ -25,7 +25,7 @@ The current hardware stack supports:
 - hardware chip select (`cs_pin=-1`) or a manual GPIO chip-select line.
 
 The transport abstractions are exported from the pinned
-[`hardware/transports` package](https://github.com/openhop-dev/openhop_core/tree/v1.1.4/src/openhop_core/hardware/transports).
+[`hardware/transports` package](https://github.com/openhop-dev/openhop_core/tree/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/hardware/transports).
 Direct Linux use normally opens `/dev/spidev<bus_id>.<cs_id>` and one or more
 `/dev/gpiochip*` devices. CH341 pin numbers are adapter GPIO identifiers, not
 Raspberry Pi GPIO numbers; do not mix the two schemes.
@@ -82,7 +82,7 @@ Front-end and profile-specific controls:
 | `meshadv-mini` | disabled | GPIO 12 | none in example profile |
 
 Exact profile source:
-[`examples/common.py`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/examples/common.py).
+[`examples/common.py`](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/examples/common.py).
 The current Waveshare TXEN value is GPIO 13; older prose in the source docs lists
 GPIO 6, so use the current executable profile plus the vendor schematic, not the
 legacy prose.
@@ -176,10 +176,9 @@ Run it only after all wiring and RF settings are verified.
 ```python
 from openhop_core.hardware import SX1262Radio
 
-radio = SX1262Radio(
-    # Supply a board-verified SPI/GPIO mapping.
-    # Supply region- and mesh-verified radio parameters.
-)
+# Application-provided mapping, not the constructor's example defaults:
+# include board-verified SPI/GPIO and region-/mesh-verified RF parameters.
+radio = SX1262Radio(**board_verified_settings)
 
 try:
     if not radio.begin():
@@ -188,6 +187,9 @@ try:
 finally:
     radio.cleanup()
 ```
+
+`board_verified_settings` is deliberately not defined here: do not run the
+constructor with its defaults as if they were a verified board/region profile.
 
 `cleanup()` marks shutdown, cancels the receive IRQ task, puts the radio to sleep
 when possible, and releases that instance's managed GPIO lines.
@@ -237,7 +239,7 @@ or out-of-range readings at or above -1 dBm or at or below -126 dBm are discarde
 A lock timeout returns an error mapping rather than valid samples. Check that
 result and restoration logs before resuming diagnostics.
 
-Source: [SX1262 retune, CAD, and dwell implementation](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/hardware/sx1262_wrapper.py).
+Source: [SX1262 retune, CAD, and dwell implementation](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/hardware/sx1262_wrapper.py).
 
 ## Antenna, frequency, region, and TX safety
 
@@ -269,13 +271,13 @@ vendored README identifies
 [Chandra Wijaya Sentosa's LoRaRF-Python](https://github.com/chandrawi/LoRaRF-Python)
 and links its [upstream wiki](https://github.com/chandrawi/LoRaRF-Python/wiki).
 The vendored tree carries its own
-[MIT license and 2022 copyright notice](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/hardware/lora/LICENSE).
+[MIT license and 2022 copyright notice](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/hardware/lora/LICENSE).
 
 No upstream LoRaRF commit identifier is recorded in the pinned vendored README
 or license. Do not claim exact source parity with LoRaRF-Python `main`, and do
 not replace the vendored code based only on a package version. Review openHop's
 local changes and hardware tests first, including the pinned
-[SX1262 TX-power mapping tests](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/tests/hardware/test_sx126x_tx_power.py).
+[SX1262 TX-power mapping tests](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/tests/hardware/test_sx126x_tx_power.py).
 
 ## Related guides
 

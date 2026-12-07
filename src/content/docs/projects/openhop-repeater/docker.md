@@ -46,7 +46,7 @@ data directory, provide its own persistent writable mount and backup.
 
 ## Compose example
 
-This minimal example has no hardware mappings and uses the development image.
+This minimal example has no hardware mappings and uses the stable image.
 For the repository's full `docker-compose.yml`, copy `.env.example` to `.env`,
 select `OPENHOP_REPEATER_IMAGE`, and remove nonexistent/unneeded SPI, GPIO, and USB
 bus mappings before starting. Device access must match the host; `.env` group
@@ -56,7 +56,7 @@ IDs can be obtained with `getent group dialout`, `getent group gpio`, and
 ```yaml
 services:
   repeater:
-    image: openhop/openhop-repeater:dev
+    image: openhop/openhop-repeater:main
     restart: unless-stopped
     ports:
       - "8000:8000"
@@ -161,7 +161,7 @@ The Dockerfile packages the frontend in its build context; it does not fetch/bui
 RepeaterUI. Pulling Git changes or restarting a container does not rebuild an image.
 The compiled UI travels with the backend package/image. Merging changes only in
 the standalone UI repository does not update an installed Repeater; follow the
-[frontend packaging workflow](https://github.com/openhop-dev/openhop_repeater/blob/dev/docs/frontend-packaging.md)
+[frontend packaging workflow](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/docs/frontend-packaging.md)
 when preparing a matching backend build.
 
 At startup, user config overrides the current image's bundled defaults during

@@ -9,8 +9,8 @@ The tracked examples are executable hardware programs, not unit tests. Most open
 radio, join a mesh, receive traffic, transmit RF, or send captured packets to another
 host. Read the whole script and its selected transport before running it.
 
-This inventory tracks released openHop Core
-[`v1.1.4`](https://github.com/openhop-dev/openhop_core/tree/v1.1.4/examples).
+This inventory tracks upstream `main` at
+[`7a38fb59ef4ae`](https://github.com/openhop-dev/openhop_core/tree/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/examples).
 
 ## Safe verification before hardware
 
@@ -34,13 +34,37 @@ Before any example that creates a radio:
 4. Stop other programs that own the same serial, SPI, or GPIO resources.
 5. Know whether the example transmits, listens, changes radio state, or exports data.
 
+## No-hardware packet round-trip
+
+This complete example generates an ephemeral identity, signs an advert, and
+serializes/parses it in memory. It opens no device or socket and sends nothing.
+The identity and advert timestamp vary between runs; only assertions are fixed.
+
+```python
+from openhop_core import LocalIdentity, Packet
+from openhop_core.protocol import PacketBuilder, PAYLOAD_TYPE_ADVERT
+
+identity = LocalIdentity()
+packet = PacketBuilder.create_advert(identity, "offline-example")
+wire = packet.write_to()
+parsed = Packet()
+assert parsed.read_from(wire)
+assert parsed.get_payload_type() == PAYLOAD_TYPE_ADVERT
+assert parsed.write_to() == wire
+print("packet round-trip OK (no radio)")
+```
+
+Parsing establishes structural validity, not verification of an arbitrary advert's
+signature or trust in its sender. Use handlers/crypto verification when consuming
+untrusted network data.
+
 ## Current example inventory
 
 | Script | Purpose | Important side effects |
 | --- | --- | --- |
 | `send_tracked_advert.py` | Sends repeated tracked adverts and counts observed repeats | Opens hardware and transmits RF repeatedly |
 | `send_flood_advert.py` | Sends a flood advertisement | Opens hardware and transmits RF |
-| `send_direct_advert.py` | Sends a direct advertisement | Opens hardware and transmits RF; requires a valid destination/path context |
+| `send_direct_advert.py` | Sends a zero-hop direct advertisement | Opens hardware and transmits RF with no destination or path; direct here is not an addressed direct message |
 | `send_text_message.py` | Sends a direct text message | Opens hardware, transmits RF, and requires a real contact/destination |
 | `send_channel_message.py` | Sends a channel message | Opens hardware and transmits RF using channel material in the script/configuration |
 | `ping_repeater_trace.py` | Sends a trace request and waits for path information | Opens hardware and transmits diagnostic traffic |
@@ -56,7 +80,7 @@ Before any example that creates a radio:
 ## Transport selection
 
 The current shared factory supports several radio names. Inspect
-[`examples/common.py`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/examples/common.py)
+[`examples/common.py`](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/examples/common.py)
 before relying on a name because each path has different arguments and side effects.
 
 Current families include:
@@ -74,8 +98,10 @@ the distinction between generic KISS and MeshCore modem extensions.
 
 ## Shared factory behavior
 
-`create_radio()` selects and initializes a concrete transport. Depending on the
-selection, it can:
+`create_radio()` constructs the selected backend, but does **not** universally
+initialize it: direct SX1262 and USB/TCP paths return an object without calling
+`begin()`, while serial wrappers may connect/configure in their constructor.
+Depending on the selection and later initialization, the flow can:
 
 - open `/dev/spidev*` and `/dev/gpiochip*`;
 - claim CH341 adapter pins;
@@ -84,8 +110,12 @@ selection, it can:
 - configure radio modulation and transmit power;
 - start receive callbacks or worker threads.
 
-`create_mesh_node()` calls the radio factory and returns a node around it. The caller
-still owns node shutdown and radio cleanup.
+`create_mesh_node()` calls the radio factory and returns a node around it. It
+is not a guarantee that every backend is initialized or a dispatcher is running.
+Some tracked scripts lack the full start/stop/cleanup lifecycle shown in
+[Node Usage](/projects/openhop-core/node-usage/); review and adapt them instead
+of treating the inventory as tested end-to-end recipes. The caller still owns
+node shutdown and radio cleanup.
 
 The example profiles are executable configuration, but they are not universal
 hardware standards. Validate every value against the exact board schematic.

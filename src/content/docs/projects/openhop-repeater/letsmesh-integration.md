@@ -58,7 +58,7 @@ built-in publisher's credentials and lifecycle.
 
 ## Neighbour and scope publication
 
-The Repeater `dev` branch can periodically publish a `neighbors` snapshot. Enable
+Current Repeater `main` can periodically publish a `neighbors` snapshot. Enable
 it on a compatible broker with the per-broker boolean:
 
 ```yaml
@@ -114,5 +114,5 @@ interactive POST operation.
 
 ## Implementation references
 
-- [MQTT publisher implementation](https://github.com/openhop-dev/openhop_repeater/blob/ffd239d/repeater/data_acquisition/mqtt_handler.py)
-- [Topic and payload regression tests](https://github.com/openhop-dev/openhop_repeater/blob/ffd239d/tests/test_mqtt_publish_integration.py)
+- [MQTT publisher implementation](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/data_acquisition/mqtt_handler.py)
+- [Topic and payload regression tests](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/tests/test_mqtt_publish_integration.py)

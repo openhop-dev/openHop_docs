@@ -12,8 +12,8 @@ data, and the `repeater` service user. It does not ask a separate question for e
 data directory.
 :::
 
-This page tracks `manage.sh` at Repeater `dev` commit
-[`ffd239d`](https://github.com/openhop-dev/openhop_repeater/blob/ffd239d/manage.sh).
+This page tracks `manage.sh` at the verified Repeater `main` snapshot
+[`633bced4`](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/manage.sh).
 Both Repeater and plugin-manager services are removed. The script does not offer
 per-directory preservation prompts.
 

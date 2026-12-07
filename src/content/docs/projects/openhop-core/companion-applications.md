@@ -55,14 +55,17 @@ companion.on_message_event(handle_message)
 await companion.start()
 
 try:
-    await companion.advertise(flood=True)
-    # Application work goes here.
+    # advertise(flood=True) is optional and transmits RF; call only deliberately.
+    ...  # Application work goes here.
 finally:
     await companion.stop()
 ```
 
 The `radio` and `handle_message` names are application-provided. The snippet does
-not select hardware or transmit settings for you.
+not select hardware or transmit settings for you. `companion.stop()` stops its
+node and tasks; it does not close the physical radio. After stopping, call the
+backend-specific cleanup method exactly once. Startup also applies preferences
+to an owned radio, so it is not a passive import check.
 
 ## Persistence is application-owned
 
@@ -91,6 +94,6 @@ chat, gateway, bridge, diagnostics, and channel patterns are in
 
 The companion API evolves quickly. Start with the central
 [API Reference](/projects/openhop-core/api-reference/#companion-apis), then use the
-[v1.1.4 companion source](https://github.com/openhop-dev/openhop_core/tree/v1.1.4/src/openhop_core/companion)
-and tests for implementation-level behavior. The API reference states which release
-it tracks; inspect your installed version when working on a different release.
+[pinned companion source](https://github.com/openhop-dev/openhop_core/tree/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/companion)
+and tests for implementation-level behavior. The API reference states its source
+revision; inspect your installed version when working on another revision.

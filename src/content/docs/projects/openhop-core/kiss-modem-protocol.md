@@ -9,8 +9,8 @@ openHop Core supports two related serial KISS integrations. Choose the wrapper
 for the firmware you actually have; “KISS” alone does not imply the MeshCore
 SetHardware extension API.
 
-This compatibility guide tracks released openHop Core
-[`v1.1.4`](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/hardware/kiss_modem_wrapper.py)
+This compatibility guide tracks upstream `main` at
+[`7a38fb59ef4ae`](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/hardware/kiss_modem_wrapper.py)
 and the base MeshCore wire format documented at
 [`fb2c61f`](https://github.com/meshcore-dev/MeshCore/blob/fb2c61f862fcd4c6e08cf0f882175ca260052b13/docs/kiss_modem_protocol.md).
 That MeshCore revision includes the 255-byte MTU, single-pending-TX behavior,
@@ -124,7 +124,7 @@ Public convenience methods cover the operations above, including
 `get_identity()`, `get_random()`, `sign_data()`, `verify_signature()`,
 `encrypt_data()`, `decrypt_data()`, `key_exchange()`, `hash_data()`, radio/status
 queries, sensor queries, and asynchronous query variants. See the exact
-[`KissModemWrapper` source](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/hardware/kiss_modem_wrapper.py)
+[`KissModemWrapper` source](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/hardware/kiss_modem_wrapper.py)
 for current signatures and validation.
 
 ### Optional RF controls
@@ -148,7 +148,7 @@ Optional `radio_config` keys are `agc_reset_interval_seconds`, `fem_rx_gain`,
 defaults. Confirmed settings are retained by the host for reconnects. Changing
 FEM TX gain changes the RF power path; verify board and regional limits first.
 
-Source: [v1.1.4 RF-control implementation](https://github.com/openhop-dev/openhop_core/blob/v1.1.4/src/openhop_core/hardware/kiss_modem_wrapper.py).
+Source: [pinned RF-control implementation](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/hardware/kiss_modem_wrapper.py).
 
 ## Data, TxDone, and RxMeta
 

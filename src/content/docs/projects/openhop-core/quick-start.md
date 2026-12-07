@@ -5,9 +5,13 @@ sidebar:
   order: 2
 ---
 
+For a ready-to-run mesh service and dashboard, use
+[openHop Repeater](/projects/openhop-repeater/) instead. This guide is for
+Python library integrations.
+
 ## Requirements
 
-- Python 3.10 through 3.13
+- Python 3.10 or newer (`requires-python = ">=3.10"`; declared classifiers cover 3.10–3.13)
 - A virtual environment on modern Debian, Ubuntu, and Raspberry Pi OS systems
 - A supported radio backend only when you are ready to receive or transmit
 
@@ -24,6 +28,9 @@ The base package is enough for packet, identity, cryptography, and protocol work
 Add only the transport extras you need:
 
 ```bash
+# Serial KISS or USB modem only
+python -m pip install "openhop-core[radio]"
+
 # Direct SX1262, USB, and serial hardware support
 python -m pip install "openhop-core[hardware]"
 
@@ -37,7 +44,6 @@ the active virtual environment:
 ```bash
 git clone https://github.com/openhop-dev/openhop_core.git
 cd openhop_core
-git switch dev
 python -m pip install -e ".[dev]"
 ```
 
@@ -53,6 +59,9 @@ identity = LocalIdentity()
 print(f"openHop Core {__version__}")
 print(f"public key length: {len(identity.get_public_key())} bytes")
 ```
+
+For a packet round-trip without any transport, see
+[the no-hardware example](/projects/openhop-core/examples/#no-hardware-packet-round-trip).
 
 This creates a new in-memory identity. Decide how your application will persist
 its private identity before joining a real mesh.

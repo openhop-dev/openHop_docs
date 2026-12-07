@@ -55,11 +55,11 @@ from the running installation or deployment artifact.
 
 ```bash
 git fetch origin --prune
-git log --oneline CURRENT_COMMIT..origin/dev
-git diff --stat CURRENT_COMMIT..origin/dev
+git log --oneline CURRENT_COMMIT..origin/main
+git diff --stat CURRENT_COMMIT..origin/main
 ```
 
-Use `origin/main` instead when the deployment intentionally tracks `main`. Read the
+Use `origin/dev` instead only when the deployment intentionally tracks development. Read the
 actual changed configuration, migration, packaging, and hardware files before
 upgrading; commit subjects alone are not an operational migration guide.
 

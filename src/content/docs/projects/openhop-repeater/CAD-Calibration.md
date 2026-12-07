@@ -28,8 +28,13 @@ runs real CAD checks across candidate peak/minimum thresholds, records
 successful detections, non-detections, timeouts, and errors, and recommends a
 stable combination for the current radio settings.
 
-Saving the recommendation writes these values under `radio.cad` in
-`/etc/openhop_repeater/config.yaml` and applies them to the radio. Restart the
+Saving the recommendation writes `peak_threshold`, `min_threshold`, and
+`symbol_num` under `radio.cad` in the active config and applies supported values
+to the radio. The current dashboard save submits peak/minimum thresholds; the
+backend retains the configured symbol count (default `2`) unless an API caller
+explicitly supplies `cad_symbol_num`. A manual check is not a saved calibration.
+Radio application happens before file persistence, so a failed save is not proof
+that the live thresholds stayed unchanged. Restart the
 `openhop-repeater` service when prompted so the saved values are used from a
 clean radio initialization.
 
@@ -60,7 +65,8 @@ The dashboard CAD Calibration tool is currently marked **Experimental**. Use it
 only after the Repeater receives normal packets with the intended radio
 configuration.
 
-1. Open the Repeater dashboard and select **CAD Calibration**.
+1. Open **System → Configuration → Radio → Radio Settings**, find
+   **CAD Calibration**, and click **Run Calibration**.
 2. Confirm the displayed frequency, spreading factor, bandwidth, and coding rate
    match the network you intend to use.
 3. Run a **Quiet baseline** while no intentional compatible transmitter is
@@ -82,6 +88,11 @@ Do not run the quiet baseline while the mesh is busy. If the tool reports
 significant activity during quiet mode, wait for an idle period and rerun it.
 Likewise, a known-signal run with no detections is inconclusive: first verify the
 transmitter uses the exact same LoRa settings and is sending often enough.
+
+On a multi-radio installation this interface has no radio-ID selector: do not
+assume one calibration validates every receiver. Verify which default radio is
+active and use the [multi-radio guide](/projects/openhop-repeater/multi-radio/)
+for topology and per-radio verification.
 
 ## When calibration is available
 
@@ -115,3 +126,9 @@ from unstable or incomplete samples.
 See [Performance Tuning](/projects/openhop-repeater/performance-tuning/) for the
 metrics to compare afterward and [Troubleshooting](/projects/openhop-repeater/troubleshooting/)
 for radio and modem diagnostics.
+
+## Implementation references
+
+- [Calibration save and manual-check API](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/api_endpoints.py)
+- [Calibration dashboard and save payload](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/views/CADCalibration.vue)
+- [Radio Settings entry point](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/components/configuration/RadioSettings.vue)

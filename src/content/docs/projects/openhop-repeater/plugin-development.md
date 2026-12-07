@@ -32,7 +32,7 @@ third-party SDK.
 
 Sensor drivers use a different, in-process extension mechanism. See
 [Development](/projects/openhop-repeater/development/) and the
-[sensor guide](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/docs/adding_sensors.md).
+[sensor guide](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/docs/adding_sensors.md).
 
 ## Manifest schema 1
 
@@ -442,7 +442,7 @@ so tests cannot signal real host processes. For changes to API dispatch, test
 actual HTTP query handling as well as direct handler calls.
 
 The repository also contains
-[`scripts/docker-plugin-smoke.sh`](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/scripts/docker-plugin-smoke.sh).
+[`scripts/docker-plugin-smoke.sh`](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/scripts/docker-plugin-smoke.sh).
 It is an integration harness, **not** a read-only check: it creates and removes
 containers/volumes and performs plugin operations. Review it and run only with
 an explicitly designated disposable image/environment. Follow the broader
@@ -453,29 +453,60 @@ an explicitly designated disposable image/environment. Follow the broader
 Publish a versioned wheel as a GitHub Release asset in your plugin repository.
 Use an immutable release artifact: replacing bytes after approval breaks the
 checksum. Keep the exact wheel filename/version aligned with its manifest.
-Compute the digest on the wheel you will actually publish:
+After publication, download the public release wheel again and compute the digest
+on those exact bytes (the filename below is the tutorial example):
 
 ```bash
 sha256sum dist/example_heartbeat_plugin-0.1.0-py3-none-any.whl
 ```
 
-The schema-2 catalogue metadata needed for an approved entry includes:
+Every field in this schema-2 submission table is **required**:
 
 | Field | Value to supply to catalogue maintainers |
 | --- | --- |
-| `id`, `name`, `description` | Plugin identity and useful description. |
-| `repository` | GitHub `owner/repository`, not an arbitrary package index. |
+| `id`, `name`, `description` | Stable plugin identity, display name and useful description. |
+| `repository` | Public GitHub **artifact** repository as `owner/repository`, not an arbitrary package index. If the build source is elsewhere, identify that repository separately in the PR. |
+| `category` | Nonempty catalogue grouping. |
+| `logo` | HTTPS logo URL. |
+| `distribution` | Python distribution name matching the wheel filename after standard package-name normalization. |
+| `source_revision` | Exact build-source commit: 40 lowercase hexadecimal characters, not a branch name or a shortened SHA. |
 | `version` | Exact manifest version, e.g. `0.1.0`. |
 | `wheel_url` | `https://github.com/owner/repository/releases/download/tag/distribution-0.1.0-py3-none-any.whl`. |
-| `sha256` | Lowercase 64-character SHA-256 of that exact wheel. |
-| `category` | Optional catalogue grouping. |
+| `sha256` | Lowercase 64-character SHA-256 of the **downloaded public release wheel**, not merely a local build. |
 
-The URL must be a wheel in the declared repository's GitHub Release path, with a
-filename containing the approved version; query strings and fragments are not
-accepted. Approval checks require manifest ID/version agreement as well as the
-digest. Publication alone does not add or update the curated catalogue: coordinate
-approval with its maintainers. This Repeater repository implements consumption,
-not a documented maintainer submission CLI or automatic approval workflow.
+Optional fields include `min_repeater_version`, `homepage` and `tags`; use the
+[catalogue schema](https://github.com/openhop-dev/openhop-plugin-catalogue/blob/0a85c0d7bbeff80f91a0c1d402ed0086b414d046/schema/catalogue.schema.json)
+for their formats. The wheel URL must be in the declared artifact repository's
+GitHub Release path, and its filename must match the distribution and approved
+version; query strings and fragments are not accepted. Approval checks also
+require manifest ID/version agreement and the published-wheel digest.
+
+### Submit or update a third-party listing
+
+Publishing a wheel does **not** add or update the catalogue. Local wheel testing
+needs no listing or PR; making that release discoverable to other users does:
+
+1. Follow the catalogue's [third-party submission guide](https://github.com/openhop-dev/openhop-plugin-catalogue/blob/0a85c0d7bbeff80f91a0c1d402ed0086b414d046/docs/third-party-apps.md).
+   Make the exact build source available for review and provide installation,
+   compatibility, licensing, permission/data-use and test evidence.
+2. Fork `openhop-dev/openhop-plugin-catalogue` from current `main`, add or update
+   only your app's entry in `catalogue.json`, and run its documented local checks.
+   Keep the PR **metadata-only**: no plugin source, wheels, credentials or keys.
+3. Open a PR against the **catalogue repository's `main`**, not Repeater or Docs.
+   Include the exact source commit, public release/wheel URLs and the checksum
+   calculated after downloading the published wheel. Use the shared
+   [plugin testing guide](https://github.com/openhop-dev/openhop-plugin-catalogue/blob/0a85c0d7bbeff80f91a0c1d402ed0086b414d046/docs/plugin-testing.md)
+   to distinguish metadata validation, real package installation and runtime
+   verification.
+4. Wait for openHop maintainer review, approval and **manual merge**. A passing
+   automated check or a previously approved release is not approval of this one.
+   Verify the resulting approved entry appears in the catalogue before describing
+   the release as available through it.
+
+Every third-party release update follows that same manual-review path. Automatic
+publishing/merging is reserved for eligible official openHop plugins; third-party
+apps must not copy that publisher setup or register themselves for it. Keep old
+approved artifacts unchanged and publish a new version for new bytes.
 
 Provide installation requirements, supported architectures/Python versions,
 required Companion/API services, config keys/defaults, credential privileges,
@@ -487,19 +518,20 @@ them. Test against a controlled dependency source when reproducibility matters.
 
 ## Source reference
 
-Behavior checked against Repeater development snapshot `3c4bf3a9586d1e0b3871091649bc3fd09da3b662` and
-RepeaterUI development snapshot `334e302cc9eff1f6c08ab4093bd5599f58861715`.
+Runtime behavior checked against Repeater `main` snapshot `633bced4a9971b69a43ac5b9efe680b8426abf99` and
+RepeaterUI `main` snapshot `0522d554d0e26840509cea3a7b0eff55ab8facb7`. Catalogue fields and
+submission policy checked against catalogue `main` snapshot `0a85c0d7bbeff80f91a0c1d402ed0086b414d046`.
 
-- [Frontend selection and recovery controls](https://github.com/openhop-dev/openHop_RepeaterUI/blob/334e302cc9eff1f6c08ab4093bd5599f58861715/src/components/configuration/WebSettings.vue) and [dashboard navigation](https://github.com/openhop-dev/openHop_RepeaterUI/blob/334e302cc9eff1f6c08ab4093bd5599f58861715/src/config/navigation.ts)
-- [Primary and plugin-path static serving](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/web/http_server.py)
-- [Frontend configuration and configuration-only export](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/web/api_endpoints.py) and [Backup & Restore UI](https://github.com/openhop-dev/openHop_RepeaterUI/blob/334e302cc9eff1f6c08ab4093bd5599f58861715/src/components/configuration/BackupRestore.vue)
+- [Frontend selection and recovery controls](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/components/configuration/WebSettings.vue) and [dashboard navigation](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/config/navigation.ts)
+- [Primary and plugin-path static serving](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/http_server.py)
+- [Frontend configuration and configuration-only export](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/api_endpoints.py) and [Backup & Restore UI](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/components/configuration/BackupRestore.vue)
 
-- [Upstream plugin guide](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/docs/plugins.md)
-- [Manifest validator](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/plugins/manifest.py)
-- [Runtime installer and process contract](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/plugins/runtime.py)
-- [Manager lifecycle/settings/update implementation](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/plugins/manager.py)
-- [Filesystem contract](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/plugins/storage.py)
-- [Manager CLI](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/plugins/__main__.py) and [internal IPC](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/plugins/ipc.py)
-- [Static serving](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/web/http_server.py) and [plugin HTTP API](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/web/plugin_endpoints.py)
-- [Catalogue validation](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/plugins/catalogue.py)
-- [Regression tests](https://github.com/openhop-dev/openhop_repeater/tree/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/tests) and [Repeater package metadata](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/pyproject.toml)
+- [Upstream plugin guide](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/docs/plugins.md)
+- [Manifest validator](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/plugins/manifest.py)
+- [Runtime installer and process contract](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/plugins/runtime.py)
+- [Manager lifecycle/settings/update implementation](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/plugins/manager.py)
+- [Filesystem contract](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/plugins/storage.py)
+- [Manager CLI](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/plugins/__main__.py) and [internal IPC](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/plugins/ipc.py)
+- [Static serving](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/http_server.py) and [plugin HTTP API](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/plugin_endpoints.py)
+- [Catalogue validation](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/plugins/catalogue.py)
+- [Regression tests](https://github.com/openhop-dev/openhop_repeater/tree/633bced4a9971b69a43ac5b9efe680b8426abf99/tests) and [Repeater package metadata](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/pyproject.toml)

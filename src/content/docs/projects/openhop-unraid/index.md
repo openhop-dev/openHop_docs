@@ -39,6 +39,17 @@ The template is designed primarily for an openHop TCP modem on the LAN or an
 explicitly mapped USB/KISS serial device. Native SPI/GPIO is not enabled by
 default.
 
+Multiple radio backends use the same container and persistent mounts, with an
+explicit Device mapping for each USB serial radio. Follow the
+[Multi-radio guide](/projects/openhop-repeater/multi-radio/) rather than launching
+one duplicate Repeater identity per radio.
+
+The template runs as root to initialize Unraid-created appdata mounts, while
+keeping Docker privileged mode disabled. Non-privileged does not mean non-root:
+application plugins inherit the container's mounted-data/device access.
+
+Source: [frozen main XML template](https://github.com/openhop-dev/OpenHop-Unraid-App/blob/d5d46dab94ca5dbb280d3f15c17f55d873956be9/templates/openhop-repeater.xml).
+
 ## Start here
 
 1. [Open openHop-Repeater in Community Applications](https://ca.unraid.net/apps/openhop-repeater-1gfdqts1upcz84)

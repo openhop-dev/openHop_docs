@@ -5,6 +5,9 @@ sidebar:
   order: 6
 ---
 
+Connecting two or more modems or sector antennas? Use the dedicated
+[Multiple Radios and Sector Antennas guide](/projects/openhop-repeater/multi-radio/).
+
 openHop Repeater supports more than just a Raspberry Pi with a GPIO-connected SX1262. The current repo supports five active backend classes plus a no-radio mode:
 
 - Native `sx1262` over Linux SPI and host GPIO
@@ -26,6 +29,7 @@ The repo currently includes named radio presets for families such as:
 - Femtofox 1W/2W
 - PineDio
 - RAK6421/RAK13300 slot variants
+- BQ Voyage Station G3
 - Zindello Industries UltraPeater and UltraPeaterZero variants
 - Waveshare SX1262 SPI HAT
 - CH341 USB-SPI + SX1262 combinations
@@ -179,68 +183,27 @@ If you do not have RF hardware on this host at all, use `radio_type: null` and s
 ## Multiple radios
 
 A nonempty top-level `radios:` list builds an RF Fabric stack instead of the
-legacy single-radio configuration. Each entry needs a unique `id`, its backend,
-air settings, and hardware/transport settings. This requires Core with RF Fabric
-support. See the commented multi-radio examples in the
-[canonical config](https://github.com/openhop-dev/openhop_repeater/blob/dev/config.yaml.example).
+single-radio configuration. Each entry needs a unique ID, its backend, complete
+air settings and a distinct hardware/transport endpoint. A fixed four-radio cap
+is not imposed by the current factory or editor; the two-radio fan-out controls
+have separate restrictions.
 
-- Give native radios distinct chip-select/control pins and CH341 radios distinct
-  USB selectors; do not let two entries open the same hardware.
-- Omitted sections inherit the top-level section. Per-entry mapping sections
-  **shallow-overlay keys**, so a frequency-only override retains other air
-  settings. Explicit `false`/`null` override inherited values, and a non-mapping
-  section replaces the whole section (possibly making it invalid). See the
-  [overlay reference](/projects/openhop-repeater/config-file/#multi-radio-and-rf-fabric).
-- With ingress-aware Core, `default` uses the default radio, `sticky` uses the
-  packet's own ingress radio, and `bridge` selects another radio. Locally
-  originated traffic uses the default radio unless originated fan-out is enabled.
-  Older Core versions fall back to most recent RX at send time; with three or
-  more radios, ordinary bridge selects the first other radio, not all of them.
-- `fabric.use_fabric: true` can wrap a single radio too. Put this key under
-  `fabric`, not inside the `radios` sequence.
-- The dashboard has a multi-radio editor; the legacy terminal helper does not.
-  To isolate software without RF, remove the active `radios` list from the
-  diagnostic config as well as selecting top-level `radio_type: null`.
+Use [Multiple Radios and Sector Antennas](/projects/openhop-repeater/multi-radio/)
+for the behavior table, same-channel sectors, local/backhaul links and recovery.
+For YAML inheritance and advanced configuration, see
+[Multi-radio and RF Fabric](/projects/openhop-repeater/config-file/#multi-radio-and-rf-fabric).
 
 ### Dashboard RF Fabric workflow
 
-1. Back up first and keep an unverified installation in `no_tx`. Open **System →
-   Configuration → Radio → Radio Hardware**, then **Enable multi-radio**.
-   This creates a local draft, not a saved config.
-2. Use the **Currently editing** selector or radio cards to configure each
-   radio's **Over-the-air settings** and **Hardware**. Set unique hardware
-   endpoints/pins and complete air parameters, including MeshCore `sync_word:
-   0x12` for modems. **HW ready** is form readiness, not a successful device probe.
-   Use **Add radio id → Add radio** only when another radio is needed; do not
-   clone an endpoint that is already in use.
-3. Set **Default TX radio** and **Fabric TX mode**. Despite the sticky option's
-   “last RX” label, ingress-aware Core uses each packet's own ingress. Start
-   with normal bridge behavior for a two-radio local/link deployment.
-4. Optionally enable **RF relay fan-out → Repeat on ingress** for **exactly two
-   radios** in **bridge** mode: RX local → TX link then local; RX link → TX local
-   then link. For node-originated adverts, room-server/companion traffic, and
-   protocol replies, choose **Originated traffic TX → all — send on every radio**
-   only if both channels need it. This also requires exactly two radios but does
-   not require bridge. Defaults are repeat off and originated `default`.
-5. Click **Save multi-radio config** for a membership draft, or **Save Changes**
-   for existing settings. Resolve any duplicate hardware/validation error before
-   retrying. Nothing is written until save succeeds. Accept the restart prompt
-   only after success; saving fan-out does not change the running stack. If the
-   page says **Saved fan-out settings are not live yet — restart to apply them**,
-   restart and reconnect before judging behavior.
-6. Confirm both radios initialize without reconnect loops in **Analytics → Logs**
-   or service logs. Use **Analytics → Statistics**, **RF Health Correlation**, and
-   **Neighbour Links** with the appropriate radio selected. Inspect packet RX/TX
-   attribution in the archive. Verify normal reception before enabling TX or
-   sending an advert; every deliberate test transmission consumes airtime.
+Open **System → Configuration → Radio → Radio Hardware → Enable multi-radio**.
+Configure each entry, choose the default and forwarding mode, save the local
+draft and restart before verifying the running stack. **HW ready** is form
+readiness, not proof of a successful connection.
 
-Fan-out runs packet validation/deduplication/path changes once, then serializes
-physical sends. Each radio's duty-cycle gate can refuse its send independently;
-one successful send does not prove the other succeeded. Node totals count a
-relay once, whereas per-radio totals count physical sends. Keep fan-out disabled
-unless the measured coverage benefit justifies added airtime. To undo an
-unsaved edit use **Cancel**; **Disable multi-radio** is staged until saving and
-requires a restart too.
+The [step-by-step workflow](/projects/openhop-repeater/multi-radio/#configure-the-radios-in-the-dashboard)
+explains each control. Ordinary `bridge` forwards onto one other radio, not all
+radios; optional relay/originated fan-out requires exactly two radios. Do not
+interpret enabling multi-radio as enabling an all-sector broadcast.
 
 ## Board-specific notes
 
@@ -315,6 +278,6 @@ config directly, then restart Repeater.
 
 ## Implementation references
 
-- [Radio factory, shallow overlays, and RF Fabric validation](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/config.py)
-- [Ingress routing, overlay, and fan-out regressions](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/tests/test_multi_radio_stack.py)
-- [Dashboard hardware editor and saved/live fan-out state](https://github.com/openhop-dev/openHop_RepeaterUI/blob/334e302cc9eff1f6c08ab4093bd5599f58861715/src/components/configuration/RadioHardwareSettings.vue)
+- [Radio factory, shallow overlays, and RF Fabric validation](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/config.py)
+- [Ingress routing, overlay, and fan-out regressions](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/tests/test_multi_radio_stack.py)
+- [Dashboard hardware editor and saved/live fan-out state](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/components/configuration/RadioHardwareSettings.vue)

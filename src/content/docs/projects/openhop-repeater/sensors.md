@@ -9,7 +9,7 @@ Use **System → Configuration → Maintenance → Sensor Manager** to configure
 built-in sensor definitions, and **Monitoring → Sensors** to inspect readings.
 These modules run inside Repeater; they are not external application plugins.
 The Manager remains available even when monitoring navigation is hidden because
-sensor support is disabled. This guide describes current development RepeaterUI;
+sensor support is disabled. This guide describes current `main` RepeaterUI;
 an older installed frontend may not have these controls.
 
 ## Add or change a sensor
@@ -65,7 +65,7 @@ sensor. See the [sensor configuration reference](/projects/openhop-repeater/conf
   VE.Direct adapter, grant the service account device access, and stop other
   readers of that port; do not configure two definitions for one device. This
   driver does not change charger settings or support VE.Bus. See the
-  [Victron setup guide](https://github.com/openhop-dev/openhop_repeater/blob/1.1.5/docs/victron_vedirect.md)
+  [Victron setup guide](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/docs/victron_vedirect.md)
   for connection, dependencies, supported fields, and recovery.
 
 BME680 and LAFVIN readings use the flat value grid. Victron supplies descriptors
@@ -166,8 +166,8 @@ for administrator-equivalent credentials.
 
 ## Implementation references
 
-- [Sensor Manager UI](https://github.com/openhop-dev/openHop_RepeaterUI/blob/334e302cc9eff1f6c08ab4093bd5599f58861715/src/components/configuration/SensorManagerSettings.vue)
-- [Sensors view](https://github.com/openhop-dev/openHop_RepeaterUI/blob/334e302cc9eff1f6c08ab4093bd5599f58861715/src/views/Sensors.vue)
-- [Sensor API and persistence](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/web/api_endpoints.py)
-- [Modem discovery policy](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/sensors/modem_stats_discovery.py)
-- [Persistence and route regressions](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/tests/test_sensor_config_persistence.py)
+- [Sensor Manager UI](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/components/configuration/SensorManagerSettings.vue)
+- [Sensors view](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/views/Sensors.vue)
+- [Sensor API and persistence](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/api_endpoints.py)
+- [Modem discovery policy](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/sensors/modem_stats_discovery.py)
+- [Persistence and route regressions](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/tests/test_sensor_config_persistence.py)
