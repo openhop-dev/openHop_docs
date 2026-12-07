@@ -11,6 +11,8 @@ openHop Repeater can use an openHop Modem in three related ways:
 
 These are intentionally separate. For example, a TCP modem can carry packets on port `5055` while Repeater also polls `http://<modem-host>/api/stats` for battery, solar, and GPS diagnostics.
 
+The firmware repository does not ship Python host drivers. Use a coordinated Core/Repeater release supporting the canonical `modem_usb` / `modem_tcp` names; do not copy drivers into an installed service. The modem performs radio I/O while Core/Repeater own mesh protocol behavior.
+
 ## Select the modem as Repeater's radio
 
 Edit `/etc/openhop_repeater/config.yaml` and set the top-level `radio_type`. On a
@@ -31,7 +33,9 @@ modem_usb:
   lbt_max_attempts: 5
 ```
 
-If your board appears as `/dev/ttyUSB0`, use that instead.
+If your board appears as `/dev/ttyUSB0`, use that instead. Prefer a stable `/dev/serial/by-id/...` path. In Docker, pass the device into the container and use its in-container path. Close other serial monitors; do not assume a flashing/debug USB port is a modem protocol port.
+
+`lbt_max_attempts` remains accepted for call-site compatibility in current Core; it is not a promise of that many driver retries. Keep transport and mesh-level retry behavior separate.
 
 ### LAN TCP modem
 
@@ -52,11 +56,11 @@ modem_tcp:
 Replace `REPLACE_WITH_MODEM_HOST` with the board-specific mDNS hostname or LAN IP.
 There is no generic `openhop-modem.local` hostname, and RAK4631 Ethernet does not
 advertise mDNS. The TCP token is the modem protocol token, not the HTTP Basic Auth
-password. Leave it empty only on a trusted LAN when the modem is configured that way.
+password. Leave it empty only on an isolated/trusted LAN when the modem is configured that way. **EtherMesh main does not enforce its saved token on the Ethernet-only ESP32 listener**; use network isolation rather than treating `token_set` as an access guarantee. See [Network exposure](/projects/openhop-modem/device-setup/#network-exposure).
 
 ## Keep radio settings aligned
 
-The modem owns the physical SX1262 interface, but Repeater still sends the radio configuration it wants to use. Keep these values aligned with the mesh network:
+The modem owns the physical SX1262 interface, but Repeater still sends the radio configuration it wants to use. Keep these values aligned with the mesh network. The following is a configuration-shape example, **not** a universal default, regional allocation, or safe power preset; replace it with your coordinated legal settings before use:
 
 ```yaml
 radio:
@@ -76,6 +80,8 @@ regional limits before transmitting.
 
 ## Add the modem sensor
 
+The dashboard path is **System → Configuration → Maintenance → Sensor Manager**; select the `openhop_modem` type and enter the modem HTTP host, port, username and configured password. The YAML below is the advanced equivalent. Give each sensor definition a unique name.
+
 The `openhop_modem` sensor polls the modem HTTP `/api/stats` endpoint and exposes diagnostics under Repeater's `/api/stats -> sensors` output.
 
 Use it for modem-visible data such as:
@@ -86,7 +92,7 @@ Use it for modem-visible data such as:
 - satellites used and in view
 - UTC date/time
 - speed and course
-- battery voltage and derived battery percent
+- battery voltage and a derived **single-cell Li-ion/LiPo estimate**, not a calibrated percentage for arbitrary packs
 - solar charge rate when the modem exposes it
 
 Example:
@@ -122,6 +128,8 @@ Notes:
   HTTP 401; it is not a supported unauthenticated mode.
 - Keep `poll_interval_seconds` around `60.0` for modem telemetry so stats polling does not contend with packet transport or GPS polling on weak Wi-Fi.
 - The sensor is diagnostics only. It does not make Repeater's native `/api/gps` endpoint GPS-enabled by itself.
+- Main also discovers a bounded set of diagnostic scalar leaves (including supported environment metrics). `discovery_include_paths` and `discovery_exclude_paths` accept comma-separated exact JSON Pointers; exclusions win and credentials/location/configuration remain restricted. This is not an unrestricted raw JSON export.
+- The sensor derives battery percentage from a single-cell voltage curve. Do not interpret that estimate as valid for T-Beam 1W multi-cell packs or Station G3 input-power readings.
 
 ## Use the modem as native Repeater GPS
 
@@ -183,11 +191,11 @@ Check the modem HTTP API directly from the Repeater host:
 curl -u admin:REPLACE_WITH_PASSWORD http://REPLACE_WITH_MODEM_HOST/api/stats
 ```
 
-Check Repeater's API:
+Check Repeater's API using its own configured API authentication (not the modem HTTP password). These examples assume a local port-8000 deployment and an authorized Repeater API token; use your actual base URL:
 
 ```bash
-curl http://localhost:8000/api/stats
-curl http://localhost:8000/api/gps
+curl -H "Authorization: Bearer REPLACE_WITH_REPEATER_API_TOKEN" http://localhost:8000/api/stats
+curl -H "Authorization: Bearer REPLACE_WITH_REPEATER_API_TOKEN" http://localhost:8000/api/gps
 ```
 
 Look for:
@@ -205,3 +213,5 @@ Look for:
 - [Firmware Flasher](/projects/openhop-modem/flasher/)
 - [openHop Repeater Configuration Reference](/projects/openhop-repeater/config-file/)
 - [openHop USB/TCP Setup](/projects/openhop-repeater/openhop-usb-and-tcp-setup/)
+
+Sources: [modem installation/transport contract](https://github.com/openhop-dev/openhop_modem/blob/589f3f495709ba75839f7d13fef545a5b7948b2a/INSTALL.md), [Repeater modem sensor](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/sensors/openhop_modem.py), [bounded metric discovery](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/sensors/modem_stats_discovery.py), [native GPS service](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/data_acquisition/gps_service.py), [dashboard navigation](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/config/navigation.ts).

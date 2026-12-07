@@ -8,9 +8,13 @@ const docsRoot = resolve(scriptDir, '..');
 const sourceRepo = resolve(docsRoot, '../openhop_repeater');
 const sourceSpec = resolve(docsRoot, '../openhop_repeater/repeater/web/openapi.yaml');
 const targetSpec = resolve(docsRoot, 'public/openapi/repeater.yaml');
-const sourceRef = process.env.OPENHOP_REPEATER_OPENAPI_REF?.trim();
+const explicitRef = process.env.OPENHOP_REPEATER_OPENAPI_REF?.trim();
+const sourceInventory = JSON.parse(readFileSync(resolve(docsRoot, 'docs-sources.json'), 'utf8'));
+const sourceRef = explicitRef || sourceInventory.repositories.openhop_repeater.ref;
 
-if (!existsSync(sourceSpec) && !sourceRef) {
+// Standalone CI has no sibling checkout; retain the reviewed checked-in spec.
+// An explicit override is different: it must resolve or fail, never fall back.
+if (!existsSync(sourceSpec) && !explicitRef) {
   if (existsSync(targetSpec)) {
     console.warn(
       `OpenAPI source file not found: ${sourceSpec}. Using checked-in spec at ${targetSpec}.`

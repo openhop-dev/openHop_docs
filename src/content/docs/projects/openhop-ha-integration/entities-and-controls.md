@@ -15,6 +15,8 @@ Examples of included telemetry:
 - uptime, memory use, database size, metrics history size
 - packet totals, RX and forwarded rates, airtime, RSSI, SNR, CRC errors
 - MQTT handler status and one binary sensor per broker
+- successful local MQTT session message/payload counters per broker and combined;
+  these can reset and are not broker acknowledgements or carrier/network usage
 - ACL totals and companion state
 - room statistics
 - GPS diagnostics when available from the repeater API
@@ -30,7 +32,8 @@ Examples of included telemetry:
 Examples of included controls:
 
 - buttons:
-  - send advert
+  - send advert and send direct advert
+  - publish MQTT neighbors
   - restart repeater service
   - vacuum metrics database
   - check for updates
@@ -38,6 +41,7 @@ Examples of included controls:
 - select:
   - repeater mode
   - update channel
+  - default region
 - switches:
   - duty cycle enforcement
   - advert rate limit
@@ -48,8 +52,9 @@ Examples of included controls:
   - max airtime percent
   - advert tuning and rate-limit values
 
-CAD calibration and manual CAD checks are response-returning actions rather than
-ordinary entities. Neighbor histories, broker presets, packet/contact drill-downs,
+CAD calibration uses explicit actions rather than ordinary entities; only the
+manual CAD check returns a response. Starting/stopping calibration and saving CAD
+settings do not return action data. Neighbor histories, broker presets, packet/contact drill-downs,
 and other large datasets are also fetched on demand so they do not inflate every
 poll.
 
@@ -65,16 +70,25 @@ An empty inventory is zero; an unavailable, unsupported, or malformed inventory
 is unknown, not a healthy empty installation. Enabled UI-only plugins do not
 need a running process. The failed count uses explicit `FAILED`; an individual
 enabled runtime plugin in `FAILED` or `STOPPED` indicates a problem, while
-`STARTING` or unrecognized state remains unknown. These controls are read-only:
-installing, enabling, removing, or configuring plugins remains a Repeater task.
+`STARTING` or unrecognized state remains unknown. These **entities** are read-only;
+explicit [management actions](/projects/openhop-ha-integration/actions-and-advanced-services/#plugin-sensor-and-acl-management)
+can install, enable, stop, upgrade, remove, and configure plugins. They do not
+turn polling into an automatic installer.
 
 ## Radio child devices
 
 Radio inventory is discovered on shared polls. Child devices expose read-only
 configured frequency, bandwidth, TX power, spreading factor, coding rate, and
-preamble where supplied. They do not inherit the parent's packet totals, RSSI,
-noise, CRC, or connection health. Configuration is not proof of applied RF
-settings or measured per-radio traffic.
+preamble where supplied. Current main also exposes explicitly attributed cached
+per-radio channel airtime/utilization, noise floor, 1-hour/24-hour RX/duplicate/
+physical-transmission counts and average RSSI/SNR, plus 24-hour LBT summaries when
+the backend supplies them. Missing/ambiguous/failed source data is unavailable,
+not zero; telemetry never invents child devices.
+
+Children do not inherit aggregate parent traffic or connection health. Configured
+settings alone are not proof of applied RF settings. Same-channel airtime rows
+can represent a shared ledger: do **not** sum them. Sliding-window counters are
+measurements, not lifetime totals. See [Multi-radio](/projects/openhop-repeater/multi-radio/).
 
 After two distinct successful full polls confirm absence from a valid radio
 inventory, the integration disables the missing child device rather than deleting
@@ -120,12 +134,13 @@ Some entities are created from live repeater data at setup time, including:
 - database table counters
 
 Reload the integration if changes to these setup-time entities do not appear.
-Radio, application-plugin, and external sensor discovery also run on subsequent
-coordinator updates; they do not all require a reload.
+Radio, application-plugin, external sensor, and MQTT **session usage sensor**
+discovery also run on subsequent coordinator updates; they do not all require a
+reload. Broker connectivity binary sensors remain setup-time entities.
 
-Source: integration dev
-[`fc60f15` operational contracts](https://github.com/openhop-dev/openHop-HA-Integration/blob/fc60f15aed1473a65a0f4363cdb85b7c670736e8/docs/operational-monitoring.md)
-and [native update implementation](https://github.com/openhop-dev/openHop-HA-Integration/blob/fc60f15aed1473a65a0f4363cdb85b7c670736e8/custom_components/pymc_repeater/update.py).
+Source: integration main [monitoring implementation](https://github.com/openhop-dev/openHop-HA-Integration/blob/8207a9ff3303861768d93d234015ac609a9510b8/custom_components/pymc_repeater/monitoring.py),
+[entities](https://github.com/openhop-dev/openHop-HA-Integration/blob/8207a9ff3303861768d93d234015ac609a9510b8/custom_components/pymc_repeater/monitoring_entities.py),
+and [native update implementation](https://github.com/openhop-dev/openHop-HA-Integration/blob/8207a9ff3303861768d93d234015ac609a9510b8/custom_components/pymc_repeater/update.py).
 
 ## Related
 

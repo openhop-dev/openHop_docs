@@ -21,16 +21,16 @@ Python package requires Python 3.10 or newer; the container uses Python 3.12.
 
 ## Standard install
 
-The current Repeater `dev` branch uses the management script directly:
+Use the stable `main` branch for normal installations:
 
 ```bash
-git clone --branch dev --single-branch https://github.com/openhop-dev/openhop_repeater.git
+git clone --branch main --single-branch https://github.com/openhop-dev/openhop_repeater.git
 cd openhop_repeater
 sudo bash ./manage.sh install
 ```
 
-These development docs track the Repeater `dev` branch. Use `--branch main`
-instead when you intentionally want the stable branch.
+These instructions describe current public `main`. Choose `--branch dev` only
+when deliberately testing unreleased changes; keep that channel choice explicit.
 
 That flow installs the services, creates the config directory, and starts Repeater.
 Complete onboarding in the browser at `http://<repeater-ip>:8000/setup`; it does
@@ -54,6 +54,12 @@ Set `plugins.enabled: false` to opt out and restart the manager; systemd then
 intentionally skips its startup. Repeater itself does not depend on the manager.
 Plugins run as the `repeater` user in separate processes/virtual environments,
 not a security sandbox. Install only trusted plugins and dependencies.
+
+The management script also supports `status`, `logs`, `start`, `stop`, `restart`,
+`config`, `reset`, and `uninstall`. Run it without an action for its interactive
+menu. `upgrade` and service actions are silent by default; append `--interactive`
+for dialogs. `config` opens browser-setup guidance, not a second YAML wizard.
+**Reset and uninstall are destructive operations**, not troubleshooting shortcuts.
 
 ## Re-running radio setup
 
@@ -134,7 +140,7 @@ Use [openHop USB/TCP Setup](/projects/openhop-repeater/openhop-usb-and-tcp-setup
 
 ## Proxmox LXC installation
 
-The current `dev` installer creates a privileged Debian 13 LXC for CH341 radios
+The current installer creates a privileged Debian 13 LXC for CH341 radios
 or openHop Modems connected over TCP or USB. It supports architecture-matched
 templates, selectable CTID/storage/network/VLAN settings, an optional CH341 host
 udev rule, an optional openHop Console install, and an in-container `update`
@@ -143,8 +149,11 @@ command.
 Run it on the Proxmox host, not inside an LXC:
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/openhop-dev/openhop_repeater/dev/scripts/proxmox-install.sh)"
+OPENHOP_BRANCH=main bash -c "$(curl -fsSL https://raw.githubusercontent.com/openhop-dev/openhop_repeater/main/scripts/proxmox-install.sh)"
 ```
+
+The script otherwise defaults to cloning `dev` even when fetched from `main`;
+confirm `main` at its Git branch prompt and final summary.
 
 Review the privileged-container, USB-passthrough, console auto-login, radio
 backend, and update behavior in the complete
@@ -189,12 +198,12 @@ script; the current `manage.sh` uses local source and does not pull it for you:
 cd openhop_repeater
 git status --short --branch
 git fetch origin
-git switch dev
-git pull --ff-only origin dev
+git switch main
+git pull --ff-only origin main
 sudo bash ./manage.sh upgrade
 ```
 
-Use `main` instead only when intentionally following that channel. Resolve local
+Use `dev` instead only when intentionally following that channel. Resolve local
 changes or divergent history rather than resetting them. Native upgrades preserve
 configuration and restart services, but the script's best-effort config backup
 does not replace a durable data/identity backup.
@@ -214,8 +223,9 @@ sudo systemctl status openhop-repeater openhop-plugin-manager
 sudo journalctl -u openhop-repeater -u openhop-plugin-manager -n 100 --no-pager
 ```
 
-The package depends on moving `openhop_core` `dev` source. Record the resolved Core
-revision with the Repeater version for support; a backend-only wheel update with
+The development branch depends on moving `openhop_core` `dev` source; stable
+Repeater 1.1.5 pins Core 1.1.4 from PyPI. Record both versions and, for development
+installs, the resolved Core revision for support. A backend-only wheel update with
 dependencies skipped is not equivalent to the managed upgrade.
 
 ## Upgrading an older pyMC installation

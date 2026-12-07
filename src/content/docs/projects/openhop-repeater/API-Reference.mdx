@@ -8,7 +8,7 @@ sidebar:
 import OpenApiViewer from '../../../../components/OpenApiViewer.astro';
 
 This reference is synchronized from
-[`repeater/web/openapi.yaml`](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/web/openapi.yaml).
+[`repeater/web/openapi.yaml` on current `main`](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/openapi.yaml).
 Download the [raw specification](/openapi/repeater.yaml) for client generation.
 Check your installed Repeater version before relying on a newer endpoint.
 
@@ -80,6 +80,57 @@ whereas `GET /api/stats` exposes the running manager's cached readings.
 These authenticated runtime routes use underscores; `POST /api/sensors_config`
 is not the save route. See the dashboard-first
 [Sensor Manager guide](/projects/openhop-repeater/sensors/) before automating them.
+
+## Network and MQTT usage
+
+`GET /api/network_usage?hours=24` returns a direct usage object without a
+`success`/`data` wrapper. Choose integer `hours` from 1–168; omitting it defaults
+to 24. The deprecated integer `days` parameter accepts 1–7, but supplying both
+parameters returns HTTP 400. `default_interface` is a nullable selection hint,
+not an instruction to override the operator's choice.
+
+History contains completed minute buckets, retains eight days, and reports
+partial coverage rather than backfilling downtime. Network bytes describe the
+selected interface in the current namespace; MQTT counts payload bytes/messages
+accepted locally, not broker receipt or protocol overhead. See
+[Network and MQTT usage](/projects/openhop-repeater/web-dashboard/#network-and-mqtt-usage)
+before adding or comparing totals. `GET /api/mqtt_status` also reports per-broker
+current-session `sent.messages` and `sent.payload_bytes`; these counters are not
+the persistent rolling-window history.
+
+## Companion message history
+
+`GET /api/companion/messages` reads an opted-in companion's persistent history.
+Use `companion_name` to select the companion, `since` for the last-seen row ID
+(not a timestamp), and `limit` for the page size. Rows arrive oldest first with
+increasing IDs. HTTP 404 means the companion is absent or does not keep history;
+HTTP 503 means history is unavailable. Keep each API client's cursor separately.
+Read [Optional companion message history](/projects/openhop-repeater/identity-management/#optional-companion-message-history)
+for privacy, configuration and delivery caveats.
+
+## RF controls and path tracing
+
+`GET /api/radio_frontend` reports the default radio's RF capabilities, limits,
+running values and configured values. `POST` applies supported settings to the
+modem immediately and persists confirmed values; partial failure can leave some
+settings applied. Inspect `success`, `data.applied` and `data.errors` before retrying.
+See [RF front-end controls](/projects/openhop-repeater/config-file/#rf-front-end-controls).
+
+`POST /api/trace` transmits along an explicit direct multi-hop path;
+`GET /api/trace_info` supplies local path/hash information. A successful trace
+requires the final return to the originating repeater, not an overheard
+intermediate transmission. Tracing consumes RF airtime; consult the request
+schema below before using it.
+
+## Bundled release notes
+
+`GET /api/update/release_notes` is authenticated and read-only. It returns the raw
+`installed` version, an `applicable` flag and structured `release` content, or
+`release: null` when notes are unavailable. It makes no runtime GitHub request.
+Only matching stable versions are eligible for automatic display; development,
+prerelease and local-suffix builds are manual previews. Clients should tolerate
+missing notes and older servers without this route. See
+[What’s new](/projects/openhop-repeater/web-dashboard/#whats-new).
 
 ## Interactive API Docs
 

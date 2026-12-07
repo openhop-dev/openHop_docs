@@ -93,5 +93,5 @@ the current controls.
 
 ## Implementation references
 
-- [Served-region and default-scope implementation](https://github.com/openhop-dev/openhop_repeater/blob/ffd239d/repeater/region_map_builder.py)
-- [Region map regression tests](https://github.com/openhop-dev/openhop_repeater/blob/ffd239d/tests/test_region_map_wiring.py)
+- [Served-region and default-scope implementation](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/region_map_builder.py)
+- [Region map regression tests](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/tests/test_region_map_wiring.py)

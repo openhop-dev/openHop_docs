@@ -21,6 +21,13 @@ This repo is the central home for public-facing openHop docs. It is where projec
 
 The site is built with Astro and Starlight.
 
+## Start by task
+
+- [Choose a project, host and radio connection](https://docs.openhop.dev/start-here/)
+- [Multiple radios and sector antennas](https://docs.openhop.dev/projects/openhop-repeater/multi-radio/)
+- [Backups, updates and recovery](https://docs.openhop.dev/projects/openhop-repeater/backup-and-updates/)
+- [Source baseline and maintenance](https://docs.openhop.dev/documentation-status/)
+
 ## Project Docs
 
 - `openHop Core`: https://docs.openhop.dev/projects/openhop-core/

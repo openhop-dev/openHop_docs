@@ -1,10 +1,15 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://docs.openhop.dev',
+	// Preserve the approved Astro 6 / Starlight 0.38 rendering and CSS cascade.
+	compressHTML: true,
+	scopedStyleStrategy: 'where',
+	markdown: { processor: unified() },
 	integrations: [
 		starlight({
 			title: 'openHop Docs',
@@ -68,43 +73,81 @@ export default defineConfig({
 				{ icon: 'github', label: 'openHop on GitHub', href: 'https://github.com/openhop-dev' },
 			],
 			editLink: {
-				baseUrl: 'https://github.com/openhop-dev/openHop_docs/edit/main/',
+				baseUrl: 'https://github.com/openhop-dev/openHop_docs/edit/dev/',
 			},
 			sidebar: [
+				{ label: 'Start here', slug: 'start-here' },
 				{
-					label: 'Projects',
+					label: 'openHop Repeater',
 					items: [
+						{ label: 'Overview', slug: 'projects/openhop-repeater' },
+						{ label: 'What is openHop Repeater?', slug: 'projects/openhop-repeater/what-is-openhop-repeater' },
 						{
-							label: 'openHop Core',
-							autogenerate: { directory: 'projects/openhop-core' },
+							label: 'Install and connect',
+							collapsed: true,
+							items: [
+								'projects/openhop-repeater/setup',
+								'projects/openhop-repeater/installation',
+								'projects/openhop-repeater/first-boot',
+								'projects/openhop-repeater/hardware-setup',
+								'projects/openhop-repeater/openhop-usb-and-tcp-setup',
+								'projects/openhop-repeater/kiss-setup',
+								'projects/openhop-repeater/docker',
+								'projects/openhop-repeater/proxmox-lxc',
+							],
 						},
 						{
-							label: 'openHop Repeater',
-							autogenerate: { directory: 'projects/openhop-repeater' },
+							label: 'Radios and forwarding',
+							collapsed: true,
+							items: [
+								'projects/openhop-repeater/multi-radio',
+								'projects/openhop-repeater/network-planning',
+								'projects/openhop-repeater/performance-tuning',
+								'projects/openhop-repeater/cad-calibration',
+								'projects/openhop-repeater/transport-keys',
+								'projects/openhop-repeater/policies',
+							],
 						},
 						{
-							label: 'openHop Modem',
-							autogenerate: { directory: 'projects/openhop-modem' },
+							label: 'Operate and monitor',
+							collapsed: true,
+							items: [
+								'projects/openhop-repeater/web-dashboard',
+								'projects/openhop-repeater/sensors',
+								'projects/openhop-repeater/letsmesh-integration',
+								'projects/openhop-repeater/identity-management',
+								'projects/openhop-repeater/plugins',
+								'projects/openhop-repeater/backup-and-updates',
+								'projects/openhop-repeater/troubleshooting',
+							],
 						},
 						{
-							label: 'openHop HA Integration',
-							autogenerate: { directory: 'projects/openhop-ha-integration' },
-						},
-						{
-							label: 'openHop HA Add-on',
-							autogenerate: { directory: 'projects/openhop-ha-addon' },
-						},
-						{
-							label: 'openHop for Unraid',
-							autogenerate: { directory: 'projects/openhop-unraid' },
+							label: 'Reference and development',
+							collapsed: true,
+							items: [
+								'projects/openhop-repeater/config-file',
+								'projects/openhop-repeater/api-reference',
+								'projects/openhop-repeater/plugin-administration',
+								'projects/openhop-repeater/plugin-development',
+								'projects/openhop-repeater/development',
+								'projects/openhop-repeater/changelog',
+								'projects/openhop-repeater/uninstallation',
+								'projects/openhop-repeater/home',
+							],
 						},
 					],
 				},
+				{ label: 'openHop Modem', collapsed: true, items: [{ autogenerate: { directory: 'projects/openhop-modem' } }] },
+				{ label: 'openHop Core (developers)', collapsed: true, items: [{ autogenerate: { directory: 'projects/openhop-core' } }] },
+				{ label: 'Home Assistant Integration', collapsed: true, items: [{ autogenerate: { directory: 'projects/openhop-ha-integration' } }] },
+				{ label: 'Home Assistant Add-on', collapsed: true, items: [{ autogenerate: { directory: 'projects/openhop-ha-addon' } }] },
+				{ label: 'openHop for Unraid', collapsed: true, items: [{ autogenerate: { directory: 'projects/openhop-unraid' } }] },
 				{
-					label: 'About this Documentation',
+					label: 'About this documentation',
 					collapsed: true,
 					items: [
 						{ label: 'Overview', slug: '' },
+						{ label: 'Source baseline and maintenance', slug: 'documentation-status' },
 						{ label: 'Contributing', slug: 'contributing' },
 					],
 				},

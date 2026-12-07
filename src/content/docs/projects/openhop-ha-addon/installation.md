@@ -23,7 +23,11 @@ than changing a channel setting.
 
 ## Add the repository
 
-Add the repository URL to Home Assistant's add-on repositories list, then refresh the store.
+On a Supervisor-based installation, open **Settings → Add-ons → Add-on store →
+⋮ → Repositories**, add the URL above, then refresh the store. Newer Home
+Assistant versions may label the store surface **Apps**; use its repository
+management control. This is not Marketplace/HACS installation of the separate
+integration. Home Assistant Container without Supervisor has no add-on store.
 
 ## Install the add-on
 
@@ -35,8 +39,12 @@ Add the repository URL to Home Assistant's add-on repositories list, then refres
    secret with unique values.
 4. Stop the add-on before editing hardware settings.
 5. Open the private `config.yaml`, record the generated admin/guest credentials,
-   and configure the radio backend and regional settings.
-6. Start the add-on again, then open `http://<home-assistant-host>:8000`.
+   and configure the radio backend and regional settings. Your editor needs access
+   to `addon_configs`; `/config` in a different add-on is not this add-on's private
+   directory. Do not publish generated credentials or copy them into automations.
+6. Start the add-on again, then use **Open Web UI** or open
+   `http://<home-assistant-host>:8000`. Complete first-run onboarding if prompted;
+   `/setup` is for initial setup, not a permanent configuration editor.
 7. Restart the add-on after later changes that require a Repeater restart.
 
 ## Web UI
@@ -78,10 +86,9 @@ upgrade:
 4. Confirm the runtime data path is persistent and writable; see
    [Host Access and Storage](/projects/openhop-ha-addon/host-access/).
 
-This behavior is source-verified in the upstream wrapper at
-[`5fad1c0`](https://github.com/openhop-dev/openHop-HA-Add-on/blob/5fad1c09d6881d036093c72f716c9d2fab54d36b/openhop_repeater_dev/run.sh)
-(shared by both channels) and Repeater dev's
-[`container supervisor`](https://github.com/openhop-dev/openhop_repeater/blob/ffd239dd826e2c0b3185ba8358f9a4f9cb530aba/repeater/plugins/container_supervisor.py).
+This behavior is source-verified in the [official main wrapper](https://github.com/openhop-dev/openHop-HA-Add-on/blob/42de78d59af0e0066333378e2f0d0609ec55d914/openhop_repeater_main/run.sh)
+(shared by both channels) and [Repeater main's container supervisor](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/plugins/container_supervisor.py).
+Plugin supervision is no longer a dev-only feature.
 Mutable image tags and installed add-on versions must still be checked separately.
 
 ## Backups and channel changes
@@ -90,6 +97,11 @@ Both manifests request cold Home Assistant backups. Before uninstalling, changin
 channels, or repairing a failed startup, create a backup and confirm it includes
 the add-on's private config and data. Never copy only `config.yaml`: identity,
 policy, messages, contacts, and other runtime state may live in the add-on data.
+A Repeater configuration export is not a full persistent restore. For a manual
+channel migration, stop both add-ons, preserve **both** private config and runtime
+data (plus any custom paths), and keep an untouched rollback backup. Never run
+two copies of the same identity simultaneously; a newer channel may write state
+that an older image cannot read.
 
 ## Architectures
 

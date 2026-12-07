@@ -102,6 +102,130 @@ updating, deleting, or importing an identity changes persistent state and may
 affect clients, contacts, queues, and advertised identity. Export a backup before
 destructive changes.
 
+### Administer a room server
+
+Open **Rooms, Companions → Room Servers**. For a new room, choose **Add Room
+Server**, enter a unique **Name** and its **Node Name**, and leave **Identity Key
+(Optional)** empty to generate a new key. Set the room's location and deliberate
+access rules: **Admin Password (Optional)** grants administration, **Guest
+Password (Optional)** permits non-admin posting, and **Allow blank-password
+read-only login** permits read-only guests. If both passwords are set, they must
+be different. These are the room's mesh credentials, not dashboard accounts.
+Despite the **Optional** labels, set at least one nonempty room password: if
+both are blank, room login registration is skipped even when read-only access
+is allowed.
+
+**Flood Advert Interval (hours)** and **Direct Advert Interval (hours)** are
+independent: `0` disables that stream; enabled values are whole hours from `1`
+through `168`. Choose **Create**, or **Edit → Update** for an existing room, and
+check the result. The dashboard requests a service restart after saving. The
+backend can register some identity changes immediately, but **Active** and
+**Synced** describe registration, not proof that every changed setting has taken
+effect or that another radio heard the room. Complete the prompted restart,
+reopen the page, and verify the name, public key, settings and **Active** status.
+
+Use the room card's **QR** button (tooltip **Show MeshCore add-contact QR**) to
+share its public contact with a MeshCore app; do not share the private **Identity
+Key**. **Send Advert** advertises this room, not the primary Repeater identity.
+It and **Messages** are disabled while the room is inactive. Sending an advert
+consumes RF airtime; check its result and, when needed, confirm reception from a
+separate mesh client rather than treating registration as delivery evidence.
+
+For an active room, choose **Messages** and confirm the selected room name in
+**Room Messages**:
+
+- The initial page defaults to 50 stored messages, newest first. **Load More
+  Messages** retrieves older stored rows; close and reopen the dialog to reload
+  its current contents. This is not an unlimited archive: periodic room cleanup
+  keeps at most the newest 32 messages per room, or a smaller configured limit.
+- Type a message and choose **Send**, or press **Ctrl+Enter** / **Command+Enter**.
+  The post uses the room server's identity and is stored for asynchronous client
+  distribution. The list reloads after success; that is not proof every client
+  received it. Text is limited to **151 UTF-8 bytes**, with longer text truncated
+  at a character boundary, and each author is limited to **10 posts per minute**.
+  Check the stored text after sending, especially with non-ASCII characters.
+- To delete one stored post, use its trash button, **Delete this message**, and
+  confirm the browser prompt. Check that the post disappears after the reload.
+  Deletion is immediate and irreversible without a state backup; it cannot
+  retract a copy already delivered to a client. The current dialog has no
+  clear-all button. Advanced automation can clear only the selected room with
+  authenticated `DELETE /api/room_messages_clear?room_name=NAME`; confirm the
+  selector and back up first, then reopen **Messages** to verify the result.
+- Choose **Sessions** (tooltip **View active sessions**) to inspect this room's
+  ACL clients, permissions, public keys and available login/activity times.
+  Despite the **Active Sessions** heading, these are ACL entries, not proof of
+  currently connected clients. **Remove** (tooltip **Remove client from ACL**)
+  asks for confirmation and removes that room's grant; check the refreshed list.
+  Close and reopen **Messages** to reload the client snapshot.
+
+Each room defaults to 50 ACL clients unless its `settings.max_clients` overrides
+that value. Read [Mesh client permissions](#mesh-client-permissions-and-stored-acls)
+for persistent admin grants, session-only roles and the difference between a
+stored ACL entry and an active client. Message and ACL actions do not require a
+separate settings save or restart.
+
+### Import contacts into a companion
+
+Open **Rooms, Companions → Companions**. If needed, use **Add Companion → Create**
+with a unique **Name**, **Node Name**, **TCP Port** and **Bind Address**; leave the
+optional key empty to generate it. Creation saves the definition and attempts
+immediate activation. Read its result and reopen the page to check **Active**;
+a saved definition alone is not a running bridge. If activation requires a
+restart, complete it before importing. **Edit → Update** saves configuration
+changes and prompts for a restart. Keep the TCP listener on a trusted network
+and use a unique port; only one client connects to each companion port at once.
+
+On the intended companion card, choose **Import contacts**. Confirm its name in
+**Import repeater contacts** before selecting:
+
+| Control | Behavior |
+| --- | --- |
+| **Contact types → All types** | Default: no type filter. Uncheck it and select at least one of companion, repeater, room server or sensor to filter. |
+| **Recency** | **All time** (default), **Last 24 hours**, **Last 7 days**, **Last 30 days**, or **Custom** with a whole number of hours of at least `1`. This filters when the Repeater last saw the advert, not when the companion connected. |
+| **Max contacts (optional)** | Blank adds no request-level limit; otherwise enter a whole number of at least `1`. A supplied limit above the companion's `settings.max_contacts` is reduced to that cap; the resulting store must also fit it. This does not change the configured capacity. |
+
+Review the **Import:** summary, then choose **Import** and wait for the result
+(**Cancel** closes an unsubmitted dialog). This is a one-time local seed from
+stored Repeater adverts, most recently seen first—not a new RF discovery or
+continuous synchronization. It writes the companion's SQLite contacts and
+reloads the active bridge immediately; no separate **Update** or restart is
+needed for the import itself. An empty result cannot recover adverts that were
+never observed or have already expired from Repeater storage.
+
+:::caution[Import can replace existing contact data]
+Back up persistent state before importing into an established companion. Matching
+public keys are updated, including names, favourite flags and saved paths; this
+is not an add-only merge. If the resulting list exceeds `max_contacts`, the
+backend trims the oldest non-favourite entries. Trimming cannot evict favourites
+that remain marked as such; if those alone exceed the cap, it fails. Import and
+trimming are not one rollback transaction, so an error does not prove nothing
+was written. Inspect the contact list before retrying.
+:::
+
+The success dialog reports imported rows, including updated matches, not the
+final number of retained contacts; trimming can remove entries after that count
+was calculated. Refresh the connected client's contacts and verify expected
+names/keys and the capacity limit. For read-only automation, use authenticated
+`GET /api/companion/contacts?companion_name=NAME`. If the companion is inactive
+or not found, resolve activation first instead of repeatedly importing. Keep
+this contact store separate from the optional conversation history below.
+
+### Optional companion message history
+
+An existing companion can opt in with `settings.message_history: true`. This is
+off by default and requires the actual YAML boolean `true`. It records sent and
+received conversation messages in SQLite independently of the offline delivery
+queue; enabling it does not recover older messages. CLI traffic is excluded.
+Sent entries record an attempted send, not proof of RF delivery or an ACK.
+
+Restart after editing the companion settings. The authenticated
+`GET /api/companion/messages?companion_name=NAME&since=0&limit=100` endpoint
+returns rows oldest first by increasing `id`; keep each client's last-seen ID
+and pass it as `since` on the next request. The limit defaults to 100 and is
+bounded to 1–500. A companion with history disabled returns HTTP 404.
+History can contain private messages: include it in protected state backups.
+See [API Reference](/projects/openhop-repeater/api-reference/#companion-message-history).
+
 ## Mesh client permissions and stored ACLs
 
 Mesh client access lists are separate from dashboard accounts, JWTs, and API
@@ -206,7 +330,14 @@ See [First Boot](/projects/openhop-repeater/first-boot/),
 
 ## Implementation references
 
-- [Identity config loading](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/config.py)
-- [Identity collision regression tests](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/tests/test_identity_collision_preflight.py)
-- [ACL persistence and login rules](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/handler_helpers/acl.py)
-- [Remote CLI permissions](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/handler_helpers/mesh_cli.py)
+- [Identity config loading](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/config.py)
+- [Identity collision regression tests](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/tests/test_identity_collision_preflight.py)
+- [ACL persistence and login rules](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/handler_helpers/acl.py)
+- [Remote CLI permissions](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/handler_helpers/mesh_cli.py)
+- [Room Servers dashboard](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/views/RoomServers.vue)
+- [Companions dashboard](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/views/Companions.vue)
+- [Contact import dialog](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/components/modals/ImportRepeaterContactsModal.vue)
+- [Room and identity operations](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/api_endpoints.py)
+- [Room message limits and distribution](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/handler_helpers/room_server.py)
+- [Companion import and hot reload](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/companion_endpoints.py)
+- [Stored contacts and message operations](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/data_acquisition/sqlite_handler.py)

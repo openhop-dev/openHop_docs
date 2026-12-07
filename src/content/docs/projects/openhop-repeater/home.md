@@ -1,71 +1,80 @@
 ---
 title: Documentation Directory
-description: Complete topic directory for current openHop Repeater documentation.
+description: Complete task-oriented topic directory for current openHop Repeater documentation.
 sidebar:
   order: 20
 ---
 
-The canonical project entry point is the
-[openHop Repeater Overview](/projects/openhop-repeater/). This directory provides
-a longer task-oriented index without creating a second project home page.
+The [Repeater Overview](/projects/openhop-repeater/) is the project entry point.
+Use this directory to browse every guide without hunting through the YAML
+reference. New to openHop? [Start here](/start-here/).
 
 ## Start here
 
-1. [What is openHop Repeater?](/projects/openhop-repeater/what-is-openhop-repeater/)
-2. [Installation](/projects/openhop-repeater/installation/)
-3. [Hardware Setup](/projects/openhop-repeater/hardware-setup/)
-4. [Configuration Reference](/projects/openhop-repeater/config-file/)
-5. [openHop Modem](/projects/openhop-modem/)
-6. [openHop USB/TCP Setup](/projects/openhop-repeater/openhop-usb-and-tcp-setup/)
-7. [KISS Setup](/projects/openhop-repeater/kiss-setup/)
-8. [Uninstallation](/projects/openhop-repeater/uninstallation/)
+- [What is openHop Repeater?](/projects/openhop-repeater/what-is-openhop-repeater/)
+- [Choose an installation and radio connection](/projects/openhop-repeater/setup/)
+- [Multiple modems and sector antennas](/projects/openhop-repeater/multi-radio/)
+
+## Install and connect
+
+- [openHop Repeater Setup](/projects/openhop-repeater/setup/)
+- [Installation](/projects/openhop-repeater/installation/)
+- [First Boot](/projects/openhop-repeater/first-boot/)
+- [Hardware Setup](/projects/openhop-repeater/hardware-setup/)
+- [openHop USB/TCP Setup](/projects/openhop-repeater/openhop-usb-and-tcp-setup/)
+- [KISS Setup](/projects/openhop-repeater/kiss-setup/)
+- [Docker Deployment](/projects/openhop-repeater/docker/)
+- [Proxmox LXC Installation](/projects/openhop-repeater/proxmox-lxc/)
+
+## Radios and forwarding
+
+- [Multiple Radios and Sector Antennas](/projects/openhop-repeater/multi-radio/)
+- [Network Planning](/projects/openhop-repeater/network-planning/)
+- [Performance Tuning](/projects/openhop-repeater/performance-tuning/)
+- [CAD Calibration](/projects/openhop-repeater/cad-calibration/)
+- [Transport Keys](/projects/openhop-repeater/transport-keys/)
+- [Traffic Policies](/projects/openhop-repeater/policies/)
+
+## Operate and monitor
+
+- [Web Dashboard](/projects/openhop-repeater/web-dashboard/)
+- [Sensor Manager and Sensors](/projects/openhop-repeater/sensors/)
+- [MQTT and LetsMesh Integration](/projects/openhop-repeater/letsmesh-integration/)
+- [Identity Management](/projects/openhop-repeater/identity-management/)
+- <span id="plugins"></span>[Plugins](/projects/openhop-repeater/plugins/)
+- [Backups, Updates and Recovery](/projects/openhop-repeater/backup-and-updates/)
+- [Troubleshooting](/projects/openhop-repeater/troubleshooting/)
+
+<span id="useful-pages"></span>
+
+## Reference and development
+
+- [Configuration Reference](/projects/openhop-repeater/config-file/)
+- [API Reference](/projects/openhop-repeater/api-reference/)
+- [Advanced Plugin Administration](/projects/openhop-repeater/plugin-administration/)
+- [Plugin Development](/projects/openhop-repeater/plugin-development/)
+- [Development](/projects/openhop-repeater/development/)
+- [Releases and Development History](/projects/openhop-repeater/changelog/)
+- [Uninstallation](/projects/openhop-repeater/uninstallation/)
 
 ## Supported deployment styles
 
-- Native SPI + GPIO hosts using `radio_type: sx1262`
-- CH341 USB-SPI hosts using `radio_type: sx1262_ch341`
-- Serial TNC hosts using `radio_type: kiss`
-- USB serial modem hosts using `radio_type: modem_usb`
-- Wi-Fi or Ethernet modem hosts using `radio_type: modem_tcp`
-- Dashboard-only or companion-only hosts using `radio_type: null`
-- Proxmox LXC deployments using CH341, openHop TCP, or openHop USB radios
+Use native SPI/GPIO, CH341 USB-SPI, serial KISS, openHop USB/TCP modems or a
+no-radio diagnostic installation. Docker, Proxmox, Home Assistant and Unraid
+have separate host-access and persistence requirements. A nonempty `radios`
+list takes precedence over the legacy single-radio selection.
 
 ## Current feature areas
 
-- GPS receiver support and GPS time sync
-- [managed application and service plugins](/projects/openhop-repeater/plugins/) with a catalogue, updates, logs, and persistent settings
-- [Sensor Manager and live Sensors](/projects/openhop-repeater/sensors/) with modem metric discovery and reading groups
-- [multi-radio RF Fabric](/projects/openhop-repeater/hardware-setup/#multiple-radios) with optional two-radio relay/originated fan-out
-- [browser Terminal and per-radio analytics](/projects/openhop-repeater/web-dashboard/)
-- openHop Modem HTTP GPS and `openhop_modem` sensor telemetry
-- `mqtt_brokers` based publishing
-- openHop Glass control-plane integration
-- hardware presets including uConsole, meshadv, UltraPeater, and UltraPeaterZero
-- neighbour link history and region/scope discovery
-
-## Plugins
-
-- [Install and manage plugins in the dashboard](/projects/openhop-repeater/plugins/)
-- [Advanced administration and API automation](/projects/openhop-repeater/plugin-administration/)
-- [Build and package a plugin](/projects/openhop-repeater/plugin-development/)
-- [Plugin API and the rest of the REST contract](/projects/openhop-repeater/api-reference/)
-- [Authentication and plugin trust](/projects/openhop-repeater/security-and-authentication/)
-
-## Useful pages
-
-- [Configuration Reference](/projects/openhop-repeater/config-file/)
-- [What is openHop Repeater?](/projects/openhop-repeater/what-is-openhop-repeater/)
-- [openHop Modem](/projects/openhop-modem/)
-- [openHop USB/TCP Setup](/projects/openhop-repeater/openhop-usb-and-tcp-setup/)
-- [MQTT and LetsMesh Integration](/projects/openhop-repeater/letsmesh-integration/)
-- [Identity Management](/projects/openhop-repeater/identity-management/)
-- [Uninstallation](/projects/openhop-repeater/uninstallation/)
-- [Troubleshooting](/projects/openhop-repeater/troubleshooting/)
+The guides cover per-radio analytics, room-server and companion identities,
+policies, regions/keys, MQTT/observer publishing, GPS, Sensor Manager, external
+application plugins and recovery. Multi-radio does not imply all-sector
+broadcasting; read the forwarding-mode table before planning a three-radio site.
 
 ## External resources
 
-- [openHop Repeater repository](https://github.com/openhop-dev/openhop_repeater)
-- [openHop Modem firmware](https://github.com/openhop-dev/openhop_modem)
-- [openHop MeshCore Flasher](https://github.com/openhop-dev/openHop-Modem-Flasher)
+- [openHop Repeater](https://github.com/openhop-dev/openhop_repeater)
+- [openHop Modem](https://github.com/openhop-dev/openhop_modem)
+- [Modem flasher](https://flasher.openhop.dev/)
 - [openHop Core](https://github.com/openhop-dev/openhop_core)
-- [MeshCore](https://github.com/meshcore-dev/MeshCore)
+- [Source baseline and maintenance](/documentation-status/)

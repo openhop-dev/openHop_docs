@@ -318,6 +318,16 @@ div.header {
   border-left: 1px solid var(--site-right-rail-border);
 }
 
+/* Fit the allocated rail instead of a fixed sidebar-width child that clips
+   long task headings at ordinary desktop widths. */
+@media (min-width: 72rem) {
+  .right-sidebar-panel .sl-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
 .hero {
   border-radius: 1rem;
   padding: 1.75rem;
@@ -416,7 +426,7 @@ dialog {
 [data-has-hero] .hero {
   max-width: 64rem;
   margin: 0 auto;
-  padding: 4rem 2rem 3rem;
+  padding: 1.5rem 0 2rem;
   text-align: center;
   background: transparent !important;
   border: none !important;
@@ -442,19 +452,27 @@ dialog {
   text-align: center;
 }
 
-/* Logo above heading */
-[data-has-hero] .hero img {
-  width: 5rem;
-  height: 5rem;
-  object-fit: contain;
-  filter: var(--hero-logo-shadow);
-  margin-bottom: 0.5rem;
+/* Full-width artwork keeps its original proportions above the homepage title. */
+[data-has-hero] .hero .hero-html {
+  order: 0;
+  width: 100%;
+  margin: 0 0 2rem;
+}
+
+[data-has-hero] .hero .hero-html img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  border-radius: 1rem;
+  border: 1px solid var(--site-panel-border);
+  box-shadow: 0 12px 40px #00000026;
 }
 
 /* Gradient headline */
 [data-has-hero] .hero h1 {
   font-family: 'Michroma', 'Inter', 'Segoe UI', sans-serif;
-  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-size: clamp(1.5rem, 5vw, 4rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.08;
@@ -657,6 +675,6 @@ dialog {
 /* ─── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 50rem) {
   [data-has-hero] .hero {
-    padding: 2.5rem 1rem 2rem;
+    padding: 1rem 0 1.5rem;
   }
 }

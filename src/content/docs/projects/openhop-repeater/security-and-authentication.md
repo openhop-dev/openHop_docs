@@ -30,7 +30,7 @@ GET request, and do not expose the interactive API viewer to untrusted users.
 - **Dashboard login:** username `admin` with
   `repeater.security.admin_password`. `guest_password` and `allow_read_only`
   govern MeshCore mesh-client access, not dashboard guest/anonymous access.
-- **Web sessions:** JWTs in `Authorization: Bearer …`; token lifetime is set by
+- **Web sessions:** JWTs in `Authorization: Bearer *** token lifetime is set by
   `jwt_expiry_minutes`, and valid sessions can be refreshed. Failed logins are
   throttled with HTTP `429` and `Retry-After`; wait rather than repeatedly retrying.
 - **Automation:** API tokens created through the authenticated dashboard/API
@@ -103,7 +103,10 @@ service-writable or bypass trusted-directory checks to enable plugin updates.
 ## Backup and recovery
 
 Back up `/etc/openhop_repeater` and `/var/lib/openhop_repeater` together. Store the
-backup encrypted and test recovery off-air or in `no_tx`/null-radio mode. Restoring
+backup encrypted and test recovery off-air or in `no_tx`/null-radio mode.
+`monitor` is not a no-transmit mode. If `radios:` is configured, changing only
+top-level `radio_type` to `null` does not disable those entries; use the
+[multi-radio guide](/projects/openhop-repeater/multi-radio/) when isolating RF. Restoring
 only the database without the matching identity/config can produce a different
 node identity or unusable integration credentials.
 
@@ -115,6 +118,6 @@ node identity or unusable integration credentials.
 
 ## Implementation references
 
-- [Local login implementation](https://github.com/openhop-dev/openhop_repeater/blob/ffd239d/repeater/web/auth_endpoints.py)
-- [HTTP authentication middleware](https://github.com/openhop-dev/openhop_repeater/blob/ffd239d/repeater/web/auth/cherrypy_tool.py)
-- [Provisioning authorization regressions](https://github.com/openhop-dev/openhop_repeater/blob/ffd239d/tests/test_setup_authorization_hardening.py)
+- [Local login implementation](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/auth_endpoints.py)
+- [HTTP authentication middleware](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/auth/cherrypy_tool.py)
+- [Provisioning authorization regressions](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/tests/test_setup_authorization_hardening.py)

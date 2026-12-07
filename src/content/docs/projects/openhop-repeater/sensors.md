@@ -9,7 +9,7 @@ Use **System → Configuration → Maintenance → Sensor Manager** to configure
 built-in sensor definitions, and **Monitoring → Sensors** to inspect readings.
 These modules run inside Repeater; they are not external application plugins.
 The Manager remains available even when monitoring navigation is hidden because
-sensor support is disabled. This guide describes current development RepeaterUI;
+sensor support is disabled. This guide describes current `main` RepeaterUI;
 an older installed frontend may not have these controls.
 
 ## Add or change a sensor
@@ -23,7 +23,8 @@ an older installed frontend may not have these controls.
 3. Fill the type's settings and click **Add**. For host measurements choose
    `hardware_stats`; for I2C modules check the bus number, device permissions,
    wiring, and actual sensor address. Current types also include INA219, ENS210,
-   SHTC3, BME280, Waveshare UPS D/E, and `openhop_modem`.
+   SHTC3, BME280/BME680, Waveshare UPS D/E, LAFVIN UPS 3S,
+   `victron_vedirect`, and `openhop_modem`.
 4. To change an existing definition use its **Edit**, then row **Save**; its
    type is fixed. Use the enabled checkbox to retain a definition without
    polling it, or **Delete** to remove it from the draft. Row Save/Add/Delete
@@ -44,6 +45,34 @@ Dependency installation is separate from enabling a sensor. The YAML controls
 separate package-install switch. For offline/controlled hosts, provision packages
 in advance and explicitly disable automatic installation globally and per
 sensor. See the [sensor configuration reference](/projects/openhop-repeater/config-file/#sensors).
+
+## Environmental and power sensors
+
+- **BME680** (`bme680`): temperature, humidity, pressure, and optional raw gas
+  resistance. Set the I2C address (`0x76` by default, or `0x77`), bus number,
+  gas measurement (`1` on, `0` off), heater temperature/duration, and read timeout.
+  Gas resistance is not an IAQ index; a gas reading is included only when valid
+  and the heater is stable.
+- **LAFVIN UPS 3S** (`lafvin_ups_3s`): INA219-based pack voltage, current, power,
+  estimated battery percentage, and charge state. Check its I2C address
+  (default `0x41`), bus number, shunt resistance (`0.1` ohm by default), and
+  maximum expected current (`5` A by default) against the board. Battery
+  percentage is derived from pack voltage, not measured remaining capacity.
+- **Victron VE.Direct** (`victron_vedirect`): local read-only serial text
+  telemetry from a compatible charger or battery monitor. Set an absolute
+  **VE.Direct serial device** path, preferably `/dev/serial/by-id/...`, and
+  **Read deadline (seconds)** (default `1.5`, allowed `0.05–2.0`). Use a suitable
+  VE.Direct adapter, grant the service account device access, and stop other
+  readers of that port; do not configure two definitions for one device. This
+  driver does not change charger settings or support VE.Bus. See the
+  [Victron setup guide](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/docs/victron_vedirect.md)
+  for connection, dependencies, supported fields, and recovery.
+
+BME680 and LAFVIN readings use the flat value grid. Victron supplies descriptors
+for **Measurements** and **Status** groups; only fields observed from the device
+appear, and missing/invalid readings become unavailable. Its **Load power
+(calculated)** multiplies battery voltage by load current from the same poll;
+it is an estimate, not a separately measured power value.
 
 ## openHop Modem HTTP sensor
 
@@ -137,8 +166,8 @@ for administrator-equivalent credentials.
 
 ## Implementation references
 
-- [Sensor Manager UI](https://github.com/openhop-dev/openHop_RepeaterUI/blob/334e302cc9eff1f6c08ab4093bd5599f58861715/src/components/configuration/SensorManagerSettings.vue)
-- [Sensors view](https://github.com/openhop-dev/openHop_RepeaterUI/blob/334e302cc9eff1f6c08ab4093bd5599f58861715/src/views/Sensors.vue)
-- [Sensor API and persistence](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/web/api_endpoints.py)
-- [Modem discovery policy](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/sensors/modem_stats_discovery.py)
-- [Persistence and route regressions](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/tests/test_sensor_config_persistence.py)
+- [Sensor Manager UI](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/components/configuration/SensorManagerSettings.vue)
+- [Sensors view](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/views/Sensors.vue)
+- [Sensor API and persistence](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/api_endpoints.py)
+- [Modem discovery policy](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/sensors/modem_stats_discovery.py)
+- [Persistence and route regressions](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/tests/test_sensor_config_persistence.py)

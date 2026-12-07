@@ -1,0 +1,60 @@
+{
+  "reviewed_at": "2026-12-07",
+  "baseline": "main",
+  "repositories": {
+    "openhop_repeater": {
+      "repository": "https://github.com/openhop-dev/openhop_repeater",
+      "ref": "633bced4a9971b69a43ac5b9efe680b8426abf99"
+    },
+    "openHop_RepeaterUI": {
+      "repository": "https://github.com/openhop-dev/openHop_RepeaterUI",
+      "ref": "0522d554d0e26840509cea3a7b0eff55ab8facb7"
+    },
+    "openhop_core": {
+      "repository": "https://github.com/openhop-dev/openhop_core",
+      "ref": "7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33"
+    },
+    "openhop_modem": {
+      "repository": "https://github.com/openhop-dev/openhop_modem",
+      "ref": "589f3f495709ba75839f7d13fef545a5b7948b2a"
+    },
+    "openHop-Modem-Flasher": {
+      "repository": "https://github.com/openhop-dev/openHop-Modem-Flasher",
+      "ref": "be3e9a8b4e88a819cdaa8d78b023e26abe832c1e"
+    },
+    "openHop-HA-Integration": {
+      "repository": "https://github.com/openhop-dev/openHop-HA-Integration",
+      "ref": "8207a9ff3303861768d93d234015ac609a9510b8"
+    },
+    "openHop-HA-Add-on": {
+      "repository": "https://github.com/openhop-dev/openHop-HA-Add-on",
+      "ref": "42de78d59af0e0066333378e2f0d0609ec55d914"
+    },
+    "OpenHop-Unraid-App": {
+      "repository": "https://github.com/openhop-dev/OpenHop-Unraid-App",
+      "ref": "d5d46dab94ca5dbb280d3f15c17f55d873956be9"
+    },
+    "openhop-plugin-catalogue": {
+      "repository": "https://github.com/openhop-dev/openhop-plugin-catalogue",
+      "ref": "0a85c0d7bbeff80f91a0c1d402ed0086b414d046"
+    }
+  },
+  "reviewed_development": {
+    "openhop_repeater": {
+      "repository": "https://github.com/openhop-dev/openhop_repeater",
+      "ref": "12e3569b8e0a8c7ba93cb290feabbe9f2aa40038",
+      "comparison": "Only pyproject.toml differs from reviewed main: Core dependencies resolve from Git dev instead of the stable 1.1.4 pin. Application and OpenAPI files are identical."
+    },
+    "openHop_RepeaterUI": {
+      "repository": "https://github.com/openhop-dev/openHop_RepeaterUI",
+      "ref": "9aa488dcf97993d8475160d8dfae8f304f6b9f6a",
+      "comparison": "Tree identical to reviewed main."
+    },
+    "openhop_core": {
+      "repository": "https://github.com/openhop-dev/openhop_core",
+      "ref": "95fd8f0aa719a648e5ad13fe009313530b8d6748",
+      "comparison": "Reviewed as Repeater dev dependency. Only project/runtime version and the matching version test differ from main (1.1.4 to 1.1.5.dev0)."
+    }
+  },
+  "scope": "All documented components on main, plus the current Repeater dev and its Core dependency; unmerged feature branches excluded."
+}

@@ -46,7 +46,7 @@ Common causes:
 - a stale legacy path or system Python installation shadowing the managed virtual
   environment.
 
-Current development builds report boot-time configuration and local-identity
+Current builds report boot-time configuration and local-identity
 errors as concise configuration messages instead of printing a full traceback.
 Treat that message as the primary failure: check the named file/key, YAML shape,
 duplicate identity name, or same-class one-byte public-key prefix collision. Do
@@ -108,6 +108,14 @@ ports: its text-based substitutions can change same-named YAML keys. KISS uses
 `baud_rate`; openHop USB uses `baudrate`. For unexpected KISS transmit latency,
 check [firmware timing](/projects/openhop-repeater/kiss-setup/#optional-kiss-timing).
 
+A healthy service or initial `radio_status` does not prove a connected modem.
+Current stats/WebSocket vitals also report disconnected modem labels; wait for
+that warning to clear and for fresh received-packet evidence. Never transmit
+merely to fill counters during a receive-only investigation.
+
+For more than one radio, use the [multi-radio guide](/projects/openhop-repeater/multi-radio/)
+to compare each ingress/egress rather than only node totals.
+
 Then compare frequency, bandwidth, spreading factor, coding rate, preamble, sync,
 LBT, and power with the modem and the mesh.
 
@@ -125,7 +133,8 @@ requires it.
 
 ## Login or API failures
 
-- Confirm the admin/guest password in the protected config, without posting it.
+- Dashboard login uses username `admin` and the protected config's admin password.
+  Mesh guest/read-only settings do not create a dashboard guest login.
 - Expired JWTs require a new login.
 - API tokens are shown in plaintext only when created; create a replacement if a
   token was lost and revoke the old record.

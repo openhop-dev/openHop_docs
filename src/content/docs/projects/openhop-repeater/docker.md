@@ -15,7 +15,7 @@ The published container tags follow the Repeater branches:
 Pin a release or digest when reproducibility matters. Upgrading a container means
 pulling the new image and recreating the container while retaining its volumes.
 
-Current development images include the default RepeaterUI, **not** the old bundled
+Repeater 1.1.5 and current development images include the default RepeaterUI, **not** the old bundled
 openHop Console. Before upgrading an older image with
 `web.web_path: /opt/pymc_console/web/html`, switch back to the default RepeaterUI.
 Install optional Console functionality through the plugin catalogue instead.
@@ -46,7 +46,7 @@ data directory, provide its own persistent writable mount and backup.
 
 ## Compose example
 
-This minimal example has no hardware mappings and uses the development image.
+This minimal example has no hardware mappings and uses the stable image.
 For the repository's full `docker-compose.yml`, copy `.env.example` to `.env`,
 select `OPENHOP_REPEATER_IMAGE`, and remove nonexistent/unneeded SPI, GPIO, and USB
 bus mappings before starting. Device access must match the host; `.env` group
@@ -56,7 +56,7 @@ IDs can be obtained with `getent group dialout`, `getent group gpio`, and
 ```yaml
 services:
   repeater:
-    image: openhop/openhop-repeater:dev
+    image: openhop/openhop-repeater:main
     restart: unless-stopped
     ports:
       - "8000:8000"
@@ -159,6 +159,10 @@ docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
 
 The Dockerfile packages the frontend in its build context; it does not fetch/build
 RepeaterUI. Pulling Git changes or restarting a container does not rebuild an image.
+The compiled UI travels with the backend package/image. Merging changes only in
+the standalone UI repository does not update an installed Repeater; follow the
+[frontend packaging workflow](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/docs/frontend-packaging.md)
+when preparing a matching backend build.
 
 At startup, user config overrides the current image's bundled defaults during
 merge. A previous `config.yaml.example` in the persistent volume is preserved,

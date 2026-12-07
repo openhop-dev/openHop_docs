@@ -5,13 +5,20 @@ sidebar:
   order: 14
 ---
 
+This is the contributor workflow for the `dev` branch. The API guides describe
+the frozen `main` revision linked in the Core overview; development checkouts may
+contain additional changes. Do not assume a development package version means
+its behavior has shipped in a release.
+
 ## Development setup
 
-Use Python 3.10 through 3.13 in a virtual environment:
+The package requires Python 3.10 or newer and declares classifiers through 3.13.
+Use a virtual environment:
 
 ```bash
 git clone https://github.com/openhop-dev/openhop_core.git
 cd openhop_core
+git switch dev
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
@@ -27,6 +34,15 @@ python -m pip install -e ".[test]"
 
 The repository has no dependency lockfile. Record the Python and dependency
 versions when investigating version-sensitive behavior.
+
+Before tests, confirm the interpreter imports the checkout you intend to test:
+
+```bash
+python -c "import openhop_core; print(openhop_core.__file__)"
+```
+
+An inherited `PYTHONPATH` or an editable install pointing at another checkout can
+produce misleading passes. Keep isolated worktree environments separate.
 
 ## Tests
 
@@ -54,9 +70,22 @@ The repository's contributor gate is:
 pre-commit run --all-files
 ```
 
-Pre-commit can rewrite files. It runs whitespace and YAML checks, Black, isort,
-flake8, and the repository's full pytest gate. Review all changes and still run
-focused tests while developing so failures remain easy to isolate.
+Pre-commit can rewrite files. It runs the dev-version hook, whitespace and YAML
+checks, Black, isort, flake8, and the repository's full pytest gate. Review all
+changes and still run focused tests while developing so failures remain easy to
+isolate.
+
+On `dev`, a commit with staged changes increments `.devN` in `pyproject.toml`,
+`src/openhop_core/__init__.py`, and `tests/test_basic.py`. The first hook run stops
+so you can review and stage those three files, then retry the commit. Retries
+keep the prepared version; a manual version bump is preserved. Keep all three
+versions aligned. Other branches are unchanged, and GitHub merges do not run
+local Git hooks. The hook requires a `.devN` version on `dev`; the audited
+`main` revision has the release-form version `1.1.4` instead.
+
+See the [version hook](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/scripts/precommit-dev-version.py)
+and [contributor notes](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/README.md#development-setup).
+
 Mypy is installed as a development dependency but is not a configured project gate.
 
 ## Compatibility rules

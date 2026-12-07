@@ -155,6 +155,12 @@ Look for:
 - no placeholder-host errors for `modem_tcp`
 - no permission errors on `/dev/ttyACM0` for `modem_usb`
 
+The host process can remain healthy while a modem transport is disconnected.
+Check the current disconnected-modem warning and fresh receive evidence as well
+as initialization logs. For two or more modems, follow the
+[multi-radio guide](/projects/openhop-repeater/multi-radio/); top-level
+`radio_type` alone does not describe a configured `radios:` list.
+
 ## Related pages
 
 - [Installation](/projects/openhop-repeater/installation/)
@@ -165,5 +171,5 @@ Look for:
 
 ## Implementation references
 
-- [Modem factory defaults and sync-word warnings](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/repeater/config.py)
-- [Explicit template air settings](https://github.com/openhop-dev/openhop_repeater/blob/3c4bf3a9586d1e0b3871091649bc3fd09da3b662/config.yaml.example)
+- [Modem factory defaults and sync-word warnings](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/config.py)
+- [Explicit template air settings](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/config.yaml.example)

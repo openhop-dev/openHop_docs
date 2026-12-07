@@ -8,6 +8,7 @@ sidebar:
 Development targets the `dev` branches of openHop Repeater and openHop Core. Use
 an isolated virtual environment; the Repeater dependency currently resolves Core
 from its moving `dev` branch.
+This differs from stable Repeater 1.1.5, which pins published Core 1.1.4.
 
 ## Setup
 
@@ -38,6 +39,27 @@ runs the main quality checks and wheel smoke test.
 
 `repeater/web/html/` contains generated frontend assets. Do not hand-edit them;
 the active frontend source lives in the sibling openHop Repeater UI repository.
+
+## Frontend and release content
+
+Build from a reviewed, clean RepeaterUI commit and include the complete generated
+bundle when preparing a backend release. The backend's `frontend-build.json`
+records the source commit, lockfile digest and asset hashes; a dirty source build
+fails release verification. Follow the
+[frontend packaging guide](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/docs/frontend-packaging.md)
+for build, provenance and installed-wheel checks.
+
+The **What’s new** popup reads `repeater/release_notes.json` from the backend
+package. Update its release ID, target stable version, English/German content and
+credits for each release; rebuilding only the frontend does not change those
+notes. Development builds can preview them manually and do not announce stable
+notes automatically. See
+[Maintaining release notes](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/docs/release-notes.md).
+
+To contribute another dashboard language, follow
+[Translating the UI](https://github.com/openhop-dev/openHop_RepeaterUI/blob/dev/TRANSLATING.md)
+and submit the change to the UI repository. Preserve message keys, placeholders
+and protocol/configuration identifiers, and check narrow screens with longer text.
 
 ## Verification
 

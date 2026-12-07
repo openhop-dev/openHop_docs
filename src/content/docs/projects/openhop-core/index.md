@@ -15,6 +15,15 @@ than direct SPI radios: applications can use SX1262 hardware, KISS serial modems
 and openHop Modems over USB or TCP. A WebSocket implementation also exists but
 should be treated as experimental against the current dispatcher contract.
 
+If you want to operate a node rather than build a Python application, start with
+[openHop Repeater](/projects/openhop-repeater/). Core is its developer library,
+not a replacement for Repeater installation or dashboard configuration.
+
+This section is checked against upstream `main` at
+[`7a38fb59ef4ae`](https://github.com/openhop-dev/openhop_core/tree/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33);
+the package metadata at that revision is `1.1.4`. A moving branch or a package
+version alone does not identify the source used for an integration.
+
 ## What this section covers
 
 - Installation and safe lifecycle patterns

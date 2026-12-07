@@ -1,48 +1,65 @@
-name: Deploy pyMC Docs to Cloudflare Pages
+name: Validate and deploy openHop Docs
 
 on:
   push:
-    branches: [main]
-    paths:
-      - 'pyMC_docs/**'
-      - 'pyMC_docs/.github/workflows/deploy-cloudflare-pages.yml'
+    branches: [dev, main]
   pull_request:
-    paths:
-      - 'pyMC_docs/**'
-      - 'pyMC_docs/.github/workflows/deploy-cloudflare-pages.yml'
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    defaults:
-      run:
-        working-directory: pyMC_docs
-
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      SCARF_ANALYTICS: 'false'
+      WRANGLER_SEND_METRICS: 'false'
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: npm
-          cache-dependency-path: pyMC_docs/package-lock.json
+          cache-dependency-path: package-lock.json
+
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
 
       - name: Install dependencies
         run: npm ci
 
+      - name: Install validation dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Test documentation tooling
+        run: python -m unittest discover -s scripts/tests -v
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=moderate
+
       - name: Build docs
         run: npm run build
 
+      - name: Check built routes and examples
+        run: python scripts/check-docs.py --require-yaml
+
       - name: Deploy to Cloudflare Pages
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4.1.3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Reuse the npm-ci-installed, lockfile-managed CLI (Dependabot tracks it).
+          packageManager: npm
           command: >-
             pages deploy dist
             --project-name=${{ secrets.CLOUDFLARE_PROJECT_NAME }}
@@ -50,7 +67,9 @@ jobs:
 
       - name: Upload preview artifact
         if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
-          name: pymc-docs-preview
-          path: pyMC_docs/dist
+          name: openhop-docs-preview
+          path: dist
+          archive: true
+          if-no-files-found: error

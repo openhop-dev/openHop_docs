@@ -13,15 +13,24 @@ sidebar:
 - For openHop Modem deployments, flash and provision the modem first. See [openHop Modem](/projects/openhop-modem/).
 - For the native managed install, use an APT/systemd host with Python 3.10+ and Git.
 
+## Choose an installation
+
+The commands below are for the native managed Linux install. Use the platform
+guide instead for [Docker](/projects/openhop-repeater/docker/),
+[Proxmox LXC](/projects/openhop-repeater/proxmox-lxc/),
+[Home Assistant](/projects/openhop-ha-addon/) or [Unraid](/projects/openhop-unraid/).
+Need help choosing a host or radio? [Start here](/start-here/).
+
 ## Install from source
 
 ```bash
-git clone --branch dev --single-branch https://github.com/openhop-dev/openhop_repeater.git
+git clone --branch main --single-branch https://github.com/openhop-dev/openhop_repeater.git
 cd openhop_repeater
 sudo bash ./manage.sh install
 ```
 
-These docs follow `dev`; select `main` deliberately for the stable channel.
+Use `main` for the stable channel. Choose `dev` deliberately for development
+code; see the [reviewed source baseline](/documentation-status/).
 The installer starts Repeater and its optional plugin manager, then directs you
 to browser onboarding. See [Installation](/projects/openhop-repeater/installation/)
 for upgrade/helper provisioning and backup requirements.
@@ -49,6 +58,12 @@ helper and check unrelated port settings afterward; its edits are text-based.
 After startup:
 
 `http://<repeater-ip>:8000`
+
+## Add another modem
+
+After the individual radio connections work, use **Radio Hardware → Enable
+multi-radio**. Follow [Multiple Radios and Sector Antennas](/projects/openhop-repeater/multi-radio/)
+for forwarding choices, fan-out restrictions and per-radio verification.
 
 ## Next pages
 

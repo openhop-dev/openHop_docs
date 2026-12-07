@@ -29,9 +29,13 @@ them.
 
 ### Send results and CLI text
 
-In Core dev, `send_raw_packet(priority, packet_bytes)` returns `SentResult`, not
-a boolean. Check `.success`; parse failures use `error="illegal_arg"` and send
-failures use `error="send_failed"`.
+In Core v1.1.4, `send_text_message()`, `send_channel_message()`, and
+`send_raw_packet(priority, packet_bytes)` return `SentResult`. Check `.success`
+or use the result's truthiness. Raw-packet parse failures use
+`error="illegal_arg"` and send failures use `error="send_failed"`. Text and channel
+results include `.packet_hash` when the packet was built; the hash is bytes and
+can be displayed with `.hex()`. A hash identifies the packet, not successful
+delivery.
 
 Both `TXT_TYPE_CLI_DATA` and `TXT_TYPE_CLI_COMMAND` bypass delivery-ACK waiting in
 `send_text_message()` and report `expected_ack=0`. Do not wait for a normal text
@@ -49,9 +53,9 @@ Nonempty command replies are sent asynchronously as CLI_DATA without delivery-AC
 waiting, using a known direct path or the companion's flood scope. Stopping the
 companion cancels delayed remote replies.
 
-Source: [companion message processing](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/companion/base_events.py).
+Source: [companion message processing](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/companion/base_events.py).
 
-Source: [current send operations](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/companion/base_send.py).
+Source: [current send operations](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/companion/base_send.py).
 
 ## Sensor or automation gateway
 
@@ -151,7 +155,8 @@ Current callback families include:
 
 - direct messages, channel messages, and channel data;
 - adverts, node discovery, and contact path changes;
-- send confirmation, trace, login, telemetry, status, and binary responses;
+- outgoing text messages and send confirmations;
+- trace, login, telemetry, status, and binary responses;
 - raw data/RX logging;
 - contact deletion/capacity and channel updates.
 
@@ -163,7 +168,15 @@ owned by the component being stopped. `clear_push_callbacks()` removes every
 subscriber, including other applications, SSE streams, or plugins sharing the
 companion; reserve it for whole-companion teardown.
 
-Source: [callback ownership](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/companion/base_callbacks.py).
+`on_message_sent(callback)` receives one `SentMessageEvent` for an outgoing
+non-CLI direct text or channel text message. It fires after packet construction,
+before awaiting the transport, so it also reports sends that later fail. Use it
+to record outgoing history, not as delivery confirmation. Direct events carry
+`recipient_key` and `expected_ack`; channel events carry `channel_idx`. Both
+include `packet_hash` as bytes. CLI text and channel binary data do not emit this
+event; `send_confirmed` remains the separate acknowledgement notification.
+
+Source: [callback ownership](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/companion/base_callbacks.py).
 
 ## Preferences, scope, and radio controls
 
@@ -184,10 +197,11 @@ companion's resolved region decision.
 ### Per-message channel scope
 
 Both companion classes support
-`send_channel_message(channel_idx, text, timestamp=None, *, flood_scope_key=None)`.
-A supplied key must be exactly 16 bytes and not all zeros; malformed keys raise
-`ValueError` before packet construction rather than returning a send-failure
-`False`. The key is attached to that packet alone and does not change preferences,
+`send_channel_message(channel_idx, text, timestamp=None, *, flood_scope_key=None)`
+returning `SentResult`. A supplied key must be exactly 16 bytes and not all zeros; malformed keys raise
+`ValueError` before packet construction rather than returning a failed
+`SentResult`. The key is attached to that packet alone and does not change
+preferences,
 transient scope, the sticky unscoped flag, or dispatcher defaults. Concurrent sends
 can therefore use different keys safely.
 
@@ -197,6 +211,9 @@ from openhop_core.protocol import get_auto_key_for
 sent = await companion.send_channel_message(
     1, "hello", flood_scope_key=get_auto_key_for("#USA")
 )
+if not sent.success:
+    # Handle the failed send.
+    ...
 ```
 
 Region names are case-sensitive: `#USA` and `#usa` produce different keys. With
@@ -206,8 +223,8 @@ when a scope is configured, and an all-zero override is rejected. There is no
 per-message force-unscoped option; changing sticky unscoped state affects other
 sends.
 
-Source: [send implementation](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/companion/base_send.py)
-and [complete OHREG2 frame extension contract](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/docs/openhop-frame-extensions.md).
+Source: [send implementation](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/companion/base_send.py)
+and [complete OHREG2 frame extension contract](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/docs/openhop-frame-extensions.md).
 
 ## Models
 
@@ -218,14 +235,15 @@ The current public data models include:
 | `Contact` | Identity, name/type, paths, timestamps, and routing metadata |
 | `Channel` | Indexed channel name and secret |
 | `NodePrefs` | Companion configuration/preferences |
-| `SentResult` | Success, route mode, expected ACK/tag, and timeout hint |
+| `SentResult` | Success, route mode, expected ACK/tag, timeout hint, and optional packet hash |
+| `SentMessageEvent` | Outgoing text and recipient/channel metadata, emitted before transport |
 | `QueuedMessage` | Offline message queue entry |
 | `AdvertPath` | Recently observed advertisement path |
 | `PacketStats` | Packet counters |
 | `MessageEvent`, `ChannelMessageEvent`, `ChannelDataEvent` | Structured callback payloads |
 
 Inspect the pinned
-[`models.py`](https://github.com/openhop-dev/openhop_core/blob/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4/src/openhop_core/companion/models.py)
+[`models.py`](https://github.com/openhop-dev/openhop_core/blob/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33/src/openhop_core/companion/models.py)
 for exact fields. Do not serialize object internals as a stable external schema unless
 the application owns and versions that schema.
 

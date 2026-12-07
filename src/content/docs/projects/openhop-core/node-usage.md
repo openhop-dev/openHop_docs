@@ -11,12 +11,12 @@ packet and handler control. Most chat, contact, channel, queue, telemetry, and
 request/response applications should use
 [Companion Applications](/projects/openhop-core/companion-applications/) instead.
 
-This guide tracks openHop Core `dev` commit
-[`54f6adb3e0cd3d47a8c61827b2e0be05814a22d4`](https://github.com/openhop-dev/openhop_core/tree/54f6adb3e0cd3d47a8c61827b2e0be05814a22d4).
+This guide tracks upstream `main` at
+[`7a38fb59ef4ae`](https://github.com/openhop-dev/openhop_core/tree/7a38fb59ef4aea75b8d8532e21550a1e0ecb9a33).
 
 ## Constructor and ownership
 
-```python
+```text
 MeshNode(
     radio,
     local_identity,

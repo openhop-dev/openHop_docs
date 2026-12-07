@@ -46,6 +46,12 @@ and login password. A fresh install may route you there automatically, but the
 explicit URL is useful when onboarding was interrupted. Do not expose port 8000
 directly to the public internet.
 
+Choose **English** or **Deutsch** using the language selector before login;
+after login it is available in the user menu. The choice is saved for this
+browser, independently of the repeater's radio configuration. See
+[Web Dashboard](/projects/openhop-repeater/web-dashboard/) for language and
+mobile controls.
+
 Change the example/default admin and guest passwords. The service generates a
 JWT secret when one is not already configured. Protect
 `/etc/openhop_repeater/config.yaml` because it may contain credentials and an
@@ -63,10 +69,11 @@ Check the top-level `radio_type` in the config:
 
 If a nonempty `radios:` list is configured, inspect every entry instead: it builds
 the active multi-radio stack. Changing only the top-level `radio_type` to `null`
-does not disable those radios. See [Hardware Setup](/projects/openhop-repeater/hardware-setup/#multiple-radios).
+does not disable those radios. See the [multi-radio setup guide](/projects/openhop-repeater/multi-radio/).
 
 For a new or uncertain setup, start in `repeater.mode: no_tx` or use
-`radio_type: null`. Before enabling transmit, verify the antenna, board revision,
+`radio_type: null`. **Monitor** mode is not receive-only: it stops relaying but
+allows local traffic, including adverts and companion sends. Before enabling transmit, verify the antenna, board revision,
 GPIO domain, RF switch/TCXO requirements, frequency, bandwidth, spreading factor,
 coding rate, preamble, sync settings, and legal power limits.
 
