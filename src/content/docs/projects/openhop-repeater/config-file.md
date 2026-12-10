@@ -41,6 +41,7 @@ dashboard save.
 - [openHop Glass](#openhop-glass)
 - [Logging](#logging)
 - [HTTP Server](#http-server)
+- [MCP (feature branch)](#mcp-feature-branch)
 - [Web](#web)
 - [Examples](#examples)
 
@@ -971,6 +972,14 @@ http:
 
 Binding to `0.0.0.0` exposes the service on every host interface. Keep it on a
 trusted LAN/VPN or protect it with an authenticated reverse proxy.
+
+## MCP (feature branch)
+
+For the optional MCP listener, see the separate
+[MCP Configuration and Owner API](/projects/openhop-repeater/mcp-reference/).
+It belongs to upstream `feat/mcp`, not the stable configuration baseline on this
+page. Enablement is manual through YAML plus restart; the feature's separate
+listener defaults to port 8001 and does not use the `http:` or `web:` blocks.
 
 ## Web
 

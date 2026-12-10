@@ -56,5 +56,22 @@
       "comparison": "Reviewed as Repeater dev dependency. Only project/runtime version and the matching version test differ from main (1.1.4 to 1.1.5.dev0)."
     }
   },
-  "scope": "All documented components on main, plus the current Repeater dev and its Core dependency; unmerged feature branches excluded."
+  "reviewed_features": {
+    "mcp": {
+      "reviewed_at": "2026-12-10",
+      "branch": "feat/mcp",
+      "repositories": {
+        "openhop_repeater": {
+          "repository": "https://github.com/openhop-dev/openhop_repeater",
+          "ref": "7ce84d8aae0e2d1df925b71df2bddce7fc420c58"
+        },
+        "openHop_RepeaterUI": {
+          "repository": "https://github.com/openhop-dev/openHop_RepeaterUI",
+          "ref": "a17e3b9dcf8ee541682d0beb7d1c0778f826c825"
+        }
+      },
+      "scope": "Native optional MCP setup, tokens, tools, radio management, activity, owner API, persistence and packaging. Feature-branch behavior only; source review and docs validation do not certify live installations or all clients. Stable OpenAPI sync remains pinned to repositories.openhop_repeater.ref."
+    }
+  },
+  "scope": "All documented components on main, plus the reviewed Repeater dev and its Core dependency. The separately identified MCP feat/mcp snapshot is included as feature-branch documentation; other unmerged feature branches remain excluded."
 }

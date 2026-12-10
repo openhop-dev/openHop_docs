@@ -116,6 +116,8 @@ export default defineConfig({
 								'projects/openhop-repeater/sensors',
 								'projects/openhop-repeater/letsmesh-integration',
 								'projects/openhop-repeater/identity-management',
+								{ label: 'MCP agent setup (feature branch)', slug: 'projects/openhop-repeater/mcp' },
+								'projects/openhop-repeater/mcp-activity',
 								'projects/openhop-repeater/plugins',
 								'projects/openhop-repeater/backup-and-updates',
 								'projects/openhop-repeater/troubleshooting',
@@ -127,6 +129,8 @@ export default defineConfig({
 							items: [
 								'projects/openhop-repeater/config-file',
 								'projects/openhop-repeater/api-reference',
+								'projects/openhop-repeater/mcp-tools',
+								'projects/openhop-repeater/mcp-reference',
 								'projects/openhop-repeater/plugin-administration',
 								'projects/openhop-repeater/plugin-development',
 								'projects/openhop-repeater/development',

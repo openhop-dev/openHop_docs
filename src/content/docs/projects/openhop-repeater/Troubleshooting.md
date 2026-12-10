@@ -141,6 +141,15 @@ requires it.
 - Interactive Swagger requests use the currently selected server. Verify it
   before calling a mutating endpoint.
 
+## MCP agent connection (feature branch)
+
+For **MCP feature-branch** problems, use the [MCP troubleshooting table](/projects/openhop-repeater/mcp/#troubleshooting)
+to distinguish missing opt-in/UI, listener readiness, client LAN access, resource-
+bound credentials and temporary verification overload. See [activity-history warnings](/projects/openhop-repeater/mcp-activity/#recording-warnings-and-retention)
+before interpreting an empty history as no traffic. A successful status read or
+local advert acceptance does not establish RF reception/remote delivery; never
+transmit or rotate credentials merely to make an MCP connection check pass.
+
 ## No packets received
 
 - Confirm other nodes are active and use the same RF settings.

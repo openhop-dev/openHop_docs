@@ -171,6 +171,17 @@ covers `radios`, shallow per-entry inheritance and `fabric`. Prefer explicit
 per-radio air and endpoint settings for a deployment you need to recover later.
 Keep `fabric` at the top level, alongside `radios`, not inside its sequence.
 
+## MCP radio management (feature branch)
+
+For the optional **MCP feature branch**, [native radio workflows](/projects/openhop-repeater/mcp-tools/#radio-topology-inspect--preview--save--verify)
+offer saved-versus-loaded inspection, non-mutating preview and revision-checked
+batch saves. They do not add a second radio editor to the MCP page or retune
+hardware live. Pending native changes block conflicting owner radio edits until
+a controlled restart or deliberate `restore_loaded`; stored TCP credentials can
+be reused through safe server-side references, never retrieved by the agent.
+Start with [local-only MCP setup](/projects/openhop-repeater/mcp/) and grant writes
+only deliberately.
+
 ## Implementation references
 
 - [Repeater radio factory, selectors and fan-out validation](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/config.py)

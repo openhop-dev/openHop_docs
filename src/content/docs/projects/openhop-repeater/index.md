@@ -22,6 +22,7 @@ SPI, CH341, KISS, openHop USB or openHop TCP. New to the ecosystem? [Start here]
 | Publish to an observer/MQTT service | [MQTT and LetsMesh](/projects/openhop-repeater/letsmesh-integration/) |
 | Allow, drop or log matching traffic | [Traffic policies](/projects/openhop-repeater/policies/) |
 | Host rooms or companion endpoints | [Identity management](/projects/openhop-repeater/identity-management/) |
+| Connect an agent on the MCP feature branch | [MCP setup and scoped tokens](/projects/openhop-repeater/mcp/), [tools/radio workflows](/projects/openhop-repeater/mcp-tools/) and [activity history](/projects/openhop-repeater/mcp-activity/) |
 | Update, back up or recover the node | [Backups, updates and recovery](/projects/openhop-repeater/backup-and-updates/) |
 | Diagnose a problem | [Troubleshooting](/projects/openhop-repeater/troubleshooting/) |
 
@@ -35,6 +36,14 @@ The [Configuration Reference](/projects/openhop-repeater/config-file/) and
 not prerequisites for normal dashboard setup.
 
 ## Extend your Repeater
+
+The optional [native MCP interface](/projects/openhop-repeater/mcp/) runs inside
+Repeater, not as an external plugin. Its purpose is to let an agent read packet
+history easily for mesh troubleshooting and diagnostics. It is strictly opt-in
+and local-only: the current implementation is not secure enough for public
+internet exposure. Its feature-branch guides cover named
+Read-only/Read/write tokens, bounded monitoring, explicit controls and owner-visible
+activity; they do not imply availability in the reviewed stable release.
 
 Use [Plugins](/projects/openhop-repeater/plugins/) to install and manage external
 applications from the dashboard. Plugins run separately and keep their own

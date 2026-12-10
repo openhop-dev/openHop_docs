@@ -33,6 +33,14 @@ Track unreleased changes through the branch and commit history:
 - [Repository tags](https://github.com/openhop-dev/openhop_repeater/tags)
 - [openHop Repeater source](https://github.com/openhop-dev/openhop_repeater)
 
+## MCP feature branch
+
+The separately reviewed **`feat/mcp`** work is documented in [MCP setup](/projects/openhop-repeater/mcp/)
+and its [feature source matrix](/documentation-status/#mcp-feature-branch).
+Those unmerged capabilities are not Repeater 1.1.5 release highlights or implied
+by the normal `dev` channel. Record the exact feature source/package or image
+when testing it; feature pushes do not automatically publish a container image.
+
 ## Record the exact version you run
 
 A branch name is not a fixed version. Record the commit before testing, upgrading,

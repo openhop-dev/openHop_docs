@@ -48,17 +48,49 @@ At these revisions, using Repeater `dev` does not add a separate set of operator
 features. It does change dependency resolution: a later install can obtain a
 newer Core commit. Record **both** installed revisions when testing or reporting
 a development build; a Repeater version alone is not reproducible. Stable
-installation instructions still use `main`. Unmerged feature branches are
-outside this review.
+installation instructions still use `main`. The separately identified MCP
+feature review below does not change these stable/development baselines; other
+unmerged feature branches remain outside the review.
 
 See [Releases and development history](/projects/openhop-repeater/changelog/)
 and [Backups, updates and recovery](/projects/openhop-repeater/backup-and-updates/)
 before changing channels.
 
+## MCP feature branch
+
+**Reviewed 10 December 2026:** the MCP guides intentionally describe committed
+upstream **`feat/mcp`**, which is not in the reviewed `main`/`dev` trees above.
+Do not select the ordinary development channel expecting it to install this
+unmerged feature. Existing stable installation and configuration examples remain
+stable by default.
+
+| Component | Reviewed feature revision |
+| --- | --- |
+| Repeater backend, native tools and owner API | [`7ce84d8aae0e`](https://github.com/openhop-dev/openhop_repeater/tree/7ce84d8aae0e2d1df925b71df2bddce7fc420c58) |
+| Standalone RepeaterUI controls and activity panel | [`a17e3b9dcf8e`](https://github.com/openhop-dev/openHop_RepeaterUI/tree/a17e3b9dcf8ee541682d0beb7d1c0778f826c825) |
+
+The feature backend's tracked `frontend-build.json` identifies that same UI
+revision. That establishes the committed bundle's source provenance, not which
+package/image is installed on a particular device or native-client acceptance.
+The guides cover manual enablement, scoped agent tokens, secure connection setup,
+bounded reads/controls, saved-versus-loaded radio management, request activity,
+owner-only APIs, limits, persistence and recovery. No live device, token, RF or
+service changes are required to validate the documentation.
+
+Start with [Connect an Agent with MCP](/projects/openhop-repeater/mcp/), then use
+[Tools and Radio Workflows](/projects/openhop-repeater/mcp-tools/),
+[Activity History](/projects/openhop-repeater/mcp-activity/) and
+[Configuration and Owner API](/projects/openhop-repeater/mcp-reference/).
+The feature sources are recorded separately under `reviewed_features.mcp` in
+`docs-sources.json`; the normal OpenAPI sync and interactive viewer remain on
+the reviewed stable Repeater ref. The feature reference links its exact upstream
+OpenAPI without replacing the stable specification.
+
 ## Find the current task guide
 
 - [Start here](/start-here/) identifies which project and installation path you need.
 - [Multiple radios and sector antennas](/projects/openhop-repeater/multi-radio/) separates basic multi-radio from the exactly-two-radio fan-out features.
+- [MCP agent setup](/projects/openhop-repeater/mcp/) describes the explicitly identified feature branch, not stable-release availability.
 - [Backups, updates and recovery](/projects/openhop-repeater/backup-and-updates/) separates configuration exports from persistent-state backups.
 - [Repeater's documentation directory](/projects/openhop-repeater/home/) lists every operator and reference topic.
 
