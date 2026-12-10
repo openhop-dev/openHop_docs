@@ -3,10 +3,9 @@ title: MCP Activity History
 description: Read incoming agent activity, distinguish control outcomes from history durability, and understand retention, recording gaps and SD-card buffering.
 ---
 
-:::note[Feature-branch documentation]
-This page describes the reviewed **`feat/mcp`** backend and matching UI, not the
-stable-release baseline. Start with [Connect an Agent with MCP](/projects/openhop-repeater/mcp/).
-:::
+Repeater's built-in MCP interface includes owner-visible activity history.
+It remains off with MCP unless you opt in. Start with
+[Connect an Agent with MCP](/projects/openhop-repeater/mcp/).
 
 ## Open and refresh history
 

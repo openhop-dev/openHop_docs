@@ -47,17 +47,19 @@ as well as read status. Separate tokens help revocation and identification but
 do not limit permissions. Do not give one to an untrusted or telemetry-only
 consumer. Never share tokens in screenshots, issue reports, or shell history.
 
-## MCP agent access (feature branch)
+<span id="mcp-agent-access-feature-branch"></span>
 
-For **`feat/mcp` builds**, [MCP agent tokens](/projects/openhop-repeater/mcp/)
+## MCP agent access
+
+Repeater's built-in [MCP agent tokens](/projects/openhop-repeater/mcp/)
 are a different credential class: named, independently revocable Read-only or
 Read/write grants, never a dashboard Web JWT or ordinary API key. They cannot
 administer credentials, plugins, arbitrary REST endpoints or shell commands.
 MCP owner management requires a header-authenticated owner Web session. See the
 [MCP authority/network reference](/projects/openhop-repeater/mcp-reference/#network-and-credential-boundaries)
 for password/URL invalidation and the dedicated trusted-LAN listener. HTTP still
-does not encrypt bearer headers or results. This branch-specific interface does
-not change the administrator-equivalent scope of ordinary API tokens above.
+does not encrypt bearer headers or results. The MCP interface does not change the
+administrator-equivalent scope of ordinary API tokens above.
 The current MCP implementation is local-only and **not secure enough for public
 exposure**, even behind a public HTTPS proxy. Public-internet hardening is
 planned but work has not started; see [why MCP exists and its opt-in boundary](/projects/openhop-repeater/mcp/#why-mcp-exists).

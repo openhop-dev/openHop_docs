@@ -5,7 +5,7 @@ description: Why openHop MCP exists for packet-history troubleshooting, its stri
 
 ## Why MCP exists
 
-MCP was created to let an agent **read packet history easily for mesh
+Repeater's built-in MCP interface was created to let an agent **read packet history easily for mesh
 troubleshooting and diagnostics**. Instead of manually copying packet records
 into a chat, a compatible agent can query bounded, structured history and relate
 it to the Repeater's status, observed links and cached radio diagnostics. That
@@ -29,23 +29,18 @@ There are plans to secure it for broader exposure, but **that work has not
 started**. Those plans are not protection available in the current implementation.
 :::
 
-:::caution[Feature branch, not a stable-release feature]
-This guide describes the upstream **`feat/mcp`** implementation reviewed on
-10 December 2026. It is not in the reviewed Repeater `main` or `dev` baseline.
-Use a build containing that branch and its matching RepeaterUI; selecting the
-ordinary development channel alone does not supply it. See the
-[source baseline](/documentation-status/#mcp-feature-branch).
-:::
-
-MCP (Model Context Protocol) runs **inside the existing Repeater daemon**, with a separate
-**Streamable HTTP** listener. There is no separate MCP service, plugin or Core
-change to install just to connect an agent.
+MCP (Model Context Protocol) is an **optional core feature of openHop Repeater**,
+delivered through normal Repeater builds. It runs **inside the existing Repeater
+daemon**, with a separate **Streamable HTTP** listener. There is no separate MCP
+branch, service, plugin or Core change to install just to connect an agent.
+Older installations may need a normal Repeater update before these controls are
+available; see [the reviewed implementation](/documentation-status/#native-mcp-source-review).
 
 ## Before you start
 
 - Have administrator access to the Repeater dashboard and its authoritative
   `config.yaml`, plus a recovery path for restarting the installation.
-- Use the matching MCP-capable backend **and bundled UI**. A change in the
+- Use a current Repeater backend **and its matching bundled UI**. A change in the
   standalone UI repository alone does not update an installed package or image.
 - Run the agent's **tools** on a machine that can reach your trusted LAN. The
   model may be cloud-hosted while its tools run locally; a hosted connector
@@ -89,12 +84,10 @@ no-transmit mode.
 
 ### Docker: publish the port and advertise the host
 
-The reviewed MCP branch's Dockerfile installs the SDK by default and its Compose
-file declares `8001:8001`. **That Compose file still defaults to the stable
-`:main` image, and feature-branch pushes do not automatically publish an MCP
-image.** Select an explicitly verified MCP-capable artifact or build from the
-intended feature source first. An older image or Compose file may not contain
-the feature. In a custom Compose service,
+The Repeater Dockerfile installs the SDK by default and its Compose file declares
+`8001:8001`. Update older images and retained Compose files through the normal
+Repeater update path; a port mapping cannot add MCP to an image that predates it.
+In a custom Compose service,
 retain the WebUI mapping and add the MCP mapping:
 
 ```yaml
@@ -133,7 +126,7 @@ For an intentional local source build, retain the same build override:
 docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build --force-recreate openhop-repeater
 ```
 
-Use the intended MCP-capable image/build; these commands do not make an old
+Use a current Repeater image/build; these commands do not make an old
 image support MCP. A plain container restart cannot add a published port. Do not
 use `down -v`, which removes data volumes. See [Docker Deployment](/projects/openhop-repeater/docker/)
 for persistence and hardware mappings.
@@ -312,7 +305,7 @@ changing back to an earlier password does not revive those tokens.
 
 | Symptom | Check next |
 | --- | --- |
-| No MCP tab | The installed backend and bundled UI must contain the feature; merge boolean `mcp.enabled: true` into the active YAML and restart. `main`/`dev` alone do not contain the reviewed feature. |
+| No MCP tab | Merge boolean `mcp.enabled: true` into the active YAML and restart. Check the active file and matching bundled UI; if the installation predates MCP, update Repeater normally. There is no separate MCP installation or enable switch in the dashboard. |
 | Starting or failed status | Read the actual readiness reason, service/container logs, SDK availability, bind/port conflicts and configuration validation. Use **Refresh status** after repair/restart, not another enable switch. |
 | Token creation or prompt disabled | Resolve failed/loading status, monitoring disabled or pending restart; saved and running settings must match. |
 | Connection URL is loopback or a container address | Use **Edit → Connection URL** with a reachable trusted-LAN endpoint; save, restart and issue replacements when the URL mode/resource changes. |

@@ -1,6 +1,6 @@
 {
   "reviewed_at": "2026-12-10",
-  "branch": "feat/mcp",
+  "delivery": "Optional native openHop Repeater capability; normal dev to main release flow.",
   "source_refs": {
     "backend": "7ce84d8aae0e2d1df925b71df2bddce7fc420c58",
     "ui": "a17e3b9dcf8ee541682d0beb7d1c0778f826c825"
@@ -60,5 +60,5 @@
   "client_toml_examples_parsed": 1,
   "client_json_secret_reference_verified": 1,
   "feature_source_and_bundled_ui_refs_match": true,
-  "stable_openapi_unchanged": true
+  "reviewed_openapi_matches_source": true
 }

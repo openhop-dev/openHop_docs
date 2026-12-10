@@ -3,13 +3,11 @@ title: MCP Tools and Radio Workflows
 description: Native MCP monitoring and control tools, bounded packet queries, saved-versus-loaded radio changes, credential references and diagnostic limits.
 ---
 
-:::note[Feature-branch catalogue]
-These tools are from the reviewed **`feat/mcp`** implementation. Connect using
+These are the tools provided by Repeater's built-in MCP interface. Connect using
 [the MCP setup guide](/projects/openhop-repeater/mcp/) and discover the installed
 server's actual tool names and strict schemas before calling anything. Client
 wrappers may prefix names. A documentation example does not grant permission to
 change a radio or send traffic.
-:::
 
 ## Access and result contracts
 
@@ -32,7 +30,7 @@ outcome. **Never automatically retry uncertain controls.** Read fresh state firs
 Activity receipts, when present, describe recording rather than replacing the
 known domain result; see [Activity History](/projects/openhop-repeater/mcp-activity/).
 
-This branch registers **tools only**: no native MCP resources, resource templates
+The MCP interface registers **tools only**: no native MCP resources, resource templates
 or prompt catalogue. **Copy setup prompt** in the dashboard is secret-free
 onboarding text, not a server-exported MCP prompt. Read-only means no settings or
 hardware mutation; reads can still update token last-use metadata and activity

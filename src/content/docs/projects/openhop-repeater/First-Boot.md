@@ -112,7 +112,7 @@ baseline and known compatible traffic; see [CAD Calibration](/projects/openhop-r
 
 ## Next steps
 
-On an explicitly selected MCP feature-branch build, [connect a local agent](/projects/openhop-repeater/mcp/)
+Optionally [connect a local agent with built-in MCP](/projects/openhop-repeater/mcp/)
 only after ordinary owner onboarding. MCP stays off until manual YAML opt-in and
 restart; it is not needed for normal operation. First-run restore cannot enable
 customized MCP without an owner session; see [import rules](/projects/openhop-repeater/mcp-reference/#configuration-import-and-secret-export).

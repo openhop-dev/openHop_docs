@@ -68,8 +68,8 @@ for forwarding choices, fan-out restrictions and per-radio verification.
 ## Next pages
 
 For optional agent-assisted packet-history diagnostics, see [MCP setup](/projects/openhop-repeater/mcp/).
-It requires an explicitly chosen MCP feature-branch build, manual YAML opt-in and
-restart; it is not part of the stable setup above or a wizard enable switch.
+It is built into Repeater but requires manual YAML opt-in and restart; it is not
+a wizard enable switch or a prerequisite for normal operation.
 MCP is local-only and must not be exposed to the public internet.
 
 - [Installation](/projects/openhop-repeater/installation/)

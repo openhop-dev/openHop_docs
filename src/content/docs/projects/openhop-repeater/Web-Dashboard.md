@@ -130,16 +130,16 @@ For **Rooms, Companions**, follow [room administration](/projects/openhop-repeat
 for messages, adverts and client access, or [companion contact import](/projects/openhop-repeater/identity-management/#import-contacts-into-a-companion)
 to seed a companion from observed mesh adverts.
 
-## MCP agent access (feature branch)
+<span id="mcp-agent-access-feature-branch"></span>
 
-For agent access, the **MCP feature branch** adds a separate
-**System → MCP** panel. It is hidden unless MCP was
+## MCP agent access
+
+Repeater's built-in agent interface has a **System → MCP** panel. It is hidden unless MCP was
 manually enabled in YAML and the daemon restarted; an opted-in listener failure
 remains visible for diagnosis. Follow [MCP setup](/projects/openhop-repeater/mcp/)
 for exact token/copy/revoke controls and [Agent activity](/projects/openhop-repeater/mcp-activity/)
 for incoming reads, controls and recording health. This is not the ordinary
-administrator-equivalent **API Tokens** panel, the Browser Terminal or a feature
-of the reviewed stable baseline.
+administrator-equivalent **API Tokens** panel or the Browser Terminal.
 
 ## Browser Terminal
 

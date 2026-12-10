@@ -3,13 +3,11 @@ title: MCP Configuration and Owner API
 description: Advanced YAML settings, request limits, owner-only REST management, credential lifecycle, backup/recovery and native MCP development boundaries.
 ---
 
-:::caution[Advanced reference for the MCP feature branch]
-This is the reviewed upstream **`feat/mcp`** contract, not the stable Repeater
-configuration/API baseline. Normal onboarding is dashboard-first in
-[Connect an Agent with MCP](/projects/openhop-repeater/mcp/). The
-[stable interactive API viewer](/projects/openhop-repeater/api-reference/)
-intentionally retains its reviewed `main` specification.
-:::
+This is the advanced reference for Repeater's optional, built-in MCP interface.
+Normal onboarding is dashboard-first in
+[Connect an Agent with MCP](/projects/openhop-repeater/mcp/). MCP owner-management
+endpoints are also included in the
+[interactive Repeater API reference](/projects/openhop-repeater/api-reference/).
 
 ## Configuration
 
@@ -176,14 +174,14 @@ history recording. `false` with `pending` is normal buffered activity. See
 [Activity History](/projects/openhop-repeater/mcp-activity/) for retention, gaps
 and power-loss semantics.
 
-The MCP branch's complete [owner OpenAPI contract](https://github.com/openhop-dev/openhop_repeater/blob/7ce84d8aae0e2d1df925b71df2bddce7fc420c58/repeater/web/openapi.yaml)
-is separate from native tool schemas advertised through `tools/list`. Do not
-invent `/api/mcp/<tool-name>` REST endpoints or assume the stable viewer contains
-these feature-branch routes.
+The complete [owner OpenAPI contract](https://github.com/openhop-dev/openhop_repeater/blob/7ce84d8aae0e2d1df925b71df2bddce7fc420c58/repeater/web/openapi.yaml)
+is included in the [interactive API reference](/projects/openhop-repeater/api-reference/)
+and is separate from native tool schemas advertised through `tools/list`.
+Do not invent `/api/mcp/<tool-name>` REST endpoints from native tool names.
 
 ### Configuration import and secret export
 
-On this branch an actual owner header-JWT session is also required to export
+An actual owner header-JWT session is also required to export
 `include_secrets=true`, import an added/changed MCP section or replace the admin
 password/JWT secret, and execute the web CLI `password` command. API keys cannot
 be exchanged for an owner session through `/auth/refresh`.
@@ -218,11 +216,11 @@ there is no plaintext-secret retrieval operation.
 ## Packaging and development
 
 The implementation belongs to `repeater/mcp/` in the Repeater repository.
-The reviewed branch pins optional SDK **`mcp==2.3.0`** in the `mcp` extra; Linux
+Repeater pins optional SDK **`mcp==2.3.0`** in the `mcp` extra; Linux
 native `hardware` installs include it too, including the extra requested by the
 older native WebUI updater. Missing defaults are added disabled and preserve
-explicit operator settings. This delivery support does **not** make the feature
-available through the ordinary `main`/`dev` channel before it is integrated.
+explicit operator settings. MCP follows the normal Repeater installation and
+update path; installing its dependency does not enable the listener.
 
 Docker defaults `INSTALL_MCP=1`, includes the SDK and declares/publishes the
 listener port in its Dockerfile/Compose files. `INSTALL_MCP=0` remains an SDK-free
@@ -231,11 +229,11 @@ publication and YAML enablement are three independent gates. The reviewed backen
 bundle records the matching UI source commit in `frontend-build.json`; installers
 and the Dockerfile ship those built assets rather than fetching/building UI source.
 
-For feature development, use an isolated checkout/environment and install the
+For development, use an isolated checkout/environment and install the
 enabled-suite dependencies:
 
 ```bash
-git clone --branch feat/mcp https://github.com/openhop-dev/openhop_repeater.git
+git clone --branch dev https://github.com/openhop-dev/openhop_repeater.git
 cd openhop_repeater
 python3 -m venv .venv
 source .venv/bin/activate
@@ -244,7 +242,7 @@ python -m pytest -q tests/test_mcp_config.py tests/test_mcp_disabled.py tests/te
 python scripts/check_openapi_contract.py --strict-methods
 ```
 
-This clones the moving feature branch for development; record the resolved SHA.
+This clones the normal development channel; record the resolved SHA.
 It is not a production deployment recipe. An SDK-free `.[dev]` environment can
 test disabled/configuration paths, but does not establish enabled MCP acceptance.
 Use disposable storage and null/no-TX fixtures; do not run the daemon against
@@ -257,7 +255,7 @@ RO direct-call-denial coverage, not only discovery tests. Keep UI controls in
 the standalone RepeaterUI source and generate matching bundles deliberately.
 A source test, built wheel/image, installed endpoint, native-client call and RF
 behavior are **different verification layers**; none should be inferred from
-another or from historical acceptance of an earlier branch snapshot.
+another or from historical acceptance of an earlier implementation snapshot.
 
 ## Implementation references
 

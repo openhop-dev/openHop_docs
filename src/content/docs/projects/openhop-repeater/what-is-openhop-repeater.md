@@ -82,13 +82,16 @@ A companion identity exposes the MeshCore frame protocol over TCP for client sof
 
 Use this when another app or service should connect to the Repeater as a MeshCore companion without directly owning the radio hardware.
 
-### Agent-assisted diagnostics (feature branch)
+<span id="agent-assisted-diagnostics-feature-branch"></span>
 
-The optional **MCP feature branch** adds a [native local-agent interface](/projects/openhop-repeater/mcp/)
+### Agent-assisted diagnostics
+
+Repeater includes an optional [native MCP local-agent interface](/projects/openhop-repeater/mcp/)
 so an agent can read packet history for mesh troubleshooting and diagnostics.
 It is strictly opt-in, disabled by default and separate from plugins, mesh
 companions and the modem protocol. The current implementation is local-only and
-not secure enough for public exposure; it is not in the reviewed stable release.
+not secure enough for public exposure. It follows the normal Repeater release
+and update path.
 
 ## Hardware choices
 

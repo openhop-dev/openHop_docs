@@ -52,9 +52,11 @@ Keep protected backups off the device being protected. Test restoration on an
 isolated installation with RF disabled, not by bringing a second copy of the
 same identity online on the live mesh.
 
-### MCP state (feature branch)
+<span id="mcp-state-feature-branch"></span>
 
-On **MCP feature-branch** installations, also preserve the complete
+### MCP state
+
+If you use Repeater's built-in MCP interface, also preserve the complete
 `storage.storage_dir/mcp` tree, including private token-authority keys/anchors,
 database and `activity` state. A configuration export does not contain it, and
 copying just one database cannot recover the authority. MCP-related imports,

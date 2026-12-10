@@ -1,14 +1,14 @@
 {
   "reviewed_at": "2026-12-07",
-  "baseline": "main",
+  "baseline": "reviewed implementations, including native MCP integration",
   "repositories": {
     "openhop_repeater": {
       "repository": "https://github.com/openhop-dev/openhop_repeater",
-      "ref": "633bced4a9971b69a43ac5b9efe680b8426abf99"
+      "ref": "7ce84d8aae0e2d1df925b71df2bddce7fc420c58"
     },
     "openHop_RepeaterUI": {
       "repository": "https://github.com/openhop-dev/openHop_RepeaterUI",
-      "ref": "0522d554d0e26840509cea3a7b0eff55ab8facb7"
+      "ref": "a17e3b9dcf8ee541682d0beb7d1c0778f826c825"
     },
     "openhop_core": {
       "repository": "https://github.com/openhop-dev/openhop_core",
@@ -43,23 +43,22 @@
     "openhop_repeater": {
       "repository": "https://github.com/openhop-dev/openhop_repeater",
       "ref": "12e3569b8e0a8c7ba93cb290feabbe9f2aa40038",
-      "comparison": "Only pyproject.toml differs from reviewed main: Core dependencies resolve from Git dev instead of the stable 1.1.4 pin. Application and OpenAPI files are identical."
+      "comparison": "Historical 7 December 2026 comparison, before native MCP integration: Only pyproject.toml differs from reviewed main: Core dependencies resolve from Git dev instead of the stable 1.1.4 pin. Application and OpenAPI files are identical."
     },
     "openHop_RepeaterUI": {
       "repository": "https://github.com/openhop-dev/openHop_RepeaterUI",
       "ref": "9aa488dcf97993d8475160d8dfae8f304f6b9f6a",
-      "comparison": "Tree identical to reviewed main."
+      "comparison": "Historical 7 December 2026 comparison, before native MCP integration: Tree identical to reviewed main."
     },
     "openhop_core": {
       "repository": "https://github.com/openhop-dev/openhop_core",
       "ref": "95fd8f0aa719a648e5ad13fe009313530b8d6748",
-      "comparison": "Reviewed as Repeater dev dependency. Only project/runtime version and the matching version test differ from main (1.1.4 to 1.1.5.dev0)."
+      "comparison": "Historical 7 December 2026 comparison, before native MCP integration: Reviewed as Repeater dev dependency. Only project/runtime version and the matching version test differ from main (1.1.4 to 1.1.5.dev0)."
     }
   },
   "reviewed_features": {
     "mcp": {
       "reviewed_at": "2026-12-10",
-      "branch": "feat/mcp",
       "repositories": {
         "openhop_repeater": {
           "repository": "https://github.com/openhop-dev/openhop_repeater",
@@ -70,8 +69,9 @@
           "ref": "a17e3b9dcf8ee541682d0beb7d1c0778f826c825"
         }
       },
-      "scope": "Native optional MCP setup, tokens, tools, radio management, activity, owner API, persistence and packaging. Feature-branch behavior only; source review and docs validation do not certify live installations or all clients. Stable OpenAPI sync remains pinned to repositories.openhop_repeater.ref."
+      "scope": "Native MCP setup, tokens, tools, radio management, activity, owner API, persistence and packaging. Documentation is prepared for normal Repeater integration and builds going forward. The immutable source refs are provenance, not proof that integration or a particular release has already occurred. OpenAPI sync includes this reviewed native contract; source/docs validation does not certify all installations or clients.",
+      "delivery": "Optional native Repeater capability delivered through the normal dev to main release flow; no separate MCP installation channel."
     }
   },
-  "scope": "All documented components on main, plus the reviewed Repeater dev and its Core dependency. The separately identified MCP feat/mcp snapshot is included as feature-branch documentation; other unmerged feature branches remain excluded."
+  "scope": "Reviewed source snapshots for the documented components, including optional native MCP in Repeater. The full cross-project review is dated 7 December 2026 and the MCP integration review 10 December 2026. The separate dated development comparison is historical, not a claim that later main and dev trees are identical."
 }
