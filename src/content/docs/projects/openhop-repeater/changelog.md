@@ -33,6 +33,16 @@ Track unreleased changes through the branch and commit history:
 - [Repository tags](https://github.com/openhop-dev/openhop_repeater/tags)
 - [openHop Repeater source](https://github.com/openhop-dev/openhop_repeater)
 
+<span id="mcp-feature-branch"></span>
+
+## Native MCP
+
+Repeater's optional built-in agent interface is documented in [MCP setup](/projects/openhop-repeater/mcp/)
+and its [source review](/documentation-status/#native-mcp-source-review).
+It follows the normal `dev` → `main` release flow rather than an independent MCP
+installation. The historical 1.1.5 highlights above remain unchanged; record the
+actual Repeater version/package or image when testing MCP or reporting a problem.
+
 ## Record the exact version you run
 
 A branch name is not a fixed version. Record the commit before testing, upgrading,

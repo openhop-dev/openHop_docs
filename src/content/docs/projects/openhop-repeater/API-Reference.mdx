@@ -24,6 +24,18 @@ Review [Security and Authentication](/projects/openhop-repeater/security-and-aut
 before exposing or automating the API. API tokens are administrator-equivalent,
 not read-only telemetry credentials.
 
+<span id="mcp-feature-branch"></span>
+
+## MCP
+
+Repeater's built-in MCP interface has an [owner API and configuration reference](/projects/openhop-repeater/mcp-reference/#owner-api).
+Its native Streamable HTTP tools use schemas discovered from the running MCP
+listener; they are not REST routes. The owner-management REST endpoints are in
+the specification below. The
+[scoped MCP agent token](/projects/openhop-repeater/mcp/) is not an ordinary
+administrator-equivalent API key. The MCP reference explains the owner-session
+boundary and the native-tool contract separately.
+
 ## Plugin management
 
 The `Plugins` group covers catalogue discovery, wheel installation, available

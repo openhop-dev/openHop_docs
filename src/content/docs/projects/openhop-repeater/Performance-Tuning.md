@@ -78,6 +78,17 @@ For bandwidth measurements, use
 Compare the same rolling window and selected interface after each change; MQTT
 payload totals are a subset of network traffic, not an additional billable total.
 
+<span id="mcp-activity-writes-feature-branch"></span>
+
+## MCP activity writes
+
+When MCP is enabled, [agent activity buffering](/projects/openhop-repeater/mcp-activity/#pending-save-is-not-a-failed-action)
+reduces small history writes while keeping individual incoming requests visible.
+Its approximately 30-second flush target is not a guaranteed power-loss bound;
+pending outcomes can be lost. Its 1,000-entry/30-day retention is separate from
+packet retention and is not an SD-card lifespan guarantee. Keep diagnostic reads
+bounded rather than polling at an unnecessarily high rate.
+
 ## Measure after each change
 
 Compare:

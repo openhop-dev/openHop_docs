@@ -257,6 +257,18 @@ bind-mount a missing `./config.yaml` file: Docker may create a directory at that
 path and prevent startup. Container upgrades are performed by pulling a newer
 image and recreating the container, not through the dashboard updater.
 
+<span id="optional-mcp-feature-branch"></span>
+
+## Optional MCP
+
+**Built-in MCP:** the native `hardware` extra includes
+MCP prerequisites, including the extra requested by older native dashboard
+updaters; custom SDK-free installs need the `mcp` extra. MCP is delivered through
+the normal Repeater release/update path, not a separate application or branch.
+See [MCP packaging and development](/projects/openhop-repeater/mcp-reference/#packaging-and-development)
+and [local-only opt-in setup](/projects/openhop-repeater/mcp/).
+Dependency installation alone never enables the listener.
+
 ## Related pages
 
 - [Uninstallation](/projects/openhop-repeater/uninstallation/)

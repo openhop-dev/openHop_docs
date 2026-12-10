@@ -108,6 +108,18 @@ identity and JWT secret, open hardware, connect to services, or transmit. Use
 temporary config/storage and `radio_type: null` unless hardware testing is
 explicitly intended.
 
+<span id="native-mcp-feature-branch"></span>
+
+## Native MCP
+
+The native MCP implementation lives in `repeater/mcp/`; it is not
+an application plugin or an independently installed server. Its enabled test
+suite requires `.[dev,mcp]`, whereas SDK-free configuration/disabled tests have
+their own boundary. Follow [MCP development and packaging](/projects/openhop-repeater/mcp-reference/#packaging-and-development)
+for optional dependencies, owner-OpenAPI versus native-tool
+schemas, matching UI delivery and separate runtime/client verification layers.
+The generic SDK-free `.[dev]` setup does not exercise enabled MCP acceptance.
+
 ## Managed application and service plugins
 
 External plugins are packaged wheels supervised by `openhop-plugin-manager`,

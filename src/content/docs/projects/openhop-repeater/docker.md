@@ -121,6 +121,20 @@ names; it does **not** grant access. The selected device still needs a `devices:
 entry. Recreate the container after changing device mappings and recheck access
 after unplugging/reconnecting a modem.
 
+<span id="mcp-feature-branch"></span>
+
+## MCP
+
+MCP is built into Repeater, not a managed application plugin. Repeater's Docker
+build includes the SDK by default and its Compose file publishes port 8001.
+Both listener and MCP tab remain off until manual YAML enablement.
+Follow [MCP Docker setup](/projects/openhop-repeater/mcp/#docker-publish-the-port-and-advertise-the-host):
+publish the port, keep the bind container-local, advertise the Docker host's LAN
+address/host port, and recreate the service with its existing volumes. Update
+images and retained Compose files that predate MCP through the normal Repeater
+update path. A port mapping alone cannot add missing code; enable the optional
+mapping only when using MCP, and never publish its endpoint to the public internet.
+
 ## Plugin manager
 
 The image runs Repeater and the plugin manager under a process supervisor and

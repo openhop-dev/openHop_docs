@@ -52,6 +52,20 @@ Keep protected backups off the device being protected. Test restoration on an
 isolated installation with RF disabled, not by bringing a second copy of the
 same identity online on the live mesh.
 
+<span id="mcp-state-feature-branch"></span>
+
+### MCP state
+
+If you use Repeater's built-in MCP interface, also preserve the complete
+`storage.storage_dir/mcp` tree, including private token-authority keys/anchors,
+database and `activity` state. A configuration export does not contain it, and
+copying just one database cannot recover the authority. MCP-related imports,
+secret exports and administrator credential changes have
+[owner-session and invalidation rules](/projects/openhop-repeater/mcp-reference/#configuration-import-and-secret-export).
+Use the [MCP recovery guidance](/projects/openhop-repeater/mcp-reference/#backup-and-recovery)
+and verify a fresh authenticated read after restoration; do not treat lost tokens
+as recoverable plaintext secrets.
+
 ## Choose the correct update path
 
 | Installation | Update through |

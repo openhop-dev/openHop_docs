@@ -25,6 +25,7 @@ The site is built with Astro and Starlight.
 
 - [Choose a project, host and radio connection](https://docs.openhop.dev/start-here/)
 - [Multiple radios and sector antennas](https://docs.openhop.dev/projects/openhop-repeater/multi-radio/)
+- [Connect an agent with MCP](https://docs.openhop.dev/projects/openhop-repeater/mcp/)
 - [Backups, updates and recovery](https://docs.openhop.dev/projects/openhop-repeater/backup-and-updates/)
 - [Source baseline and maintenance](https://docs.openhop.dev/documentation-status/)
 

@@ -41,6 +41,8 @@ reference. New to openHop? [Start here](/start-here/).
 - [Sensor Manager and Sensors](/projects/openhop-repeater/sensors/)
 - [MQTT and LetsMesh Integration](/projects/openhop-repeater/letsmesh-integration/)
 - [Identity Management](/projects/openhop-repeater/identity-management/)
+- [Connect an Agent with MCP](/projects/openhop-repeater/mcp/)
+- [MCP Activity History](/projects/openhop-repeater/mcp-activity/)
 - <span id="plugins"></span>[Plugins](/projects/openhop-repeater/plugins/)
 - [Backups, Updates and Recovery](/projects/openhop-repeater/backup-and-updates/)
 - [Troubleshooting](/projects/openhop-repeater/troubleshooting/)
@@ -51,6 +53,8 @@ reference. New to openHop? [Start here](/start-here/).
 
 - [Configuration Reference](/projects/openhop-repeater/config-file/)
 - [API Reference](/projects/openhop-repeater/api-reference/)
+- [MCP Tools and Radio Workflows](/projects/openhop-repeater/mcp-tools/)
+- [MCP Configuration and Owner API](/projects/openhop-repeater/mcp-reference/)
 - [Advanced Plugin Administration](/projects/openhop-repeater/plugin-administration/)
 - [Plugin Development](/projects/openhop-repeater/plugin-development/)
 - [Development](/projects/openhop-repeater/development/)
@@ -70,6 +74,11 @@ The guides cover per-radio analytics, room-server and companion identities,
 policies, regions/keys, MQTT/observer publishing, GPS, Sensor Manager, external
 application plugins and recovery. Multi-radio does not imply all-sector
 broadcasting; read the forwarding-mode table before planning a three-radio site.
+
+The MCP guides describe an optional native Repeater capability, delivered through
+the normal release flow. Enable it only for trusted local use. The
+[reviewed source matrix](/documentation-status/#native-mcp-source-review) records
+implementation provenance rather than a separate installation channel.
 
 ## External resources
 

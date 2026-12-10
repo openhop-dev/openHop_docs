@@ -62,6 +62,13 @@ See [Identity Management](/projects/openhop-repeater/identity-management/) and
 [Security and Authentication](/projects/openhop-repeater/security-and-authentication/)
 for secret-handling boundaries.
 
+If built-in MCP was enabled, include the complete
+`storage.storage_dir/mcp` authority/keys and `activity` state in the protected
+backup. Removing that state loses existing agent access/history; configuration
+JSON alone cannot restore it. To stop MCP without deleting credentials, use
+[YAML disablement and restart](/projects/openhop-repeater/mcp/#revoke-replace-or-disable)
+instead of uninstalling or resetting the data directory.
+
 ## Native managed installation
 
 Run the action from the same reviewed Repeater checkout or installed management

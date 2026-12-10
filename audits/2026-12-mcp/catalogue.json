@@ -1,0 +1,64 @@
+{
+  "reviewed_at": "2026-12-10",
+  "delivery": "Optional native openHop Repeater capability; normal dev to main release flow.",
+  "source_refs": {
+    "backend": "7ce84d8aae0e2d1df925b71df2bddce7fc420c58",
+    "ui": "a17e3b9dcf8ee541682d0beb7d1c0778f826c825"
+  },
+  "tools_total": 17,
+  "read_tools": [
+    "get_neighbor_links",
+    "get_radio_capabilities",
+    "get_radio_configuration",
+    "get_radio_diagnostics",
+    "get_repeater_settings",
+    "get_repeater_status",
+    "get_sensor_readings",
+    "get_traffic_summary",
+    "preview_radio_changes",
+    "query_packets"
+  ],
+  "write_tools": [
+    "apply_radio_changes",
+    "restart_repeater",
+    "send_advert",
+    "set_duty_cycle",
+    "set_repeater_mode",
+    "update_radio_settings",
+    "update_repeater_settings"
+  ],
+  "radio_actions": [
+    "add",
+    "configure_fabric",
+    "remove",
+    "rename",
+    "restore_loaded",
+    "set_default",
+    "update"
+  ],
+  "owner_operations": [
+    "GET /api/mcp/activity",
+    "GET /api/mcp/settings",
+    "GET /api/mcp/tokens",
+    "POST /api/mcp/create_token",
+    "POST /api/mcp/revoke_token",
+    "POST /api/mcp/settings"
+  ],
+  "limit_keys": [
+    "auth_request_timeout_seconds",
+    "max_agent_tokens",
+    "max_concurrent_auth_requests",
+    "max_concurrent_calls",
+    "max_history_hours",
+    "max_pending_calls",
+    "max_request_bytes",
+    "max_response_bytes",
+    "max_rows",
+    "request_timeout_seconds"
+  ],
+  "configuration_defaults_match": true,
+  "client_toml_examples_parsed": 1,
+  "client_json_secret_reference_verified": 1,
+  "feature_source_and_bundled_ui_refs_match": true,
+  "reviewed_openapi_matches_source": true
+}

@@ -1,0 +1,215 @@
+{
+  "scope": "Native MCP guide/cross-link coverage for normal Repeater integration. Related platform manifests and installed images still need their own delivery verification.",
+  "decisions": [
+    {
+      "path": "src/content/docs/documentation-status.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Record immutable native MCP backend/UI provenance and normal integration/release context. Include MCP owner endpoints in the reviewed Repeater API contract without asserting that a code merge or release already happened."
+    },
+    {
+      "path": "src/content/docs/index.mdx",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Add a native MCP agent-diagnostics task link without redesigning the homepage hero."
+    },
+    {
+      "path": "src/content/docs/start-here.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Offer optional built-in MCP after normal onboarding, without a separate application or branch selection."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/index.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Add built-in MCP task entries linking setup, tools/radio workflows and activity."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/home.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "List all native MCP guides in the operator/developer directory; distinguish MCP from plugins and mesh companions."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Web-Dashboard.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Document the actual System \u2192 MCP panel, YAML opt-in/restart, connection overrides, scoped tokens, setup prompt and activity."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/config-file.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Link the native mcp block/defaults and exact manual opt-in behavior."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/API-Reference.mdx",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Include native MCP owner-management endpoints in the reviewed Repeater OpenAPI, while keeping Streamable HTTP tools distinct from REST."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/security-and-authentication.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Distinguish MCP RO/RW grants from ordinary API credentials and owner Web JWTs; retain the strict local-only exposure boundary."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/backup-and-updates.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Cover the complete MCP authority/activity tree and distinguish it from configuration exports."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/docker.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Explain built-in SDK support, optional port publication and host-LAN advertised URL; retained older images/Compose files need normal updates."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Installation.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Explain MCP dependency delivery through normal native installs and SDK extras for custom builds; dependency installation is not enablement."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/First-Boot.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Keep owner onboarding first, then optional built-in MCP and owner-sensitive import rules."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/setup.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Link strictly opt-in local MCP setup without adding it as an installation prerequisite."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Troubleshooting.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Link native MCP readiness, token, reachability and recording-health recovery."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/multi-radio.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Link built-in MCP inspect/preview/revision-save/restart/readback and pending-radio conflict handling."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Development.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Describe MCP as native Repeater code and distinguish SDK-free versus enabled test environments."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Performance-Tuning.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Explain bounded MCP history buffering, retention and power-loss tradeoffs without an SD-lifespan guarantee."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/uninstallation.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Cover retained MCP authority/history and disablement without destructive removal."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/what-is-openhop-repeater.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Describe native opt-in MCP packet-history diagnostics with the local-only safety boundary."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/changelog.md",
+      "priority": "required",
+      "decision": "Native MCP core-feature documentation",
+      "recommendation": "Explain native MCP follows the normal release flow without retroactively adding it to historical release notes."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-addon/host-access.md",
+      "priority": "contextual",
+      "decision": "Context only; preserve component-specific setup and avoid implying integration without the matching Repeater build.",
+      "recommendation": "If using an explicitly verified MCP-capable image, host-network listener8001 is a real host listener/conflict, not a Compose bridge mapping. Branch caveat; include mcp state in cold backup, no automatic claim stock Main/Dev add-on has this feature."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-addon/configuration.md",
+      "priority": "contextual",
+      "decision": "Context only; preserve component-specific setup and avoid implying integration without the matching Repeater build.",
+      "recommendation": "Point feature users to manual opt-in and exact source/image availability; wrapper merging missing defaults is not feature enablement. Persistent config must be authoritative."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-addon/installation.md",
+      "priority": "contextual",
+      "decision": "Context only; preserve component-specific setup and avoid implying integration without the matching Repeater build.",
+      "recommendation": "Image update/restart path and matching UI/SDK are independently required; do not imply a upstream change automatically arrives via existing channel manifests. Link native MCP guide conditionally."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-unraid/index.md",
+      "priority": "contextual",
+      "decision": "Context only; preserve component-specific setup and avoid implying integration without the matching Repeater build.",
+      "recommendation": "Existing audited bridge template lists8000/5001\u20135003 only, not MCP8001. Add native MCP crosslink and explicit required MCP-capable image/additional mapping caveat, not silent stable port-table expansion."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-unraid/installation.md",
+      "priority": "contextual",
+      "decision": "Context only; preserve component-specific setup and avoid implying integration without the matching Repeater build.",
+      "recommendation": "Feature-capable image must be verified; add MCP TCP mapping explicitly when needed, advertise Unraid host+published port, recreate while preserving appdata. Do not claim stock template automatically publishes MCP."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-integration/setup-in-home-assistant.md",
+      "priority": "contextual",
+      "decision": "Context only; preserve component-specific setup and avoid implying integration without the matching Repeater build.",
+      "recommendation": "Add MCP-agent token to credential-distinction note: integration still uses Repeater web API token, not MCP RO/RW bearer. Native MCP is separate client path, not an HA integration requirement or existing service."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-ha-integration/actions-and-advanced-services.md",
+      "priority": "contextual",
+      "decision": "Context only; preserve component-specific setup and avoid implying integration without the matching Repeater build.",
+      "recommendation": "Optional distinction: HA web API administrative actions are not native MCP grants, and MCP has no plugin/ACL/arbitrary REST management. Feature owner-sensitive auth exceptions may affect API-key automation; do not imply HA adds MCP tools."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Identity-Management.md",
+      "priority": "contextual",
+      "decision": "Context only; preserve component-specific setup and avoid implying integration without the matching Repeater build.",
+      "recommendation": "MCP tokens are separate from mesh identity/private keys/ACL roles; add complete-state backup crosslink and note no identity reset/key recovery through agent tools."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/Hardware-Setup.md",
+      "priority": "contextual",
+      "decision": "Context only; preserve component-specific setup and avoid implying integration without the matching Repeater build.",
+      "recommendation": "Optional link from multi-radio hardware setup to feature-native agent topology workflow; do not imply capabilities or saved settings prove hardware support/readiness/RF."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/openhop-usb-and-tcp-setup.md",
+      "priority": "contextual",
+      "decision": "Context only; preserve component-specific setup and avoid implying integration without the matching Repeater build.",
+      "recommendation": "Where pointing to MCP radio management, separate TCP-radio token references from HTTP Basic sensor credentials and MCP agent bearer. Keep normal hardware instructions unchanged."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/sensors.md",
+      "priority": "contextual",
+      "decision": "Context only; preserve component-specific setup and avoid implying integration without the matching Repeater build.",
+      "recommendation": "Optional native monitoring crosslink must say cached sensor reads only, not active polling/install/configuration or a sensor plugin workflow."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/plugins.md",
+      "priority": "contextual",
+      "decision": "Context only; preserve component-specific setup and avoid implying integration without the matching Repeater build.",
+      "recommendation": "Crosslink only to disambiguate: native MCP is embedded in Repeater and not installed from plugin catalogue; MCP grant does not grant plugin administration."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/plugin-administration.md",
+      "priority": "contextual",
+      "decision": "Context only; preserve component-specific setup and avoid implying integration without the matching Repeater build.",
+      "recommendation": "Qualify broad automation credential discussion: MCP bearer is not web API token and native MCP does not install/administer plugins. Existing API-key trust boundary remains stable; owner-only additions are feature-scoped."
+    },
+    {
+      "path": "src/content/docs/projects/openhop-repeater/proxmox-lxc.md",
+      "priority": "contextual",
+      "decision": "Context only; preserve component-specific setup and avoid implying integration without the matching Repeater build.",
+      "recommendation": "If feature-capable native Repeater is intentionally installed, same LAN MCP port/actual host reachability applies. Do not equate stable Proxmox installer completion with MCP availability."
+    }
+  ]
+}

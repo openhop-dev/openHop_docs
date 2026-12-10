@@ -76,6 +76,12 @@ public/openapi/repeater.yaml
 
 ## Validate the built site
 
+Run the SVG dependency compatibility checks with the selected Node runtime:
+
+```bash
+npm run test:svg
+```
+
 ```bash
 python3 -m venv .venv-docs
 .venv-docs/bin/python -m pip install -r requirements-dev.txt
@@ -102,6 +108,29 @@ configuration explicitly preserves the previous Markdown pipeline, HTML
 whitespace and CSS scoping so a toolchain upgrade is not a redesign. Swagger UI
 is installed from npm and served as local build assets rather than fetched from
 a floating CDN version.
+
+### SVG parser security override
+
+SVGO 4.1.0 requests `css-what` 7, while the parser's security fixes start in
+[`css-what` 8.1.0](https://github.com/fb55/css-what/releases/tag/v8.1.0).
+The manifest therefore overrides **only the `css-what` package** to `8.1.0` for
+all consumers. Its current consumers are SVGO and SVGO's `css-select`; both must
+resolve the fixed version, including when npm hoists one of them. Astro,
+Starlight and unrelated dependency lines are not downgraded or
+force-upgraded. Version 8 is ESM-only and requires Node 20.19 or newer, within
+this project's existing Node 22.23.4 minimum.
+
+`npm run test:svg` exercises SVGO's direct import, its CommonJS `css-select`
+consumer, ordinary selector round-tripping, stylesheet application and gradient
+preservation using the actual installed packages. CI runs it before the unchanged
+moderate-severity audit gate. Do not use `npm audit fix --force`: its suggested
+Astro downgrade is not a compatible fix for this site.
+
+Remove the override once the selected upstream SVGO version natively accepts a
+patched parser, then rerun `npm ci`, the SVG tests, full/production audits, the
+documentation tests and the complete site build/checker.
+
+### Dependency automation
 
 Dependabot covers npm, the Python validation requirements and GitHub Actions;
 version-update PRs target `dev`. GitHub reads this configuration from the

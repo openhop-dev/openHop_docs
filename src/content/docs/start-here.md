@@ -19,6 +19,7 @@ Core is the Python library underneath, mainly for application developers.
 | Run Repeater inside Home Assistant | [HA app/add-on installation](/projects/openhop-ha-addon/installation/) |
 | Run it on Unraid | [Unraid installation](/projects/openhop-unraid/installation/) |
 | Connect Home Assistant to an existing Repeater | [HA integration](/projects/openhop-ha-integration/installation/) |
+| Let a local agent read packet history for mesh diagnostics | [Built-in MCP setup](/projects/openhop-repeater/mcp/) |
 | Flash or set up a radio board | [openHop Modem](/projects/openhop-modem/) |
 | Connect two or more modems or sector antennas to one node | [Multiple radios and sector antennas](/projects/openhop-repeater/multi-radio/) |
 | Build a Python application | [Core quick start](/projects/openhop-core/quick-start/) |

@@ -57,6 +57,7 @@ class MaintenanceContracts(unittest.TestCase):
             "npm ci",
             "python -m pip install -r requirements-dev.txt",
             "python -m unittest discover -s scripts/tests -v",
+            "npm run test:svg",
             "npm audit --audit-level=moderate",
             "npm run build",
             "python scripts/check-docs.py --require-yaml",
