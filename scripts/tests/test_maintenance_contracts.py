@@ -1,4 +1,4 @@
-"""Guard maintenance coverage and the dev-versus-production boundary."""
+"""Guard full-project validation and the external publishing boundary."""
 
 import json
 from pathlib import Path
@@ -35,36 +35,36 @@ class MaintenanceContracts(unittest.TestCase):
                 self.assertEqual(entry["schedule"]["interval"], "weekly")
                 self.assertGreater(entry["open-pull-requests-limit"], 0)
 
-    def test_dev_is_validated_but_only_main_push_can_deploy(self):
+    def test_all_file_changes_trigger_full_validation(self):
         config = workflow()
         self.assertEqual(set(config["on"]["push"]["branches"]), {"dev", "main"})
         self.assertIn("pull_request", config["on"])
-        job = config["jobs"]["deploy"]
+        for event in ("push", "pull_request"):
+            trigger = config["on"][event] or {}
+            self.assertNotIn("paths", trigger)
+            self.assertNotIn("paths-ignore", trigger)
+        job = config["jobs"]["validate"]
         self.assertEqual(job["permissions"], {"contents": "read"})
+        self.assertNotIn("if", job)
+        self.assertNotIn("continue-on-error", job)
         steps = job["steps"]
-        deploy = next(s for s in steps if s.get("uses", "").startswith("cloudflare/wrangler-action@"))
+        # These commands validate the complete project, not a changed-file subset.
         self.assertEqual(
-            deploy["if"],
-            "github.event_name == 'push' && github.ref == 'refs/heads/main'",
+            [step["run"] for step in steps if "run" in step],
+            [
+                "npm ci",
+                "python -m pip install -r requirements-dev.txt",
+                "python -m unittest discover -s scripts/tests -v",
+                "npm run test:svg",
+                "npm audit --audit-level=moderate",
+                "npm run build",
+                "python scripts/check-docs.py --require-yaml",
+            ],
         )
-        self.assertTrue(deploy["with"]["command"].startswith("pages deploy dist "))
-        self.assertEqual(deploy["with"]["packageManager"], "npm")
-        self.assertNotIn("gitHubToken", deploy["with"])
-        # No untracked CLI input may override the installed, locked npm version.
-        self.assertNotIn("wranglerVersion", deploy["with"])
-        deploy_index = steps.index(deploy)
-        for required in (
-            "npm ci",
-            "python -m pip install -r requirements-dev.txt",
-            "python -m unittest discover -s scripts/tests -v",
-            "npm run test:svg",
-            "npm audit --audit-level=moderate",
-            "npm run build",
-            "python scripts/check-docs.py --require-yaml",
-        ):
-            matching = [i for i, step in enumerate(steps) if step.get("run") == required]
-            self.assertEqual(len(matching), 1, required)
-            self.assertLess(matching[0], deploy_index, required)
+        for step in steps:
+            if "run" in step:
+                self.assertNotIn("if", step)
+                self.assertNotIn("continue-on-error", step)
         checkout = next(s for s in steps if s.get("uses", "").startswith("actions/checkout@"))
         self.assertEqual(checkout["with"]["persist-credentials"], "false")
         node = next(s for s in steps if s.get("uses", "").startswith("actions/setup-node@"))
@@ -75,6 +75,22 @@ class MaintenanceContracts(unittest.TestCase):
         self.assertEqual(artifact["with"]["path"], "dist")
         self.assertEqual(artifact["with"]["archive"], "true")
         self.assertEqual(artifact["with"]["if-no-files-found"], "error")
+
+    def test_github_workflow_does_not_publish_or_require_cloudflare_secrets(self):
+        config = workflow()
+        text = (ROOT / ".github/workflows/deploy-cloudflare-pages.yml").read_text()
+        for forbidden in (
+            "cloudflare/wrangler-action@",
+            "pages deploy",
+            "wrangler deploy",
+            "versions upload",
+            "git push",
+            "secrets.CLOUDFLARE_",
+        ):
+            with self.subTest(forbidden=forbidden):
+                self.assertNotIn(forbidden, text)
+        for job in config["jobs"].values():
+            self.assertEqual(job["permissions"], {"contents": "read"})
 
     def test_runtime_assets_and_deploy_cli_are_lock_managed(self):
         manifest = json.loads((ROOT / "package.json").read_text())

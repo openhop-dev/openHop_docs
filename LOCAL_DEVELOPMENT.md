@@ -138,9 +138,21 @@ repository's default branch, so adding it only to `dev` does not activate the
 schedule until it is promoted to `main`. Security updates remain associated
 with the default branch and repository security settings.
 
-CI validates pushes to `dev`/`main` and pull requests. Only a `main` push can run
-the existing Cloudflare deployment step; a successful `dev` check or PR artifact
-is not a production deployment.
+### Validation and publishing
+
+GitHub Actions validates **every file change** on `dev`/`main` pushes and all pull
+requests, with no path filters or changed-file shortcuts. Every run performs
+locked dependency installation, the complete documentation-tool tests, real SVG
+compatibility tests, the moderate-severity dependency audit, the full site build,
+and checks of all generated routes/assets/anchors and supported source examples.
+Pull requests also upload the built `dist` preview artifact.
+
+The workflow is **validation-only**: it does not push Git commits, publish a site
+or require Cloudflare credentials. Its historical filename is retained so
+existing workflow links continue to resolve. The existing **Cloudflare Workers
+Builds** connection for `openhopdocs` handles publishing separately; its Worker
+configuration and deployment settings are not changed by CI validation. A passing
+GitHub check or downloadable artifact alone is not proof of production activation.
 
 ## Content Locations
 
