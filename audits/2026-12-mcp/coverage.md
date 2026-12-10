@@ -109,5 +109,11 @@ showing obsolete availability labels.
 - Full and production-only audits now report zero vulnerabilities. Four real
   parser/SVG compatibility tests run in CI before the unchanged moderate-severity
   audit gate; all 16 documentation tests still pass. All 187 generated files are
-  byte-identical to the approved pre-repair build. Publishing steps, the Worker
-  configuration and production-promotion boundary remain unchanged.
+  byte-identical to the approved pre-repair build. That parser repair did not
+  change publishing settings or the production-promotion boundary.
+- A later authorized workflow cleanup removes the redundant GitHub Actions Pages
+  publisher. GitHub now performs full-project, read-only validation for every
+  file change on `dev`/`main` and pull requests; tests, SVG checks, audit, build,
+  complete route/example checks and PR artifacts remain. Regression contracts
+  prohibit path filtering, skipped required checks and Git/Cloudflare publishing
+  commands. The actual Workers publisher and `wrangler.toml` remain unchanged.
