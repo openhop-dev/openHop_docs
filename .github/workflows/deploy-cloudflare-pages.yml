@@ -43,6 +43,9 @@ jobs:
       - name: Test documentation tooling
         run: python -m unittest discover -s scripts/tests -v
 
+      - name: Test SVG dependency compatibility
+        run: npm run test:svg
+
       - name: Audit dependencies
         run: npm audit --audit-level=moderate
 

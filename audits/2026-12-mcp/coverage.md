@@ -102,6 +102,12 @@ showing obsolete availability labels.
   including the six MCP owner operations, without parser errors or duplicates.
   No API operation was executed. A docs build is not package-install, native-
   client, RF or production acceptance.
-- Dependency manifests, CI and publishing settings are unchanged. The inherited
-  moderate dependency-audit findings are recorded separately in PR #20; they are
-  neither introduced nor bypassed by this documentation correction.
+- The original MCP content review preserved the dependency and publishing
+  settings. A subsequent authorized CI repair overrides only `css-what` to 8.1.0;
+  every other locked package, framework version and runtime pin remains unchanged.
+  Both SVGO and its CommonJS selector consumer use the fixed parser.
+- Full and production-only audits now report zero vulnerabilities. Four real
+  parser/SVG compatibility tests run in CI before the unchanged moderate-severity
+  audit gate; all 16 documentation tests still pass. All 187 generated files are
+  byte-identical to the approved pre-repair build. Publishing steps, the Worker
+  configuration and production-promotion boundary remain unchanged.
