@@ -301,7 +301,10 @@ div.header {
     transition: transform 220ms ease, opacity 180ms ease;
   }
 
-  [aria-expanded='true'] ~ .sidebar-pane {
+  /* Starlight's native popover does not set aria-expanded on the toggle. */
+  .sidebar-pane:popover-open {
+    /* The top-layer drawer must stay readable without backdrop-filter support. */
+    background: var(--site-dialog-bg);
     transform: translateX(0);
     opacity: 1;
     pointer-events: auto;
