@@ -133,6 +133,7 @@ export default defineConfig({
 								'projects/openhop-repeater/mcp-reference',
 								'projects/openhop-repeater/plugin-administration',
 								'projects/openhop-repeater/plugin-development',
+								'projects/openhop-repeater/plugin-catalogue-policy',
 								'projects/openhop-repeater/development',
 								'projects/openhop-repeater/changelog',
 								'projects/openhop-repeater/uninstallation',

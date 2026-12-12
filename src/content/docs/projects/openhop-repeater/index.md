@@ -53,6 +53,8 @@ extensions, and are separate from built-in sensor modules.
 
 Building an integration? [Plugin Development](/projects/openhop-repeater/plugin-development/)
 covers packaging, manifests, runtime configuration and application UI assets.
+For public listings, check the [Plugin Catalogue Policy](/projects/openhop-repeater/plugin-catalogue-policy/)
+before preparing a release.
 
 ## Useful links
 
