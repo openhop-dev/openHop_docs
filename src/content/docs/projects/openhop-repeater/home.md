@@ -57,6 +57,7 @@ reference. New to openHop? [Start here](/start-here/).
 - [MCP Configuration and Owner API](/projects/openhop-repeater/mcp-reference/)
 - [Advanced Plugin Administration](/projects/openhop-repeater/plugin-administration/)
 - [Plugin Development](/projects/openhop-repeater/plugin-development/)
+- [Plugin Catalogue Policy](/projects/openhop-repeater/plugin-catalogue-policy/)
 - [Development](/projects/openhop-repeater/development/)
 - [Releases and Development History](/projects/openhop-repeater/changelog/)
 - [Uninstallation](/projects/openhop-repeater/uninstallation/)

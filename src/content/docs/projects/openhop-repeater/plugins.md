@@ -56,6 +56,9 @@ before you configure it. If it must not connect or perform work yet, click
 **Disable** in its installed row while you complete setup.
 
 The catalogue offers approved releases, not every release published on GitHub.
+See the [Plugin Catalogue Policy](/projects/openhop-repeater/plugin-catalogue-policy/)
+for what we list and how plugins must protect shared airtime.
+
 Already-installed entries without an available update are hidden from the
 catalogue list; find them on **Installed** instead. **All catalogue plugins are
 already installed** does not mean your installed list is empty.

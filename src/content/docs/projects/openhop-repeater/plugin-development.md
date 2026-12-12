@@ -13,6 +13,13 @@ than reaching into the daemon's Python objects.
 Read [Plugins](/projects/openhop-repeater/plugins/)
 for deployment, credentials, lifecycle, settings, and recovery operations.
 
+:::note[Planning to submit a plugin?]
+**The openHop catalogue does not accept mesh bots.** Read the
+[Plugin Catalogue Policy](/projects/openhop-repeater/plugin-catalogue-policy/)
+for examples and the spam protections we expect from plugins that transmit.
+You don't need a catalogue listing to build or test a plugin locally.
+:::
+
 ## Supported contract, not a published SDK
 
 There is **no released plugin SDK, base class, scaffold command, or callback API**
@@ -450,6 +457,10 @@ an explicitly designated disposable image/environment. Follow the broader
 
 ## Publish for catalogue approval
 
+Check the [catalogue eligibility and airtime requirements](/projects/openhop-repeater/plugin-catalogue-policy/)
+before publishing. Include the [traffic and testing details](/projects/openhop-repeater/plugin-catalogue-policy/#before-you-submit)
+in your pull request for a new listing or update.
+
 Publish a versioned wheel as a GitHub Release asset in your plugin repository.
 Use an immutable release artifact: replacing bytes after approval breaks the
 checksum. Keep the exact wheel filename/version aligned with its manifest.
@@ -520,7 +531,7 @@ them. Test against a controlled dependency source when reproducibility matters.
 
 Runtime behavior checked against Repeater `main` snapshot `633bced4a9971b69a43ac5b9efe680b8426abf99` and
 RepeaterUI `main` snapshot `0522d554d0e26840509cea3a7b0eff55ab8facb7`. Catalogue fields and
-submission policy checked against catalogue `main` snapshot `0a85c0d7bbeff80f91a0c1d402ed0086b414d046`.
+submission steps checked against catalogue `main` snapshot `0a85c0d7bbeff80f91a0c1d402ed0086b414d046`.
 
 - [Frontend selection and recovery controls](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/components/configuration/WebSettings.vue) and [dashboard navigation](https://github.com/openhop-dev/openHop_RepeaterUI/blob/0522d554d0e26840509cea3a7b0eff55ab8facb7/src/config/navigation.ts)
 - [Primary and plugin-path static serving](https://github.com/openhop-dev/openhop_repeater/blob/633bced4a9971b69a43ac5b9efe680b8426abf99/repeater/web/http_server.py)
